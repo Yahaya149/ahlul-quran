@@ -24,13 +24,24 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Instalar Capacitor
-        run: npm install
+      - name: Instalar dependências e plugin de áudio nativo
+        run: npm install --legacy-peer-deps
 
-      - name: Gerar projeto Android e sincronizar
+      - name: Gerar imagens do ícone oficial e splash
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/make-icons.py
+
+      - name: Gerar projeto Android e sincronizar plugins
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Aplicar ícone oficial Ahlul Qur'an no APK
+        run: |
+          if [ -f "assets/icon-only.png" ]; then
+            npx @capacitor/assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'
+          fi
 
       - name: Compilar APK pronto para instalar
         working-directory: android

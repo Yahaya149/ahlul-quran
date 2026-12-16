@@ -9,10 +9,12 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Cabeçalho Fixo -->
+    <!-- Cabeçalho Fixo com a Logo Oficial -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">☪</div>
+        <div class="brand-icon">
+          <img src="logo.png" alt="Ahlul Qur'an" onerror="this.style.display='none';this.parentNode.textContent='☪'" />
+        </div>
         <div>
           <h1>Ahlul Qur'an</h1>
           <span class="subtitle" id="header-hijri">Carregando data islâmica...</span>
@@ -24,12 +26,12 @@
     <!-- Conteúdo Principal -->
     <main class="main-content">
 
-      <!-- ABA 1: INÍCIO & ORAÇÕES (100% OFFLINE + HORÁRIO DO MASJID) -->
+      <!-- ABA 1: ORAÇÕES (OFFLINE + HORÁRIO DO MASJID) -->
       <section id="tab-home" class="tab-view active">
         <div class="welcome-banner">
-          <div class="welcome-tag">YAYZY ISLAM • v2.0</div>
+          <div class="welcome-tag">YAYZY ISLAM • v3.0</div>
           <h2>Seja bem-vindo ao Yayzy Islam Offline</h2>
-          <p>Horários de entrada, horário exato do seu Masjid, Alcorão, Quiz infinito e Biblioteca Islâmica.</p>
+          <p>Orações com horário do Masjid, 114 Suratas, Coleções de Hadiths, 99 Nomes de Allah, Zakat e Quiz infinito.</p>
         </div>
 
         <div class="city-bar">
@@ -82,7 +84,7 @@
         </div>
       </section>
 
-      <!-- ABA 2: ALCORÃO (114 SURATAS ONLINE + CACHE OFFLINE + TA'AWUDH/TASMIYAH + TAFSIR) -->
+      <!-- ABA 2: ALCORÃO (114 SURATAS + TA'AWUDH/TASMIYAH + TAFSIR) -->
       <section id="tab-quran" class="tab-view">
         <div id="quran-list-view">
           <div class="section-head">
@@ -107,7 +109,6 @@
           <div id="surah-list" class="surah-list"></div>
         </div>
 
-        <!-- Leitor da Surata -->
         <div id="quran-reader-view" class="hidden">
           <div class="reader-topbar">
             <button class="btn-icon" id="btn-back-surahs">← Voltar</button>
@@ -137,25 +138,23 @@
             <button class="btn-mini" id="btn-audio-next">⏭</button>
           </div>
 
-          <!-- Botão de Tafsir da Surata -->
           <div style="margin-bottom:10px">
             <button class="btn-ghost full-width" id="reader-tafsir-btn">📚 Ver Tafsir (Explicação desta Surata)</button>
             <div id="reader-tafsir-box" class="tafsir-inline-box hidden"></div>
           </div>
 
-          <!-- Abertura Separada: Ta'awudh e Tasmiyah -->
           <div id="reader-opening-box" class="opening-box hidden"></div>
-
           <div id="reader-status" class="reader-status hidden"></div>
           <div id="ayah-container" class="ayah-container theme-dark"></div>
         </div>
       </section>
 
-      <!-- ABA 3: QIBLA & TASBIH (100% OFFLINE) -->
+      <!-- ABA 3: QIBLA, TASBIH & ZAKAT (100% OFFLINE) -->
       <section id="tab-tools" class="tab-view">
-        <div class="subtab-bar">
-          <button class="subtab-btn active" data-sub="tasbih">📿 Tasbih Digital</button>
-          <button class="subtab-btn" data-sub="qibla">🧭 Bússola Qibla</button>
+        <div class="subtab-bar three-cols">
+          <button class="subtab-btn active" data-sub="tasbih">📿 Tasbih</button>
+          <button class="subtab-btn" data-sub="qibla">🧭 Qibla</button>
+          <button class="subtab-btn" data-sub="zakat">💰 Zakat</button>
         </div>
 
         <!-- TASBIH -->
@@ -220,6 +219,41 @@
             </div>
           </div>
         </div>
+
+        <!-- CALCULADORA DE ZAKAT -->
+        <div id="sub-zakat" class="subtab-view">
+          <div class="card">
+            <span class="badge-gold">3º Pilar do Islã • 2,5% ao ano</span>
+            <h3 style="margin:8px 0 4px">💰 Calculadora de Zakat (Offline)</h3>
+            <p class="muted" style="margin-bottom:14px">Calcule o Zakat anual sobre dinheiro guardado há 1 ano lunar, ouro, prata e mercadorias.</p>
+
+            <div class="zakat-form">
+              <label>Moeda</label>
+              <select id="zakat-currency">
+                <option value="MZN">Metical (MZN)</option>
+                <option value="USD">Dólar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="BRL">Real (BRL)</option>
+              </select>
+
+              <label>Dinheiro em mãos / Banco / M-Pesa / e-Mola</label>
+              <input type="number" id="zakat-cash" placeholder="0" min="0" />
+
+              <label>Valor em Ouro / Prata / Mercadorias de venda</label>
+              <input type="number" id="zakat-assets" placeholder="0" min="0" />
+
+              <label>Dívidas imediatas a descontar</label>
+              <input type="number" id="zakat-debts" placeholder="0" min="0" />
+
+              <label>Valor de referência do Nisab (85g de ouro na sua moeda)</label>
+              <input type="number" id="zakat-nisab" value="460000" min="0" />
+
+              <button class="btn-primary full-width" id="btn-calc-zakat">Calcular Zakat</button>
+            </div>
+
+            <div id="zakat-result" class="tafsir-inline-box hidden" style="margin-top:14px"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ABA 4: QUIZ ISLÂMICO SEM LIMITES (100% OFFLINE) -->
@@ -275,26 +309,28 @@
         </div>
       </section>
 
-      <!-- ABA 5: BIBLIOTECA ISLÂMICA COMPLETA (OFFLINE + DESTAQUE ONLINE) -->
+      <!-- ABA 5: BIBLIOTECA ISLÂMICA COMPLETA -->
       <section id="tab-explore" class="tab-view">
         <div class="section-head">
           <div>
             <h2>Biblioteca Islâmica</h2>
-            <p class="muted">Duas com Áudio, Hadiths, Tajwid, Tafsir e Hijri</p>
+            <p class="muted">Duas, Todos os Hadiths, 99 Nomes, Tajwid, Tafsir e Hijri</p>
           </div>
-          <span class="badge-soft">Offline + Áudio</span>
+          <button class="btn-mini" id="btn-stop-voice">⏹ Parar Voz</button>
         </div>
 
-        <!-- Menu de Sub-abas da Biblioteca -->
+        <!-- Menu da Biblioteca -->
         <div class="filter-row" id="explore-subtabs">
           <button class="chip active" data-exp="exp-duas">🤲 Duas & Áudio</button>
-          <button class="chip" data-exp="exp-hadith">📜 Hadiths</button>
+          <button class="chip" data-exp="exp-hadith">📜 Todos Hadiths</button>
+          <button class="chip" data-exp="exp-names">✨ 99 Nomes</button>
+          <button class="chip" data-exp="exp-guide">🧼 Guia Wudu/Salat</button>
           <button class="chip" data-exp="exp-tajwid">🎓 Tajwid</button>
           <button class="chip" data-exp="exp-tafsir">📚 Tafsir</button>
           <button class="chip" data-exp="exp-calendar">📅 Hijri & Jejum</button>
         </div>
 
-        <!-- SUB 1: DUAS COM ÁUDIO, HISTÓRIAS & DESTAQUE ONLINE -->
+        <!-- SUB 1: DUAS COM ÁUDIO NATIVO + HISTÓRIAS + DESTAQUE ONLINE -->
         <div id="exp-duas" class="exp-panel active">
           <div class="card online-hub-card">
             <div class="card-header">
@@ -306,48 +342,113 @@
             </div>
           </div>
 
-          <div class="card-header" style="margin-top:14px">
-            <h3 class="sub-heading" style="margin:0">🤲 Duas do Wudu e do Dia a Dia</h3>
-            <button class="btn-mini" id="btn-stop-voice">⏹ Parar Voz</button>
-          </div>
-          <p class="muted" style="margin-bottom:10px">Toque em 🔊 para ouvir em Árabe ou 🎧 para ouvir a tradução em Português.</p>
+          <h3 class="sub-heading">🤲 Duas do Wudu e do Dia a Dia (Com Voz Nativa)</h3>
+          <p class="muted" style="margin-bottom:10px">Toque em 🔊 para ouvir em Árabe/Pronúncia ou 🎧 para ouvir em Português.</p>
           <div id="duas-list" class="duas-list"></div>
 
           <h3 class="sub-heading">📖 Histórias dos Profetas (Offline)</h3>
           <div id="stories-list" class="stories-list"></div>
         </div>
 
-        <!-- SUB 2: BIBLIOTECA DE HADITHS AUTÊNTICOS -->
+        <!-- SUB 2: TODOS OS HADITHS (OFFLINE PT + COLEÇÕES COMPLETAS ONLINE COM CACHE) -->
         <div id="exp-hadith" class="exp-panel">
-          <div class="filter-row" id="hadith-filters">
-            <button class="chip active" data-hcat="all">Todos</button>
-            <button class="chip" data-hcat="fe">Fé & Intenção</button>
-            <button class="chip" data-hcat="oracao">Oração & Alcorão</button>
-            <button class="chip" data-hcat="carater">Caráter & Irmandade</button>
-            <button class="chip" data-hcat="jejum">Jejum & Ramadão</button>
+          <div class="subtab-bar" style="margin-bottom:12px">
+            <button class="subtab-btn active" data-hmode="hmode-collections">📚 Coleções Completas (35.000+)</button>
+            <button class="subtab-btn" data-hmode="hmode-offline">🇵🇹 Essenciais Offline</button>
           </div>
-          <div id="hadith-list" class="duas-list"></div>
+
+          <!-- Modo A: Todas as Coleções Completas (Bukhari, Muslim, Tirmidhi, Abu Dawud, Nasa'i, Ibn Majah, Malik, Nawawi) -->
+          <div id="hmode-collections" class="hmode-panel active">
+            <div class="card">
+              <span class="badge-online">Online + Cache Automático Offline</span>
+              <h3 style="margin:8px 0 10px">Explore Todos os Livros de Hadith</h3>
+
+              <div class="zakat-form">
+                <label>Escolha a Coleção Autêntica:</label>
+                <select id="hadith-book-select">
+                  <option value="bukhari">Sahih al-Bukhari (7.563 Hadiths)</option>
+                  <option value="muslim">Sahih Muslim (7.563 Hadiths)</option>
+                  <option value="abudawud">Sunan Abu Dawud (5.274 Hadiths)</option>
+                  <option value="tirmidhi">Jami' at-Tirmidhi (3.956 Hadiths)</option>
+                  <option value="nasai">Sunan an-Nasa'i (5.758 Hadiths)</option>
+                  <option value="ibnmajah">Sunan Ibn Majah (4.341 Hadiths)</option>
+                  <option value="malik">Muwatta Malik (1.858 Hadiths)</option>
+                  <option value="nawawi">40 Hadiths de An-Nawawi (42 Hadiths)</option>
+                </select>
+
+                <div class="jump-row">
+                  <input type="number" id="hadith-jump-num" placeholder="Ir para Hadith nº (ex: 1, 50, 1000)..." min="1" />
+                  <button class="btn-primary" id="btn-hadith-jump">Ir</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="hadith-api-status" class="reader-status hidden"></div>
+            <div id="hadith-api-list" class="duas-list"></div>
+
+            <div class="pager-bar">
+              <button class="btn-ghost" id="btn-hadith-prev">← Anteriores</button>
+              <span id="hadith-page-label" class="muted">Hadiths 1 – 5</span>
+              <button class="btn-primary" id="btn-hadith-next">Próximos →</button>
+            </div>
+          </div>
+
+          <!-- Modo B: Seleções em Português 100% Offline -->
+          <div id="hmode-offline" class="hmode-panel">
+            <div class="filter-row" id="hadith-filters">
+              <button class="chip active" data-hcat="all">Todos</button>
+              <button class="chip" data-hcat="fe">Fé & Intenção</button>
+              <button class="chip" data-hcat="oracao">Oração & Alcorão</button>
+              <button class="chip" data-hcat="carater">Caráter & Família</button>
+              <button class="chip" data-hcat="jejum">Jejum & Ramadão</button>
+            </div>
+            <div id="hadith-list" class="duas-list"></div>
+          </div>
         </div>
 
-        <!-- SUB 3: AULAS DE TAJWID -->
+        <!-- SUB 3: 99 NOMES DE ALLAH (ASMA UL-HUSNA) -->
+        <div id="exp-names" class="exp-panel">
+          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
+            <h3>✨ Os 99 Nomes de Allah (Asma ul-Husna)</h3>
+            <p class="muted" style="margin-top:4px">100% Offline • Toque em qualquer nome para ouvir a pronúncia e o significado.</p>
+          </div>
+          <div class="search-box">
+            <input type="text" id="names-search" placeholder="Pesquisar nome ou significado (ex: Rahman, Paz, Perdoador)..." />
+          </div>
+          <div id="names-grid" class="names-grid"></div>
+        </div>
+
+        <!-- SUB 4: GUIA PASSO A PASSO DO WUDU E DO SALAT -->
+        <div id="exp-guide" class="exp-panel">
+          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
+            <h3>🧼 Guia Prático do Wudu e do Salat</h3>
+            <p class="muted" style="margin-top:4px">Passo a passo ilustrado e com áudio para ensinar ou revisar a ablução e a oração.</p>
+          </div>
+          <h3 class="sub-heading">💧 Como fazer o Wudu (Ablução)</h3>
+          <div id="wudu-steps-list" class="duas-list"></div>
+          <h3 class="sub-heading">🕌 Como fazer o Salat (Oração)</h3>
+          <div id="salat-steps-list" class="duas-list"></div>
+        </div>
+
+        <!-- SUB 5: AULAS DE TAJWID -->
         <div id="exp-tajwid" class="exp-panel">
           <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
             <h3>🎓 Curso Prático de Tajwid (Offline)</h3>
-            <p class="muted" style="margin-top:4px">Aprenda as regras essenciais para recitar o Sagrado Alcorão com pronúncia correta, ritmo e respeito.</p>
+            <p class="muted" style="margin-top:4px">Aprenda as regras essenciais para recitar o Sagrado Alcorão com pronúncia correta.</p>
           </div>
           <div id="tajwid-list" class="duas-list"></div>
         </div>
 
-        <!-- SUB 4: TAFSIR DO ALCORÃO -->
+        <!-- SUB 6: TAFSIR DO ALCORÃO -->
         <div id="exp-tafsir" class="exp-panel">
           <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
             <h3>📚 Tafsir do Alcorão (Explicações)</h3>
-            <p class="muted" style="margin-top:4px">Comentários claros em português das suratas mais recitadas + acesso ao Tafsir dentro de qualquer surata no leitor.</p>
+            <p class="muted" style="margin-top:4px">Explicações em português das principais suratas + botão Tafsir dentro do leitor de qualquer surata.</p>
           </div>
           <div id="tafsir-list" class="duas-list"></div>
         </div>
 
-        <!-- SUB 5: CALENDÁRIO HIJRI, DATAS IMPORTANTES, JEJUM, RAMADÃO & ARAFAH -->
+        <!-- SUB 7: CALENDÁRIO HIJRI, DATAS IMPORTANTES, RAMADÃO, ARAFAH & JEJUM -->
         <div id="exp-calendar" class="exp-panel">
           <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
             <span class="badge-soft">Calendário Islâmico (Hijri)</span>
@@ -383,7 +484,7 @@
       </button>
       <button class="nav-btn" data-tab="tab-tools">
         <span class="nav-ico">🧭</span>
-        <span>Qibla/Tasbih</span>
+        <span>Ferramentas</span>
       </button>
       <button class="nav-btn" data-tab="tab-quiz">
         <span class="nav-ico">🧠</span>

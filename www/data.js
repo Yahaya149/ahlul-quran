@@ -34,215 +34,210 @@ const DHIKRS = [
   { ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", tr: "Allahumma salli ala Muhammad", pt: "Ó Allah, envia bênçãos sobre Muhammad" }
 ];
 
-// Duas com Wudu completo + Dia a dia + Quebra do Jejum (todos com áudio!)
 const DUAS = [
   { cat: "Wudu", title: "Ao iniciar o Wudu (Ablução)", ar: "بِسْمِ اللَّهِ وَالْحَمْدُ لِلَّهِ", tr: "Bismillahi wal-hamdulillah", pt: "Em nome de Allah, e todos os louvores pertencem a Allah." },
-  { cat: "Wudu", title: "Durante o Wudu", ar: "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي وَوَسِّعْ لِي فِي دَارِي وَبَارِكْ لِي فِي رِزْقِي", tr: "Allahummaghfir li dhanbi, wa wassi' li fi dari, wa barik li fi rizqi", pt: "Ó Allah, perdoa os meus pecados, amplia a minha morada e abençoa o meu sustento." },
-  { cat: "Wudu", title: "Após terminar o Wudu (Shahada + Súplica)", ar: "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ", tr: "Ash-hadu an la ilaha illallahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan abduhu wa rasuluh. Allahummaj'alni minat-tawwabina waj'alni minal-mutatahhirin", pt: "Testemunho que não há divindade senão Allah, Único sem parceiros, e que Muhammad é Seu servo e mensageiro. Ó Allah, coloca-me entre os que se arrependem e entre os que se purificam." },
-  { cat: "Jejum", title: "Ao quebrar o jejum (Iftar)", ar: "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ", tr: "Dhahabaz-zama'u wabtallatil-uruqu wa thabatal-ajru in sha Allah", pt: "A sede se foi, as veias se umedeceram e a recompensa foi confirmada, se Allah quiser." },
-  { cat: "Dia a Dia", title: "Ao acordar", ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", tr: "Alhamdulillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur", pt: "Louvado seja Allah que nos deu a vida após nos ter feito dormir, e a Ele será o retorno." },
+  { cat: "Wudu", title: "Durante o Wudu", ar: "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي وَوَسِّعْ لِي فِي دَارِي وَبَارِكْ لِي فِي رِزْقِي", tr: "Allahummaghfir li dhanbi, wa wassi li fi dari, wa barik li fi rizqi", pt: "Ó Allah, perdoa os meus pecados, amplia a minha morada e abençoa o meu sustento." },
+  { cat: "Wudu", title: "Após terminar o Wudu (Shahada + Súplica)", ar: "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ", tr: "Ash-hadu an la ilaha illallahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan abduhu wa rasuluh. Allahummaj alni minat-tawwabina waj alni minal-mutatahhirin", pt: "Testemunho que não há divindade senão Allah, Único sem parceiros, e que Muhammad é Seu servo e mensageiro. Ó Allah, coloca-me entre os que se arrependem e entre os que se purificam." },
+  { cat: "Jejum", title: "Ao quebrar o jejum (Iftar)", ar: "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ", tr: "Dhahabaz-zamau wabtallatil-uruqu wa thabatal-ajru in sha Allah", pt: "A sede passou, as veias se umedeceram e a recompensa foi confirmada, se Allah quiser." },
+  { cat: "Mesquita", title: "Ao entrar no Masjid", ar: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", tr: "Allahummaftah li abwaba rahmatik", pt: "Ó Allah, abre para mim as portas da Tua misericórdia." },
+  { cat: "Mesquita", title: "Ao sair do Masjid", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", tr: "Allahumma inni as-aluka min fadlik", pt: "Ó Allah, peço-Te da Tua graça e generosidade." },
+  { cat: "Dia a Dia", title: "Ao acordar", ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", tr: "Alhamdulillahil-ladhi ahyana bada ma amatana wa ilayhin-nushur", pt: "Louvado seja Allah que nos deu a vida após o sono, e a Ele retornaremos." },
   { cat: "Dia a Dia", title: "Antes de comer", ar: "بِسْمِ اللَّهِ", tr: "Bismillah", pt: "Em nome de Allah." },
   { cat: "Dia a Dia", title: "Ao sair de casa", ar: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", tr: "Bismillah, tawakkaltu alallah, wa la hawla wa la quwwata illa billah", pt: "Em nome de Allah, confio em Allah, e não há poder nem força senão em Allah." },
-  { cat: "Dia a Dia", title: "Por conhecimento e sustento", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", tr: "Allahumma inni as'aluka ilman nafi'an wa rizqan tayyiban wa amalan mutaqabbalan", pt: "Ó Allah, peço-Te conhecimento benéfico, sustento puro e ações aceitas." },
-  { cat: "Dia a Dia", title: "Antes de dormir", ar: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", tr: "Bismika Allahumma amutu wa ahya", pt: "Em Teu nome, ó Allah, eu morro (durmo) e vivo." }
+  { cat: "Dia a Dia", title: "Por conhecimento e sustento", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", tr: "Allahumma inni as-aluka ilman nafian wa rizqan tayyiban wa amalan mutaqabbalan", pt: "Ó Allah, peço-Te conhecimento benéfico, sustento puro e ações aceitas." },
+  { cat: "Dia a Dia", title: "Pelos pais", ar: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", tr: "Rabbir-hamhuma kama rabbayani saghira", pt: "Meu Senhor, tem misericórdia de ambos, assim como cuidaram de mim quando eu era pequeno." },
+  { cat: "Dia a Dia", title: "Antes de dormir", ar: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", tr: "Bismika Allahumma amutu wa ahya", pt: "Em Teu nome, ó Allah, eu durmo e vivo." }
 ];
 
-// BIBLIOTECA DE HADITHS AUTÊNTICOS (100% OFFLINE)
-const HADITHS = [
-  {
-    cat: "fe",
-    title: "As ações valem pelas intenções",
-    ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
-    pt: "Em verdade, as ações são julgadas apenas de acordo com as intenções, e cada pessoa terá apenas aquilo que intencionou.",
-    source: "Sahih al-Bukhari 1 • Sahih Muslim 1907 (Narrado por Umar ibn al-Khattab)"
-  },
-  {
-    cat: "carater",
-    title: "Amar para o irmão o que ama para si",
-    ar: "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
-    pt: "Nenhum de vós crê verdadeiramente até que ame para o seu irmão aquilo que ama para si mesmo.",
-    source: "Sahih al-Bukhari 13 • Sahih Muslim 45 (Narrado por Anas ibn Malik)"
-  },
-  {
-    cat: "oracao",
-    title: "O melhor dentre vós",
-    ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
-    pt: "O melhor dentre vós é aquele que aprende o Alcorão e o ensina.",
-    source: "Sahih al-Bukhari 5027 (Narrado por Uthman ibn Affan)"
-  },
-  {
-    cat: "carater",
-    title: "Falar o bem ou permanecer em silêncio",
-    ar: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
-    pt: "Quem crê em Allah e no Último Dia, que diga o bem ou permaneça em silêncio.",
-    source: "Sahih al-Bukhari 6018 • Sahih Muslim 47 (Narrado por Abu Hurairah)"
-  },
-  {
-    cat: "carater",
-    title: "O verdadeiro forte controla a raiva",
-    ar: "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
-    pt: "O forte não é aquele que vence na luta física; o verdadeiro forte é aquele que controla a si mesmo no momento da raiva.",
-    source: "Sahih al-Bukhari 6114 • Sahih Muslim 2609"
-  },
-  {
-    cat: "oracao",
-    title: "A oração limpa os pecados",
-    ar: "الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، كَفَّارَاتٌ لِمَا بَيْنَهُنَّ مَا لَمْ تُغْشَ الْكَبَائِرُ",
-    pt: "As cinco orações diárias e de uma sexta-feira à outra são expiação para os pecados cometidos entre elas, desde que se evitem os pecados maiores.",
-    source: "Sahih Muslim 233 (Narrado por Abu Hurairah)"
-  },
-  {
-    cat: "fe",
-    title: "A facilidade na religião",
-    ar: "يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا",
-    pt: "Facilitai as coisas e não as dificulteis; dai boas novas e não afasteis as pessoas.",
-    source: "Sahih al-Bukhari 69 • Sahih Muslim 1734"
-  },
-  {
-    cat: "jejum",
-    title: "O valor do Jejum no Ramadão",
-    ar: "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
-    pt: "Quem jejuar no Ramadão com fé sincera e esperando a recompensa de Allah terá perdoados todos os seus pecados passados.",
-    source: "Sahih al-Bukhari 38 • Sahih Muslim 760"
-  },
-  {
-    cat: "jejum",
-    title: "A grande virtude do Jejum no Dia de Arafah",
-    ar: "صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ وَالسَّنَةَ الَّتِي بَعْدَهُ",
-    pt: "Quanto ao jejum do Dia de Arafah, espero em Allah que ele expie os pecados do ano anterior e do ano seguinte.",
-    source: "Sahih Muslim 1162 (Narrado por Abu Qatadah)"
-  },
-  {
-    cat: "jejum",
-    title: "Jejum dos 6 dias de Shawwal",
-    ar: "مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ",
-    pt: "Quem jejuar o Ramadão e depois o seguir com seis dias de Shawwal, será como se tivesse jejuado o ano inteiro.",
-    source: "Sahih Muslim 1164 (Narrado por Abu Ayyub al-Ansari)"
-  },
-  {
-    cat: "carater",
-    title: "Sorrir é caridade",
-    ar: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
-    pt: "O teu sorriso no rosto do teu irmão é uma caridade (Sadaqah) para ti.",
-    source: "Jami' at-Tirmidhi 1956 (Sahih)"
-  },
-  {
-    cat: "oracao",
-    title: "A recompensa de cada letra do Alcorão",
-    ar: "مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا",
-    pt: "Quem ler uma única letra do Livro de Allah receberá uma boa ação, e cada boa ação é multiplicada por dez.",
-    source: "Jami' at-Tirmidhi 2910 (Sahih)"
-  }
-];
-
-// AULAS DE TAJWID (100% OFFLINE)
-const TAJWID_LESSONS = [
-  {
-    num: "Aula 1",
-    title: "O que é Tajwid e Pontos de Articulação (Makharij)",
-    desc: "Tajwid significa 'embelezar' e dar a cada letra árabe o seu direito exato na pronúncia. As letras saem de 5 regiões principais: Garganta (Al-Halq), Língua (Al-Lisan), Lábios (Ash-Shafatan), Cavidade Oral (Al-Jawf) e Nariz (Al-Khayshum).",
-    exampleAr: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    exampleTr: "Pronuncie o 'Ha' (ح) fundo na garganta, diferente do 'H' suave (ه)."
-  },
-  {
-    num: "Aula 2",
-    title: "Ghunnah (Som Nasal) no نّ e مّ",
-    desc: "Sempre que as letras Nun (نّ) ou Mim (مّ) aparecerem com Shaddah (sinal de duplicação), deve-se segurar um som nasal vibrante pelo tempo de 2 tempos (Harakat).",
-    exampleAr: "إِنَّ اللَّهَ • ثُمَّ كَلَّا",
-    exampleTr: "In-na Allah • Thum-ma kalla (segure o 'n' e o 'm' pelo nariz por 2 tempos)."
-  },
-  {
-    num: "Aula 3",
-    title: "Regras do Nun Sakinah (نْ) e Tanwin (ـً ـٍ ـٌ)",
-    desc: "São 4 regras essenciais dependendo da letra que vem logo depois:\n• Izhar (Claro): antes das 6 letras da garganta (ء ه ع ح غ خ) — pronuncia-se o N claro.\n• Idgham (Fusão): antes de ي ر م ل و ن (palavra 'Yarmalun') — funde-se na letra seguinte.\n• Iqlab (Troca): antes do ب — o N vira um som suave de M com nasalização.\n• Ikhfa (Ocultação): antes das outras 15 letras — som suave entre o claro e o fundido.",
-    exampleAr: "مِنْ خَوْفٍ (Izhar) • مَن يَعْمَلْ (Idgham) • مِن بَعْدِ (Iqlab)",
-    exampleTr: "Min khawf • May-ya'mal • Mim-ba'di"
-  },
-  {
-    num: "Aula 4",
-    title: "Qalqalah (Eco nas 5 letras: ق ط ب ج د)",
-    desc: "Quando uma das 5 letras da frase 'Qutbu Jadd' (ق ط ب ج د) estiver com Sukun (sem vogal) ou no final da parada de um versículo, faz-se um leve 'eco' (rebote) sem adicionar vogal.",
-    exampleAr: "قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
-    exampleTr: "Ahad(e) • Al-Falaq(e) — repare no pequeno rebote seco no final do 'd' e do 'q'."
-  },
-  {
-    num: "Aula 5",
-    title: "Madd (Alongamento das Vogais)",
-    desc: "As 3 letras de alongamento são ا (Alif após Fatha), و (Waw após Damma) e ي (Ya após Kasra).\n• Madd Tabi'i (Natural): alonga 2 tempos.\n• Madd com sinal (~) antes de Hamza ou Shaddah: alonga de 4 a 6 tempos.",
-    exampleAr: "وَلَا الضَّالِّينَ • قَالَ",
-    exampleTr: "Wa lad-daaaaallin (6 tempos no 'a' antes do lam com shaddah)."
-  },
-  {
-    num: "Aula 6",
-    title: "Regras do Mim Sakinah (مْ)",
-    desc: "Quando o Mim não tem vogal (مْ):\n• Ikhfa Shafawi: antes de ب — ocultação leve com lábios suaves e Ghunnah.\n• Idgham Mithlayn: antes de outro م — funde num único Mim nasal de 2 tempos.\n• Izhar Shafawi: antes de todas as outras letras — pronuncia-se o M bem claro e fechado.",
-    exampleAr: "تَرْمِيهِم بِحِجَارَةٍ • لَهُم مَّغْفِرَةٌ",
-    exampleTr: "Tarmihim-bihijarah • Lahum-maghfirah"
-  },
-  {
-    num: "Aula 7",
-    title: "Pronúncia do Nome 'Allah' (Tafkhim e Tarqiq)",
-    desc: "O 'Lam' no nome اللَّه fica forte/grosso (Tafkhim) quando a letra anterior tem Fatha (a) ou Damma (u). Fica leve/fino (Tarqiq) quando a letra anterior tem Kasra (i).",
-    exampleAr: "قُلْ هُوَ اللَّهُ (Grosso) • بِسْمِ اللَّهِ (Leve)",
-    exampleTr: "Huwallahu (som cheio) • Bismillahi (som fino/suave após o 'i')."
-  }
-];
-
-// TAFSIR DO ALCORÃO (OFFLINE EM PORTUGUÊS PARA SURATAS ESSENCIAIS)
-const TAFSIR_DATA = {
-  1: {
-    title: "Surata 1: Al-Fatiha (A Abertura)",
-    summary: "A Mãe do Livro (Umm al-Kitab) — recitada em todas as unidades de oração.",
-    body: "Al-Fatiha resume toda a mensagem do Alcorão em 7 versículos. Começa reconhecendo que todo louvor pertence a Allah, Senhor de todos os mundos (Rabb al-Alamin), cuja misericórdia abrange tudo (Ar-Rahman) e especialmente os crentes (Ar-Rahim). Em seguida, lembra a responsabilidade no Dia do Juízo. No centro da surata está o pacto do servo: 'Só a Ti adoramos e só a Ti pedimos ajuda' — unindo adoração sincera (Ibadah) com dependência total (Isti'anah). Termina com a maior súplica que um ser humano pode fazer: pedir orientação constante no Caminho Reto."
-  },
-  2: {
-    title: "Surata 2: Al-Baqara e Ayat al-Kursi (2:255)",
-    summary: "A maior surata do Alcorão — legislação, fé e o maior versículo (2:255).",
-    body: "Al-Baqara estabelece os pilares da comunidade muçulmana: fé no invisível, oração, caridade, jejum no Ramadão, família e justiça financeira. Seu coração é Ayat al-Kursi (2:255), o maior versículo do Alcorão, que descreve a majestade absoluta de Allah: Ele é Al-Hayy (O Sempre Vivo) e Al-Qayyum (O Sustentador de tudo); nem sonolência nem sono O atingem; Seu conhecimento abrange passado e futuro, e proteger os céus e a terra jamais O cansa."
-  },
-  18: {
-    title: "Surata 18: Al-Kahf (A Caverna)",
-    summary: "As 4 grandes provas da vida — recomendada todas as sextas-feiras.",
-    body: "Al-Kahf apresenta quatro histórias que correspondem às quatro grandes tentações humanas: 1) Os Jovens da Caverna (prova da Fé); 2) O Dono dos Dois Jardins (prova da Riqueza); 3) Musa e Al-Khidr (prova do Conhecimento e Humildade); e 4) Dhul-Qarnayn (prova do Poder). Ler e refletir sobre ela às sextas-feiras traz luz espiritual e proteção."
-  },
-  36: {
-    title: "Surata 36: Ya-Sin",
-    summary: "O Coração do Alcorão — sinais da criação e certeza da ressurreição.",
-    body: "Ya-Sin foca nos três pilares centrais da fé: a veracidade da profecia de Muhammad ﷺ, a unicidade de Allah visível na natureza (a terra morta que revive com a chuva, o sol e a lua em suas órbitas) e a certeza da Ressurreição. Lembra que o comando de Allah quando deseja algo é apenas dizer 'Seja!' (Kun), e imediatamente é."
-  },
-  67: {
-    title: "Surata 67: Al-Mulk (A Soberania)",
-    summary: "Proteção e reflexão sobre a perfeição dos sete céus.",
-    body: "Recomendada para leitura antes de dormir, Al-Mulk chama o ser humano a contemplar a perfeição da criação dos céus sem falhas e lembra que a vida e a morte foram criadas para testar quem pratica as melhores ações (não apenas a maior quantidade, mas a maior sinceridade e excelência)."
-  },
-  103: {
-    title: "Surata 103: Al-Asr (O Tempo / A Era)",
-    summary: "A fórmula da salvação em apenas 3 versículos.",
-    body: "O Imam Ash-Shafi'i disse que se Allah tivesse revelado apenas esta surata, ela bastaria para reflexão da humanidade. Allah jura pelo Tempo — o capital mais valioso que se esgota a cada segundo — que todo ser humano está em perda, EXCETO quem reúne 4 qualidades: 1) Fé verdadeira; 2) Boas ações; 3) Aconselhar-se mutuamente na Verdade; e 4) Aconselhar-se mutuamente na Paciência."
-  },
-  108: {
-    title: "Surata 108: Al-Kawthar (A Abundância)",
-    summary: "Consolo divino ao Profeta ﷺ e gratidão através da oração e sacrifício.",
-    body: "A menor surata do Alcorão foi revelada para consolar o Profeta ﷺ quando opositores o insultavam. Allah assegura que lhe concedeu Al-Kawthar (abundância eterna de bem nesta vida e um rio no Paraíso), ordenando em resposta gratidão prática: manter a oração sincera e o sacrifício exclusivamente para Allah."
-  },
-  112: {
-    title: "Surata 112: Al-Ikhlas (A Sinceridade / Unicidade)",
-    summary: "Equivale a um terço do Alcorão — definição pura de Tawhid.",
-    body: "Responde à pergunta: 'Quem é o teu Senhor?'. Declara que Allah é Ahad (Absolutamente Único), As-Samad (Eterno, de quem toda a criação depende e que não depende de ninguém), não gerou nem foi gerado, e nada no universo se compara a Ele."
-  },
-  113: {
-    title: "Surata 113: Al-Falaq (A Alvorada)",
-    summary: "Escudo de proteção contra males externos.",
-    body: "Ensina o crente a buscar refúgio no Senhor da Alvorada — Aquele que rompe a escuridão da noite com a luz do dia — contra o mal da criação, os perigos da escuridão, a feitiçaria e a inveja quando ela age."
-  },
-  114: {
-    title: "Surata 114: An-Nas (A Humanidade)",
-    summary: "Escudo de proteção contra os sussurros internos (Waswas).",
-    body: "Encerra o Sagrado Alcorão buscando proteção em Allah usando três títulos grandiosos — Senhor (Rabb), Rei (Malik) e Divindade (Ilah) da humanidade — contra os sussurros ocultos de Satanás que tentam semear dúvida, desespero e pecado nos corações."
-  }
+// COLEÇÕES COMPLETAS DISPONÍVEIS ONLINE (TOTAL > 35.000 HADITHS)
+const HADITH_BOOKS_META = {
+  bukhari: { name: "Sahih al-Bukhari", max: 7563 },
+  muslim: { name: "Sahih Muslim", max: 7563 },
+  abudawud: { name: "Sunan Abu Dawud", max: 5274 },
+  tirmidhi: { name: "Jami' at-Tirmidhi", max: 3956 },
+  nasai: { name: "Sunan an-Nasa'i", max: 5758 },
+  ibnmajah: { name: "Sunan Ibn Majah", max: 4341 },
+  malik: { name: "Muwatta Malik", max: 1858 },
+  nawawi: { name: "40 Hadiths de An-Nawawi", max: 42 }
 };
 
-// CALENDÁRIO ISLÂMICO (12 MESES HIJRI)
+// ENSINAMENTOS DE HADITHS AUTÊNTICOS EM PORTUGUÊS (100% OFFLINE)
+const HADITHS_OFFLINE = [
+  { cat: "fe", title: "Valor das intenções", pt: "O Profeta ﷺ ensinou que todas as ações dependem da intenção sincera no coração, e cada pessoa será recompensada conforme aquilo que realmente intencionou.", source: "Sahih al-Bukhari 1 • Sahih Muslim 1907" },
+  { cat: "fe", title: "Facilidade na religião", pt: "O Profeta ﷺ orientou a tornar o caminho do bem acessível e não difícil, trazendo boas notícias e acolhimento em vez de afastar as pessoas.", source: "Sahih al-Bukhari 69 • Sahih Muslim 1734" },
+  { cat: "fe", title: "Firmeza na fé", pt: "Quando um companheiro pediu um conselho definitivo sobre o Islã, o Profeta ﷺ respondeu: afirma tua crença em Allah e permanece reto e constante.", source: "Sahih Muslim 38" },
+  { cat: "fe", title: "Gratidão e paciência do crente", pt: "Toda situação do crente é abençoada: quando recebe algo bom, agradece e ganha recompensa; quando enfrenta dificuldade, tem paciência e também é recompensado.", source: "Sahih Muslim 2999" },
+  { cat: "fe", title: "Pureza é metade da fé", pt: "O Profeta ﷺ ensinou que a purificação representa metade da fé, e que o louvor a Allah enche a balança das boas obras.", source: "Sahih Muslim 223" },
+  { cat: "fe", title: "Confiança em Allah com esforço", pt: "Ao ser perguntado se devia deixar o camelo solto confiando em Allah, o Profeta ﷺ disse: amarra-o primeiro e depois confia em Allah.", source: "Jami' at-Tirmidhi 2517" },
+
+  { cat: "oracao", title: "Aprender e ensinar o Alcorão", pt: "Entre os melhores membros da comunidade está quem dedica seu tempo a aprender o Sagrado Alcorão e a ensiná-lo aos outros.", source: "Sahih al-Bukhari 5027" },
+  { cat: "oracao", title: "As 5 orações purificam", pt: "As cinco orações diárias e o encontro de uma sexta-feira à outra apagam as faltas menores cometidas entre elas, quando se evitam os pecados graves.", source: "Sahih Muslim 233" },
+  { cat: "oracao", title: "Recompensa por cada letra lida", pt: "Cada letra recitada do Livro de Allah rende uma boa ação, e cada boa ação é multiplicada por dez vezes.", source: "Jami' at-Tirmidhi 2910" },
+  { cat: "oracao", title: "Proximidade na prostração (Sujud)", pt: "O momento em que o servo está mais próximo do seu Senhor é quando está prostrado na oração; por isso é recomendado fazer muitas súplicas nesse instante.", source: "Sahih Muslim 482" },
+  { cat: "oracao", title: "Oração noturna e tranquilidade", pt: "Quem se levanta para orar na madrugada com sinceridade encontra paz espiritual e resposta às suas súplicas sinceras.", source: "Sahih al-Bukhari 1145" },
+  { cat: "oracao", title: "Ações constantes, mesmo pequenas", pt: "As obras mais queridas por Allah são aquelas mantidas com constância todos os dias, ainda que pareçam pequenas.", source: "Sahih al-Bukhari 6464" },
+
+  { cat: "carater", title: "Amar o bem para o irmão", pt: "A fé só se completa quando o crente deseja para o seu irmão o mesmo bem que deseja para si próprio.", source: "Sahih al-Bukhari 13 • Sahih Muslim 45" },
+  { cat: "carater", title: "Guardar a língua", pt: "Quem crê em Allah e no Último Dia deve falar palavras boas e úteis ou então escolher o silêncio respeitoso.", source: "Sahih al-Bukhari 6018 • Sahih Muslim 47" },
+  { cat: "carater", title: "Força é dominar a raiva", pt: "A verdadeira força não está em vencer brigas físicas, mas na capacidade de controlar a própria raiva no momento difícil.", source: "Sahih al-Bukhari 6114 • Sahih Muslim 2609" },
+  { cat: "carater", title: "Honrar a mãe e o pai", pt: "Questionado sobre quem merece maior companhia e respeito, o Profeta ﷺ respondeu três vezes 'tua mãe' e na quarta vez 'teu pai'.", source: "Sahih al-Bukhari 5971 • Sahih Muslim 2548" },
+  { cat: "carater", title: "Sorrir é caridade", pt: "Um sorriso sincero direcionado ao rosto do teu irmão conta como um ato de caridade diante de Allah.", source: "Jami' at-Tirmidhi 1956" },
+  { cat: "carater", title: "Ajudar quem precisa", pt: "Quem alivia uma dificuldade de um crente nesta vida terá uma de suas dificuldades aliviadas por Allah no Dia do Juízo.", source: "Sahih Muslim 2699" },
+  { cat: "carater", title: "Misericórdia gera misericórdia", pt: "Os misericordiosos recebem a misericórdia do Clemente; sê compassivo com os que estão na terra e Aquele acima dos céus terá compaixão de ti.", source: "Sunan Abu Dawud 4941" },
+  { cat: "carater", title: "Bom trato com a família", pt: "Os melhores entre os crentes em caráter são aqueles que tratam suas esposas e familiares com mais bondade e respeito.", source: "Jami' at-Tirmidhi 3895" },
+
+  { cat: "jejum", title: "Perdão no Ramadão", pt: "Quem jejua o mês do Ramadão movido pela fé e buscando a recompensa de Allah alcança o perdão dos pecados anteriores.", source: "Sahih al-Bukhari 38 • Sahih Muslim 760" },
+  { cat: "jejum", title: "Virtude do Dia de Arafah", pt: "O jejum no dia 9 de Dhul-Hijjah (Arafah), para quem não realiza o Hajj, traz a esperança da expiação das faltas do ano anterior e do ano seguinte.", source: "Sahih Muslim 1162" },
+  { cat: "jejum", title: "Os 6 dias de Shawwal", pt: "Seguir o jejum completo do Ramadão com seis dias voluntários em Shawwal equivale em recompensa ao jejum do ano inteiro.", source: "Sahih Muslim 1164" },
+  { cat: "jejum", title: "Bênção do Suhoor", pt: "O Profeta ﷺ incentivou a não abandonar a refeição antes da alvorada (Suhoor), pois nela há grande bênção para quem jejua.", source: "Sahih al-Bukhari 1923 • Sahih Muslim 1095" }
+];
+
+// OS 99 NOMES DE ALLAH (ASMA UL-HUSNA) - 100% OFFLINE
+const ALLAH_NAMES = [
+  [1,"الرَّحْمَٰنُ","Ar-Rahman","O Clemente"],
+  [2,"الرَّحِيمُ","Ar-Rahim","O Misericordioso"],
+  [3,"الْمَلِكُ","Al-Malik","O Rei Soberano"],
+  [4,"الْقُدُّوسُ","Al-Quddus","O Puríssimo"],
+  [5,"السَّلَامُ","As-Salam","A Fonte de Paz"],
+  [6,"الْمُؤْمِنُ","Al-Mu'min","O Protetor da Fé"],
+  [7,"الْمُهَيْمِنُ","Al-Muhaymin","O Guardião"],
+  [8,"الْعَزِيزُ","Al-Aziz","O Todo-Poderoso"],
+  [9,"الْجَبَّارُ","Al-Jabbar","O Reparador Supremo"],
+  [10,"الْمُتَكَبِّرُ","Al-Mutakabbir","O Majestoso"],
+  [11,"الْخَالِقُ","Al-Khaliq","O Criador"],
+  [12,"الْبَارِئُ","Al-Bari","O Originador"],
+  [13,"الْمُصَوِّرُ","Al-Musawwir","O Modelador"],
+  [14,"الْغَفَّارُ","Al-Ghaffar","O Muito Perdoador"],
+  [15,"الْقَهَّارُ","Al-Qahhar","O Dominador"],
+  [16,"الْوَهَّابُ","Al-Wahhab","O Doador Generoso"],
+  [17,"الرَّزَّاقُ","Ar-Razzaq","O Provedor"],
+  [18,"الْفَتَّاحُ","Al-Fattah","O Abridor de Caminhos"],
+  [19,"الْعَلِيمُ","Al-Alim","O Onisciente"],
+  [20,"الْقَابِضُ","Al-Qabid","O Que Restringe"],
+  [21,"الْبَاسِطُ","Al-Basit","O Que Expande"],
+  [22,"الْخَافِضُ","Al-Khafid","O Que Rebaixa"],
+  [23,"الرَّافِعُ","Ar-Rafi","O Que Eleva"],
+  [24,"الْمُعِزُّ","Al-Mu'izz","O Que Honra"],
+  [25,"الْمُذِلُّ","Al-Mudhill","O Que Humilha os Injustos"],
+  [26,"السَّمِيعُ","As-Sami","O Que Tudo Ouve"],
+  [27,"الْبَصِيرُ","Al-Basir","O Que Tudo Vê"],
+  [28,"الْحَكَمُ","Al-Hakam","O Juiz Supremo"],
+  [29,"الْعَدْلُ","Al-Adl","O Absolutamente Justo"],
+  [30,"اللَّطِيفُ","Al-Latif","O Sutil e Bondoso"],
+  [31,"الْخَبِيرُ","Al-Khabir","O Pleno Conhecedor"],
+  [32,"الْحَلِيمُ","Al-Halim","O Indulgente"],
+  [33,"الْعَظِيمُ","Al-Azim","O Grandioso"],
+  [34,"الْغَفُورُ","Al-Ghafur","O Perdoador"],
+  [35,"الشَّكُورُ","Ash-Shakur","O Apreciador"],
+  [36,"الْعَلِيُّ","Al-Ali","O Altíssimo"],
+  [37,"الْكَبِيرُ","Al-Kabir","O Incomparavelmente Grande"],
+  [38,"الْحَفِيظُ","Al-Hafiz","O Preservador"],
+  [39,"الْمُقِيتُ","Al-Muqit","O Sustentador"],
+  [40,"الْحَسِيبُ","Al-Hasib","O Suficiente"],
+  [41,"الْجَلِيلُ","Al-Jalil","O Sublime"],
+  [42,"الْكَرِيمُ","Al-Karim","O Generoso"],
+  [43,"الرَّقِيبُ","Ar-Raqib","O Vigilante"],
+  [44,"الْمُجِيبُ","Al-Mujib","O Que Responde às Súplicas"],
+  [45,"الْوَاسِعُ","Al-Wasi","O Abrangente"],
+  [46,"الْحَكِيمُ","Al-Hakim","O Sábio"],
+  [47,"الْوَدُودُ","Al-Wadud","O Amoroso"],
+  [48,"الْمَجِيدُ","Al-Majid","O Glorioso"],
+  [49,"الْبَاعِثُ","Al-Ba'ith","O Ressuscitador"],
+  [50,"الشَّهِيدُ","Ash-Shahid","A Testemunha"],
+  [51,"الْحَقُّ","Al-Haqq","A Verdade Absoluta"],
+  [52,"الْوَكِيلُ","Al-Wakil","O Fiel Protetor"],
+  [53,"الْقَوِيُّ","Al-Qawiyy","O Forte"],
+  [54,"الْمَتِينُ","Al-Matin","O Firme e Inabalável"],
+  [55,"الْوَلِيُّ","Al-Wali","O Amigo Protetor"],
+  [56,"الْحَمِيدُ","Al-Hamid","O Digno de Louvor"],
+  [57,"الْمُحْصِي","Al-Muhsi","O Que Tudo Registra"],
+  [58,"الْمُبْدِئُ","Al-Mubdi","O Iniciador"],
+  [59,"الْمُعِيدُ","Al-Mu'id","O Restaurador"],
+  [60,"الْمُحْيِي","Al-Muhyi","O Doador da Vida"],
+  [61,"الْمُمِيتُ","Al-Mumit","O Que Decreta a Morte"],
+  [62,"الْحَيُّ","Al-Hayy","O Sempre Vivo"],
+  [63,"الْقَيُّومُ","Al-Qayyum","O Auto-Subsistente"],
+  [64,"الْوَاجِدُ","Al-Wajid","O Que Nada Lhe Falta"],
+  [65,"الْمَاجِدُ","Al-Majid","O Nobre"],
+  [66,"الْوَاحِدُ","Al-Wahid","O Único"],
+  [67,"الْأَحَدُ","Al-Ahad","O Indivisível"],
+  [68,"الصَّمَدُ","As-Samad","O Eterno Refúgio"],
+  [69,"الْقَادِرُ","Al-Qadir","O Capaz de Tudo"],
+  [70,"الْمُقْتَدِرُ","Al-Muqtadir","O Determinador Supremo"],
+  [71,"الْمُقَدِّمُ","Al-Muqaddim","O Que Adianta"],
+  [72,"الْمُؤَخِّرُ","Al-Mu'akhkhir","O Que Adia"],
+  [73,"الْأَوَّلُ","Al-Awwal","O Primeiro"],
+  [74,"الْآخِرُ","Al-Akhir","O Último"],
+  [75,"الظَّاهِرُ","Az-Zahir","O Manifesto"],
+  [76,"الْبَاطِنُ","Al-Batin","O Oculto"],
+  [77,"الْوَالِي","Al-Wali","O Governante"],
+  [78,"الْمُتَعَالِي","Al-Muta'ali","O Exaltado"],
+  [79,"الْبَرُّ","Al-Barr","A Fonte de Bondade"],
+  [80,"التَّوَّابُ","At-Tawwab","O Que Aceita o Arrependimento"],
+  [81,"الْمُنْتَقِمُ","Al-Muntaqim","O Vingador da Justiça"],
+  [82,"الْعَفُوُّ","Al-Afuww","O Indulgente Que Apaga Faltas"],
+  [83,"الرَّؤُوفُ","Ar-Ra'uf","O Muito Compassivo"],
+  [84,"مَالِكُ الْمُلْكِ","Malik-ul-Mulk","O Senhor de Toda Soberania"],
+  [85,"ذُو الْجَلَالِ وَالْإِكْرَامِ","Dhul-Jalali wal-Ikram","O Possuidor de Majestade e Honra"],
+  [86,"الْمُقْسِطُ","Al-Muqsit","O Equitativo"],
+  [87,"الْجَامِعُ","Al-Jami","O Reunidor"],
+  [88,"الْغَنِيُّ","Al-Ghani","O Rico e Independente"],
+  [89,"الْمُغْنِي","Al-Mughni","O Enriquecedor"],
+  [90,"الْمَانِعُ","Al-Mani","O Protetor Que Impede o Mal"],
+  [91,"الضَّارُّ","Ad-Darr","O Que Permite Provas"],
+  [92,"النَّافِعُ","An-Nafi","O Concedente de Benefícios"],
+  [93,"النُّورُ","An-Nur","A Luz"],
+  [94,"الْهَادِي","Al-Hadi","O Guia"],
+  [95,"الْبَدِيعُ","Al-Badi","O Criador Incomparável"],
+  [96,"الْبَاقِي","Al-Baqi","O Eterno"],
+  [97,"الْوَارِثُ","Al-Warith","O Herdeiro Supremo"],
+  [98,"الرَّشِيدُ","Ar-Rashid","O Guia Reto"],
+  [99,"الصَّبُورُ","As-Sabur","O Paciente"]
+];
+
+// GUIA PASSO A PASSO DO WUDU E DO SALAT
+const WUDU_STEPS = [
+  { step: "1. Intenção e Bismillah", text: "Faça a intenção (Niyyah) no coração de se purificar para orar e diga 'Bismillah' (Em nome de Allah)." },
+  { step: "2. Lavar as mãos", text: "Lave ambas as mãos até os pulsos 3 vezes, passando água entre os dedos." },
+  { step: "3. Enxaguar a boca e o nariz", text: "Enxágue a boca 3 vezes (Madmadah) e inspire água suavemente no nariz limpando-o 3 vezes (Istinshaq)." },
+  { step: "4. Lavar o rosto", text: "Lave todo o rosto 3 vezes, da raiz do cabelo até o queixo e de uma orelha à outra." },
+  { step: "5. Lavar os braços", text: "Lave o braço direito desde a ponta dos dedos até incluir o cotovelo 3 vezes, depois o braço esquerdo 3 vezes." },
+  { step: "6. Passar água na cabeça e orelhas", text: "Passe as mãos molhadas sobre a cabeça (da frente para trás e voltando) 1 vez e limpe as orelhas com os dedos." },
+  { step: "7. Lavar os pés e fazer a Shahada", text: "Lave o pé direito até os tornozelos 3 vezes, depois o esquerdo 3 vezes. Ao terminar, recite a Shahada e a súplica do Wudu." }
+];
+
+const SALAT_STEPS = [
+  { step: "1. Qibla e Takbir de Abertura", text: "Com o corpo, roupa e local limpos, fique de pé voltado para Meca, faça a intenção no coração, erga as mãos e diga 'Allahu Akbar'." },
+  { step: "2. Leitura de pé (Qiyam)", text: "Coloque a mão direita sobre a esquerda no peito, recite Ta'awudh, Bismillah, a Surata Al-Fatiha completa e depois outra surata curta (nas 2 primeiras unidades)." },
+  { step: "3. Inclinação (Ruku)", text: "Diga 'Allahu Akbar', incline as costas em ângulo reto com as mãos nos joelhos e diga 3 vezes 'Subhana Rabbiyal-Azim'." },
+  { step: "4. Levantar do Ruku", text: "Volte a ficar ereto dizendo 'Sami'Allahu liman hamidah' e depois 'Rabbana wa lakal-hamd'." },
+  { step: "5. Prostração (Sujud)", text: "Diga 'Allahu Akbar', toque o chão com testa, nariz, palmas, joelhos e pontas dos pés, e diga 3 vezes 'Subhana Rabbiyal-A'la'. Sente-se brevemente dizendo 'Rabbighfir li' e faça a segunda prostração." },
+  { step: "6. Tashahhud e Salam", text: "Na última unidade sentado, recite o Tashahhud e as bênçãos sobre o Profeta ﷺ. Encerre virando o rosto para a direita e depois para a esquerda dizendo 'Assalamu Alaikum wa Rahmatullah'." }
+];
+
+const TAJWID_LESSONS = [
+  { num: "Aula 1", title: "O que é Tajwid e Pontos de Articulação (Makharij)", desc: "Tajwid significa embelezar a recitação dando a cada letra árabe o seu ponto exato de saída: Garganta (Al-Halq), Língua (Al-Lisan), Lábios (Ash-Shafatan), Cavidade Oral (Al-Jawf) e Nariz (Al-Khayshum).", exampleAr: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", exampleTr: "Bismillahir-Rahmanir-Rahim" },
+  { num: "Aula 2", title: "Ghunnah (Som Nasal) no نّ e مّ", desc: "Sempre que Nun (نّ) ou Mim (مّ) aparecerem com Shaddah, segure um som nasal suave por 2 tempos (Harakat).", exampleAr: "إِنَّ اللَّهَ • ثُمَّ كَلَّا", exampleTr: "In-na Allah, Thum-ma kalla" },
+  { num: "Aula 3", title: "Regras do Nun Sakinah (نْ) e Tanwin", desc: "4 regras conforme a letra seguinte:\n• Izhar (Claro): antes de ء ه ع ح غ خ.\n• Idgham (Fusão): antes de ي ر م ل و ن (Yarmalun).\n• Iqlab (Troca para M): antes de ب.\n• Ikhfa (Ocultação): antes das outras 15 letras.", exampleAr: "مِنْ خَوْفٍ • مَن يَعْمَلْ • مِن بَعْدِ", exampleTr: "Min khawf, May-ya mal, Mim-badi" },
+  { num: "Aula 4", title: "Qalqalah (Eco nas 5 letras: ق ط ب ج د)", desc: "Quando uma das 5 letras de 'Qutbu Jadd' (ق ط ب ج د) estiver sem vogal ou no fim da parada, produz-se um pequeno eco seco.", exampleAr: "قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", exampleTr: "Qul huwallahu Ahad, Qul audhu bi-rabbil-Falaq" },
+  { num: "Aula 5", title: "Madd (Alongamento das Vogais)", desc: "As 3 letras de alongamento são ا, و e ي. O Madd natural dura 2 tempos; quando há o sinal (~) antes de Hamza ou Shaddah, alonga-se 4 a 6 tempos.", exampleAr: "وَلَا الضَّالِّينَ • قَالَ", exampleTr: "Wa lad-daallin, Qala" },
+  { num: "Aula 6", title: "Regras do Mim Sakinah (مْ)", desc: "• Ikhfa Shafawi antes de ب.\n• Idgham Mithlayn antes de outro م.\n• Izhar Shafawi (som claro) antes das demais letras.", exampleAr: "تَرْمِيهِم بِحِجَارَةٍ • لَهُم مَّغْفِرَةٌ", exampleTr: "Tarmihim bihijarah, Lahum maghfirah" },
+  { num: "Aula 7", title: "Pronúncia do Nome 'Allah' (Tafkhim e Tarqiq)", desc: "O Lam de اللَّه soa forte/cheio após Fatha (a) ou Damma (u), e suave/fino após Kasra (i).", exampleAr: "قُلْ هُوَ اللَّهُ • بِسْمِ اللَّهِ", exampleTr: "Huwallahu, Bismillahi" }
+];
+
+const TAFSIR_DATA = {
+  1: { title: "Surata 1: Al-Fatiha (A Abertura)", summary: "A Mãe do Livro — recitada em todas as orações.", body: "Resume toda a mensagem do Alcorão: louvor ao Senhor de todos os mundos, Sua misericórdia abrangente, a prestação de contas no Dia do Juízo, a adoração sincera acompanhada do pedido de ajuda somente a Ele, e a súplica pela orientação firme no Caminho Reto." },
+  2: { title: "Surata 2: Al-Baqara e Ayat al-Kursi (2:255)", summary: "A maior surata do Alcorão e o maior versículo.", body: "Estabelece os alicerces da vida espiritual, social e moral do muçulmano. No versículo 255 (Ayat al-Kursi), descreve a grandiosidade absoluta de Allah: O Sempre Vivo, O Sustentador de tudo, a quem nem sono nem cansaço atingem." },
+  18: { title: "Surata 18: Al-Kahf (A Caverna)", summary: "Recomendada todas as sextas-feiras.", body: "Apresenta quatro narrativas que ensinam a vencer quatro grandes provações humanas: a prova da Fé (Jovens da Caverna), a prova da Riqueza (Dono dos Dois Jardins), a prova do Conhecimento (Musa e Al-Khidr) e a prova do Poder (Dhul-Qarnayn)." },
+  36: { title: "Surata 36: Ya-Sin", summary: "O Coração do Alcorão.", body: "Foca na veracidade da mensagem profética, nos sinais de Allah presentes na criação e na certeza da Ressurreição, recordando que o decreto divino realiza-se imediatamente." },
+  67: { title: "Surata 67: Al-Mulk (A Soberania)", summary: "Reflexão recomendada antes de dormir.", body: "Convida à contemplação da harmonia dos céus e lembra que a vida e a morte existem para revelar quem pratica as melhores e mais sinceras ações." },
+  103: { title: "Surata 103: Al-Asr (O Tempo)", summary: "A receita da salvação em 3 versículos.", body: "Alerta que o tempo passa e o ser humano está em perda, salvo quem reúne quatro virtudes: fé autêntica, boas obras, aconselhamento mútuo na verdade e na paciência." },
+  108: { title: "Surata 108: Al-Kawthar (A Abundância)", summary: "Consolo e gratidão prática.", body: "Promete abundância eterna ao Profeta ﷺ e orienta a responder às bênçãos divinas com oração sincera e generosidade dedicada exclusivamente a Allah." },
+  112: { title: "Surata 112: Al-Ikhlas (A Sinceridade)", summary: "Equivale a um terço do Alcorão.", body: "Sintetiza o monoteísmo puro (Tawhid): Allah é absolutamente Único, Eterno, de quem tudo depende, não gerou nem foi gerado, e nada se assemelha a Ele." },
+  113: { title: "Surata 113: Al-Falaq (A Alvorada)", summary: "Refúgio contra males externos.", body: "Ensina a buscar proteção no Senhor da Alvorada contra o mal da criação, os perigos da escuridão, a feitiçaria e a inveja." },
+  114: { title: "Surata 114: An-Nas (Os Humanos)", summary: "Refúgio contra os sussurros internos.", body: "Encerra o Alcorão pedindo proteção ao Senhor, Rei e Divindade da humanidade contra os sussurros ocultos que tentam desviar o coração." }
+};
+
 const HIJRI_MONTHS = [
   { num: 1, name: "Muharram", desc: "Mês sagrado • Ano Novo Islâmico e Ashura" },
   { num: 2, name: "Safar", desc: "2º mês do calendário lunar" },
@@ -258,70 +253,38 @@ const HIJRI_MONTHS = [
   { num: 12, name: "Dhul-Hijjah", desc: "Mês do Hajj, Dia de Arafah e Eid al-Adha" }
 ];
 
-// DATAS IMPORTANTES DO CALENDÁRIO HIJRI
 const HIJRI_DATES = [
   { date: "1 de Muharram", title: "Ano Novo Islâmico (Hégira)", desc: "Marca a migração do Profeta ﷺ de Meca para Medina — início do calendário Hijri." },
-  { date: "10 de Muharram", title: "Dia de Ashura", desc: "Dia em que Allah salvou o Profeta Musa e seu povo. Recomenda-se jejuar nos dias 9 e 10 (expia pecados do ano anterior)." },
-  { date: "1 de Ramadão", title: "Início do Mês Sagrado do Ramadão", desc: "Início do jejum obrigatório, orações de Tarawih, caridade e recitação intensiva do Alcorão." },
-  { date: "Últimas 10 Noites do Ramadão", title: "Laylat al-Qadr (Noite do Decreto)", desc: "Buscada nas noites ímpares (21, 23, 25, 27, 29). Vale mais do que mil meses de adoração." },
-  { date: "1 de Shawwal", title: "Eid al-Fitr", desc: "Celebração alegre do encerramento do Ramadão, com oração do Eid e entrega do Zakat al-Fitr." },
-  { date: "9 de Dhul-Hijjah", title: "Dia de Arafah ⭐", desc: "O melhor dia do ano! Ponto alto do Hajj. Para quem não está no Hajj, jejuar neste dia expia os pecados de 2 anos (anterior e seguinte)." },
-  { date: "10 de Dhul-Hijjah", title: "Eid al-Adha", desc: "Festa do Sacrifício, lembrando a obediência do Profeta Ibrahim (que a paz esteja com ele) e a partilha de carne com os necessitados." }
+  { date: "10 de Muharram", title: "Dia de Ashura", desc: "Dia em que Allah salvou o Profeta Musa e seu povo. Recomenda-se jejuar nos dias 9 e 10." },
+  { date: "1 de Ramadão", title: "Início do Mês Sagrado do Ramadão", desc: "Início do jejum obrigatório, orações de Tarawih, caridade e recitação do Alcorão." },
+  { date: "Últimas 10 Noites do Ramadão", title: "Laylat al-Qadr (Noite do Decreto)", desc: "Buscada nas noites ímpares (21, 23, 25, 27, 29). Vale mais do que mil meses." },
+  { date: "1 de Shawwal", title: "Eid al-Fitr", desc: "Celebração alegre do encerramento do Ramadão, com oração do Eid e Zakat al-Fitr." },
+  { date: "9 de Dhul-Hijjah", title: "Dia de Arafah ⭐", desc: "Ponto alto do Hajj. Para quem não está no Hajj, jejuar neste dia expia pecados menores de 2 anos." },
+  { date: "10 de Dhul-Hijjah", title: "Eid al-Adha", desc: "Festa do Sacrifício, recordando a obediência do Profeta Ibrahim e a partilha com os necessitados." }
 ];
 
-// GUIA DO RAMADÃO & DIA DE ARAFAH
 const RAMADAN_ARAFAH = [
-  {
-    badge: "Mês Sagrado",
-    title: "🌙 Guia Prático do Ramadão",
-    desc: "• Suhoor: faça a refeição abençoada antes do Fajr, mesmo que seja um gole de água e tâmaras.\n• Durante o dia: abstenha-se de comida, bebida e maus hábitos; proteja a língua e multiplique a leitura do Alcorão.\n• Iftar: apresse a quebra do jejum assim que o Maghrib entrar e faça Dua, pois a súplica do jejuador é aceita.\n• Zakat al-Fitr: pague antes da oração do Eid para purificar o jejum e alegrar os necessitados."
-  },
-  {
-    badge: "9 de Dhul-Hijjah",
-    title: "⛰️ Especial: Dia de Arafah",
-    desc: "O Profeta ﷺ disse que não há dia em que Allah liberte mais servos do Fogo do que o Dia de Arafah.\n• O que fazer: Jejuar (para quem não está no Hajj), multiplicar o Dhikr ('La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay'in qadir'), pedir perdão e fazer muitas Duas sinceras antes do pôr do sol."
-  }
+  { badge: "Mês Sagrado", title: "🌙 Guia Prático do Ramadão", desc: "• Suhoor: faça a refeição abençoada antes do Fajr.\n• Durante o dia: abstenha-se de comida, bebida e maus hábitos; multiplique a leitura do Alcorão.\n• Iftar: quebre o jejum assim que o Maghrib entrar e faça Dua.\n• Zakat al-Fitr: entregue antes da oração do Eid." },
+  { badge: "9 de Dhul-Hijjah", title: "⛰️ Especial: Dia de Arafah", desc: "Um dos dias mais abençoados do ano.\n• O que fazer: Jejuar (para quem não realiza o Hajj), multiplicar o Dhikr, pedir perdão e fazer súplicas sinceras até o pôr do sol." }
 ];
 
-// JEJUM VOLUNTÁRIO & DIAS RECOMENDADOS PARA JEJUAR
 const VOLUNTARY_FASTING = [
-  { title: "Segundas e Quintas-feiras", badge: "Semanal", desc: "O Profeta ﷺ jejuava regularmente nestes dois dias porque as ações dos servos são apresentadas a Allah às segundas e quintas." },
-  { title: "Dias Brancos (Ayyam al-Bid: 13, 14 e 15 Hijri)", badge: "Mensal", desc: "Três dias de lua cheia em cada mês islâmico. Jejuar 3 dias por mês equivale em recompensa a jejuar o ano inteiro." },
-  { title: "Dia de Arafah (9 de Dhul-Hijjah)", badge: "Anual ⭐", desc: "Expia os pecados menores do ano passado e do ano seguinte (Sahih Muslim 1162)." },
-  { title: "6 Dias de Shawwal", badge: "Após o Ramadão", desc: "Quem jejua o Ramadão e acrescenta 6 dias em Shawwal recebe recompensa equivalente ao jejum de um ano inteiro." },
-  { title: "Ashura (9 e 10 de Muharram)", badge: "Anual", desc: "Expia os pecados do ano anterior. É Sunnah jejuar o dia 9 junto ao dia 10." },
-  { title: "Dias em que NÃO é permitido jejuar", badge: "Atenção", desc: "É proibido jejuar nos dois dias de Eid (Eid al-Fitr e Eid al-Adha) e nos 3 dias de Tashriq (11, 12 e 13 de Dhul-Hijjah)." }
+  { title: "Segundas e Quintas-feiras", badge: "Semanal", desc: "Sunnah regular do Profeta ﷺ; as ações são apresentadas a Allah nesses dois dias." },
+  { title: "Dias Brancos (13, 14 e 15 Hijri)", badge: "Mensal", desc: "Três dias de lua cheia por mês, equivalentes em recompensa ao jejum do ano inteiro." },
+  { title: "Dia de Arafah (9 de Dhul-Hijjah)", badge: "Anual ⭐", desc: "Expia os pecados menores do ano anterior e do ano seguinte." },
+  { title: "6 Dias de Shawwal", badge: "Após o Ramadão", desc: "Junto ao Ramadão, equivale à recompensa de jejuar o ano inteiro." },
+  { title: "Ashura (9 e 10 de Muharram)", badge: "Anual", desc: "Expia faltas do ano passado; recomenda-se unir o dia 9 ao dia 10." },
+  { title: "Dias em que NÃO se jejua", badge: "Atenção", desc: "É proibido jejuar nos dias de Eid al-Fitr, Eid al-Adha e nos 3 dias de Tashriq (11, 12 e 13 de Dhul-Hijjah)." }
 ];
 
 const STORIES = [
-  {
-    title: "Profeta Ibrahim (Abraão) — A Firmeza na Fé",
-    summary: "A coragem diante da idolatria e a construção da Kaaba em Meca.",
-    body: "O Profeta Ibrahim (que a paz esteja com ele) cresceu em uma sociedade que adorava estátuas. Desde jovem, refletiu sobre as estrelas, a lua e o sol, compreendendo que tudo o que desaparece não pode ser o Criador Eterno. Mais tarde, junto ao seu filho Ismail, ergueu os alicerces da Kaaba em Meca, deixando um legado eterno de monoteísmo, confiança total em Allah e hospitalidade."
-  },
-  {
-    title: "Profeta Musa (Moisés) — Confiança nas Dificuldades",
-    summary: "A proteção divina desde o rio Nilo até a libertação do seu povo.",
-    body: "Nascido em tempos difíceis no Egito, Musa foi protegido por Allah desde bebê, quando sua mãe o colocou nas águas do Nilo confiando na promessa divina. Quando o mar estava à frente e o exército do Faraó atrás, Musa declarou com fé inabalável: 'De modo algum! Em verdade, meu Senhor está comigo; Ele me guiará.' E Allah abriu o mar diante deles."
-  },
-  {
-    title: "Profeta Yusuf (José) — Paciência e Perdão",
-    summary: "Da injustiça do poço e da prisão até a liderança com misericórdia.",
-    body: "A história de Yusuf é chamada no Alcorão de 'a mais bela das narrativas' (Surata 12). Mesmo traído por inveja, vendido e preso injustamente, manteve honestidade, gratidão e paciência bonita (Sabr Jamil). Quando Allah o elevou no Egito e seus irmãos precisaram de ajuda, escolheu o perdão em vez da vingança."
-  },
-  {
-    title: "Profeta Nuh (Noé) — Perseverança por Séculos",
-    summary: "950 anos convidando seu povo ao bem sem jamais desistir.",
-    body: "O Profeta Nuh convidou seu povo à verdade dia e noite por 950 anos. Apesar das zombarias enquanto construía a arca sob ordem de Allah, permaneceu firme. Sua história ensina que o sucesso diante de Allah está na sinceridade do esforço e na constância."
-  },
-  {
-    title: "Profeta Muhammad ﷺ — Misericórdia para os Mundos",
-    summary: "O caráter nobre, a revelação na Caverna de Hira e o perdão em Meca.",
-    body: "Antes mesmo da profecia, Muhammad ﷺ era conhecido em Meca como Al-Amin (O Confiável) e As-Sadiq (O Verídico). Aos 40 anos, na Caverna de Hira, recebeu a primeira revelação pelo anjo Jibril: 'Lê, em nome do teu Senhor que criou!' (Surata Al-Alaq). Mesmo após anos de perseguição, quando retornou vitorioso a Meca, perdoou aqueles que o haviam maltratado."
-  }
+  { title: "Profeta Ibrahim (Abraão) — A Firmeza na Fé", summary: "A coragem diante da idolatria e a construção da Kaaba.", body: "Ibrahim (que a paz esteja com ele) refletiu sobre a criação e reconheceu o Criador Único. Mais tarde, junto com seu filho Ismail, ergueu os alicerces da Kaaba em Meca, deixando um legado eterno de monoteísmo, hospitalidade e confiança plena em Allah." },
+  { title: "Profeta Musa (Moisés) — Confiança nas Dificuldades", summary: "A proteção divina desde o Nilo até a libertação do seu povo.", body: "Protegido por Allah desde bebê no rio Nilo, Musa enfrentou o Faraó com firmeza. Diante do mar e do exército perseguidor, afirmou com fé serena que o seu Senhor estava com ele e o guiaria." },
+  { title: "Profeta Yusuf (José) — Paciência e Perdão", summary: "Da provação no poço e na prisão até o perdão generoso.", body: "Chamada no Alcorão de 'a mais bela das narrativas' (Surata 12), a história de Yusuf ensina integridade, gratidão e paciência bonita até nos momentos mais injustos, coroando tudo com o perdão aos irmãos." },
+  { title: "Profeta Nuh (Noé) — Perseverança por Séculos", summary: "950 anos convidando seu povo ao bem sem desistir.", body: "Nuh permaneceu firme por séculos mesmo diante das zombarias, ensinando que o valor do servo diante de Allah está na sinceridade do esforço e na constância." },
+  { title: "Profeta Muhammad ﷺ — Misericórdia para os Mundos", summary: "Caráter nobre, Caverna de Hira e perdão em Meca.", body: "Conhecido como Al-Amin (O Confiável) antes mesmo da profecia, recebeu a primeira revelação na Caverna de Hira aos 40 anos e deu o maior exemplo de perdão e misericórdia ao retornar a Meca." }
 ];
 
-// Todas as 114 Suratas: [número, nome, árabe, tradução PT, versículos, revelação]
 const SURAHS = [
   [1,"Al-Fatiha","الفاتحة","A Abertura",7,"Meca"],
   [2,"Al-Baqara","البقرة","A Vaca",286,"Medina"],
@@ -440,45 +403,32 @@ const SURAHS = [
 ];
 
 const QUIZ_BANK = [
-  { cat:"pilares", q:"Quantos são os pilares fundamentais do Islã?", opts:["3 pilares","4 pilares","5 pilares","6 pilares"], ans:2, exp:"Os 5 pilares são: Shahada, Salat, Zakat, Sawm (jejum no Ramadão) e Hajj." },
-  { cat:"pilares", q:"Qual é o primeiro pilar do Islã?", opts:["Salat","Shahada","Zakat","Hajj"], ans:1, exp:"A Shahada é o testemunho de que não há divindade senão Allah e que Muhammad ﷺ é Seu mensageiro." },
+  { cat:"pilares", q:"Quantos são os pilares fundamentais do Islã?", opts:["3 pilares","4 pilares","5 pilares","6 pilares"], ans:2, exp:"Os 5 pilares são: Shahada, Salat, Zakat, Sawm e Hajj." },
+  { cat:"pilares", q:"Qual é a porcentagem anual padrão do Zakat sobre a riqueza elegível?", opts:["1%","2,5%","5%","10%"], ans:1, exp:"O Zakat obrigatório corresponde a 2,5% da riqueza acima do Nisab mantida por um ano lunar." },
   { cat:"pilares", q:"Quantas orações obrigatórias (Salat) o muçulmano realiza por dia?", opts:["3","4","5","7"], ans:2, exp:"São 5 orações diárias obrigatórias: Fajr, Dhuhr, Asr, Maghrib e Isha." },
   { cat:"pilares", q:"Qual oração é realizada logo após o pôr do sol?", opts:["Fajr","Asr","Maghrib","Isha"], ans:2, exp:"Maghrib é feita imediatamente após o pôr do sol." },
-  { cat:"pilares", q:"O que é o Zakat?", opts:["Jejum voluntário","Caridade obrigatória anual","Oração da noite","Peregrinação menor"], ans:1, exp:"O Zakat é o terceiro pilar do Islã: purificação da riqueza através da doação anual obrigatória." },
-  { cat:"pilares", q:"Em qual mês islâmico é obrigatório o jejum (Sawm)?", opts:["Shawwal","Muharram","Ramadão","Dhul-Hijjah"], ans:2, exp:"O jejum obrigatório ocorre durante todo o nono mês islâmico: o Ramadão." },
-  { cat:"pilares", q:"Para qual cidade os muçulmanos se voltam durante a oração (Qibla)?", opts:["Medina","Jerusalém","Meca","Cairo"], ans:2, exp:"Todos os muçulmanos se voltam para a Kaaba, localizada em Meca." },
-  { cat:"pilares", q:"Qual é o nome da peregrinação obrigatória a Meca (5º pilar)?", opts:["Umrah","Hajj","Hijrah","Jumu'ah"], ans:1, exp:"O Hajj é obrigatório pelo menos uma vez na vida para quem possui condições físicas e financeiras." },
-  { cat:"pilares", q:"Qual oração diária acontece antes do nascer do sol?", opts:["Fajr","Dhuhr","Asr","Isha"], ans:0, exp:"Fajr é a oração da alvorada, realizada antes do nascer do sol." },
+  { cat:"pilares", q:"Em qual mês islâmico é obrigatório o jejum (Sawm)?", opts:["Shawwal","Muharram","Ramadão","Dhul-Hijjah"], ans:2, exp:"O jejum obrigatório ocorre durante todo o 9º mês islâmico: o Ramadão." },
+  { cat:"pilares", q:"Para qual cidade os muçulmanos se voltam na oração (Qibla)?", opts:["Medina","Jerusalém","Meca","Cairo"], ans:2, exp:"Todos os muçulmanos se voltam para a Kaaba em Meca." },
   { cat:"pilares", q:"O que significa 'Wudu'?", opts:["Súplica após a oração","Ablução de purificação antes da oração","Sermão de sexta-feira","Chamado à oração"], ans:1, exp:"Wudu é a ablução ritual com água realizada antes do Salat." },
 
-  { cat:"profetas", q:"Qual profeta construiu a Kaaba junto com seu filho Ismail?", opts:["Musa","Ibrahim","Dawud","Sulayman"], ans:1, exp:"O Profeta Ibrahim (Abraão) e seu filho Ismail ergueram os alicerces da Kaaba em Meca." },
-  { cat:"profetas", q:"Qual profeta foi engolido por um grande peixe e suplicou a Allah na escuridão?", opts:["Yunus","Nuh","Ayyub","Zakariya"], ans:0, exp:"O Profeta Yunus (Jonas) suplicou a Allah no ventre do grande peixe e foi salvo." },
-  { cat:"profetas", q:"Quem foi o primeiro profeta e o primeiro ser humano criado por Allah?", opts:["Nuh","Idris","Adam","Ibrahim"], ans:2, exp:"Adam (Adão) foi o primeiro ser humano e o primeiro profeta." },
-  { cat:"profetas", q:"Qual profeta recebeu o poder de conversar com pássaros e formigas?", opts:["Sulayman","Isa","Yusuf","Harun"], ans:0, exp:"Allah concedeu ao Profeta Sulayman (Salomão) a compreensão da linguagem das aves e formigas." },
-  { cat:"profetas", q:"Qual profeta é famoso pela sua paciência exemplar durante uma longa provação?", opts:["Ayyub","Hud","Salih","Lut"], ans:0, exp:"O Profeta Ayyub (Jó) é o grande símbolo de paciência e gratidão." },
-  { cat:"profetas", q:"Qual livro sagrado foi revelado ao Profeta Dawud (Davi)?", opts:["Tawrat","Injil","Zabur","Alcorão"], ans:2, exp:"O Zabur (Salmos) foi revelado ao Profeta Dawud." },
-  { cat:"profetas", q:"Qual profeta foi enviado ao Faraó no Egito?", opts:["Ibrahim","Musa","Nuh","Shu'ayb"], ans:1, exp:"O Profeta Musa (Moisés), junto com Harun, foi enviado ao Faraó." },
-  { cat:"profetas", q:"Qual profeta interpretava sonhos com precisão e governou os celeiros do Egito?", opts:["Yusuf","Yaqub","Ishaq","Ismail"], ans:0, exp:"O Profeta Yusuf (José) interpretou o sonho do rei sobre os 7 anos de fartura e 7 de seca." },
+  { cat:"profetas", q:"Qual profeta construiu a Kaaba junto com seu filho Ismail?", opts:["Musa","Ibrahim","Dawud","Sulayman"], ans:1, exp:"O Profeta Ibrahim e seu filho Ismail ergueram os alicerces da Kaaba em Meca." },
+  { cat:"profetas", q:"Qual profeta foi engolido por um grande peixe?", opts:["Yunus","Nuh","Ayyub","Zakariya"], ans:0, exp:"O Profeta Yunus (Jonas) suplicou a Allah no ventre do grande peixe e foi salvo." },
+  { cat:"profetas", q:"Quem foi o primeiro ser humano e primeiro profeta criado por Allah?", opts:["Nuh","Idris","Adam","Ibrahim"], ans:2, exp:"Adam (Adão) foi o primeiro ser humano e primeiro profeta." },
+  { cat:"profetas", q:"Qual profeta compreendia a linguagem das aves e formigas?", opts:["Sulayman","Isa","Yusuf","Harun"], ans:0, exp:"Allah concedeu ao Profeta Sulayman esse dom único." },
+  { cat:"profetas", q:"Qual profeta é símbolo de paciência durante uma longa provação de saúde?", opts:["Ayyub","Hud","Salih","Lut"], ans:0, exp:"O Profeta Ayyub (Jó) é lembrado pela sua paciência exemplar." },
   { cat:"profetas", q:"Quem é o último e selo dos profetas no Islã?", opts:["Isa","Musa","Ibrahim","Muhammad ﷺ"], ans:3, exp:"O Profeta Muhammad ﷺ é o Selo dos Profetas." },
-  { cat:"profetas", q:"Qual anjo trazia a revelação de Allah aos profetas?", opts:["Mikail","Israfil","Jibril","Malik"], ans:2, exp:"O anjo Jibril (Gabriel) transmitia as revelações divinas." },
+  { cat:"profetas", q:"Qual anjo transmitia a revelação divina aos profetas?", opts:["Mikail","Israfil","Jibril","Malik"], ans:2, exp:"O anjo Jibril (Gabriel) foi o mensageiro das revelações." },
 
-  { cat:"alcorao", q:"Quantas suratas (capítulos) existem no Sagrado Alcorão?", opts:["99","104","114","120"], ans:2, exp:"O Sagrado Alcorão possui exatamente 114 suratas." },
+  { cat:"alcorao", q:"Quantas suratas existem no Sagrado Alcorão?", opts:["99","104","114","120"], ans:2, exp:"O Sagrado Alcorão possui 114 suratas." },
   { cat:"alcorao", q:"Qual é a maior surata do Alcorão?", opts:["Al-Imran","Al-Baqara","An-Nisa","Al-A'raf"], ans:1, exp:"Al-Baqara (Surata 2) tem 286 versículos." },
   { cat:"alcorao", q:"Qual é a menor surata do Alcorão?", opts:["Al-Ikhlas","Al-Asr","Al-Kawthar","An-Nas"], ans:2, exp:"Al-Kawthar (Surata 108) tem apenas 3 versículos curtos." },
-  { cat:"alcorao", q:"Qual surata é conhecida como o 'Coração do Alcorão'?", opts:["Al-Mulk","Ya-Sin","Ar-Rahman","Al-Kahf"], ans:1, exp:"A Surata Ya-Sin (Surata 36) é conhecida como o Coração do Alcorão." },
-  { cat:"alcorao", q:"Qual foi a primeira palavra revelada do Alcorão ao Profeta Muhammad ﷺ?", opts:["Bismillah","Iqra (Lê)","Qul (Dize)","Alhamdulillah"], ans:1, exp:"A primeira revelação começou com 'Iqra!' (Lê!), na Surata Al-Alaq (96:1)." },
-  { cat:"alcorao", q:"Qual é a única surata do Alcorão que NÃO começa com Bismillah?", opts:["Al-Fatiha","At-Tawba","Al-Anfal","Al-Ikhlas"], ans:1, exp:"A Surata At-Tawba (Surata 9) não começa com a Tasmiyah." },
-  { cat:"alcorao", q:"Qual surata é recomendada ler todas as sextas-feiras?", opts:["Al-Kahf","Al-Baqara","Yusuf","Nuh"], ans:0, exp:"A leitura da Surata Al-Kahf (18) às sextas-feiras é fortemente recomendada." },
-  { cat:"alcorao", q:"Qual versículo é conhecido como Ayat al-Kursi?", opts:["Al-Fatiha 1:1","Al-Baqara 2:255","Al-Ikhlas 112:1","An-Nur 24:35"], ans:1, exp:"Ayat al-Kursi é o versículo 255 da Surata Al-Baqara." },
-  { cat:"alcorao", q:"Quantas letras fazem parte da regra de Qalqalah no Tajwid?", opts:["3 letras","5 letras (ق ط ب ج د)","7 letras","10 letras"], ans:1, exp:"As 5 letras de Qalqalah são reunidas na frase 'Qutbu Jadd': ق ط ب ج د." },
-  { cat:"alcorao", q:"Qual surata equivale em recompensa a um terço do Alcorão?", opts:["Al-Falaq","Al-Ikhlas","An-Nas","Al-Kafirun"], ans:1, exp:"A Surata Al-Ikhlas (112) equivale a um terço do Alcorão." },
+  { cat:"alcorao", q:"Qual surata é conhecida como o 'Coração do Alcorão'?", opts:["Al-Mulk","Ya-Sin","Ar-Rahman","Al-Kahf"], ans:1, exp:"Ya-Sin (Surata 36) é chamada de Coração do Alcorão." },
+  { cat:"alcorao", q:"Qual é a única surata que NÃO começa com Bismillah?", opts:["Al-Fatiha","At-Tawba","Al-Anfal","Al-Ikhlas"], ans:1, exp:"At-Tawba (Surata 9) é a única que não começa com Tasmiyah." },
+  { cat:"alcorao", q:"Quantas letras pertencem à regra de Qalqalah no Tajwid?", opts:["3 letras","5 letras (ق ط ب ج د)","7 letras","10 letras"], ans:1, exp:"As 5 letras de Qalqalah são reunidas em 'Qutbu Jadd': ق ط ب ج د." },
 
-  { cat:"historia", q:"Em qual dia do calendário Hijri ocorre o Dia de Arafah?", opts:["1 de Ramadão","10 de Muharram","9 de Dhul-Hijjah","1 de Shawwal"], ans:2, exp:"O Dia de Arafah ocorre no dia 9 de Dhul-Hijjah, véspera do Eid al-Adha." },
-  { cat:"historia", q:"Quantos anos de pecados menores o jejum do Dia de Arafah expia (segundo Sahih Muslim)?", opts:["1 mês","6 meses","2 anos (anterior e seguinte)","10 anos"], ans:2, exp:"Segundo Sahih Muslim 1162, o jejum do Dia de Arafah expia o ano anterior e o ano seguinte." },
-  { cat:"historia", q:"Quais são os dois dias da semana recomendados para jejum voluntário?", opts:["Domingo e Terça","Segunda e Quinta","Quarta e Sexta","Sexta e Sábado"], ans:1, exp:"O Profeta ﷺ recomendou jejuar às segundas e quintas-feiras." },
-  { cat:"historia", q:"Quais são os 'Dias Brancos' (Ayyam al-Bid) recomendados para jejuar todo mês?", opts:["1, 2 e 3","10, 11 e 12","13, 14 e 15","27, 28 e 29"], ans:2, exp:"Os Dias Brancos são os dias 13, 14 e 15 de cada mês lunar Hijri." },
-  { cat:"historia", q:"Em qual caverna o Profeta Muhammad ﷺ recebeu a primeira revelação?", opts:["Caverna de Thawr","Caverna de Hira","Caverna de Uhud","Caverna de Safa"], ans:1, exp:"A primeira revelação ocorreu na Caverna de Hira." },
-  { cat:"historia", q:"Qual é o nome da noite no Ramadão que vale mais do que mil meses?", opts:["Laylat al-Miraj","Laylat al-Qadr","Eid al-Fitr","Ashura"], ans:1, exp:"Laylat al-Qadr (A Noite do Decreto) está nas últimas 10 noites ímpares do Ramadão." },
-  { cat:"historia", q:"Como se chama a refeição feita antes do Fajr durante o Ramadão?", opts:["Iftar","Suhoor","Walima","Aqiqah"], ans:1, exp:"Suhoor é feita antes da alvorada; Iftar é a quebra do jejum no pôr do sol." },
-  { cat:"historia", q:"Quem foi o primeiro muçulmano a fazer o chamado à oração (Adhan)?", opts:["Abu Bakr","Umar ibn al-Khattab","Bilal ibn Rabah","Ali ibn Abi Talib"], ans:2, exp:"Bilal ibn Rabah foi o primeiro Muadhin do Islã." }
+  { cat:"historia", q:"Em qual dia do calendário Hijri ocorre o Dia de Arafah?", opts:["1 de Ramadão","10 de Muharram","9 de Dhul-Hijjah","1 de Shawwal"], ans:2, exp:"O Dia de Arafah é em 9 de Dhul-Hijjah, véspera do Eid al-Adha." },
+  { cat:"historia", q:"Quais são os dois dias da semana recomendados para jejum voluntário?", opts:["Domingo e Terça","Segunda e Quinta","Quarta e Sexta","Sexta e Sábado"], ans:1, exp:"Segundas e quintas-feiras são dias recomendados de jejum voluntário." },
+  { cat:"historia", q:"Quais são os 'Dias Brancos' (Ayyam al-Bid) em cada mês Hijri?", opts:["1, 2 e 3","10, 11 e 12","13, 14 e 15","27, 28 e 29"], ans:2, exp:"Os Dias Brancos são 13, 14 e 15 de cada mês lunar islâmico." },
+  { cat:"historia", q:"Quantos são os Belos Nomes de Allah (Asma ul-Husna) tradicionalmente memorizados?", opts:["50","70","99","114"], ans:2, exp:"Os Belos Nomes de Allah (Asma ul-Husna) somam 99 nomes." },
+  { cat:"historia", q:"Quem foi o primeiro muçulmano a fazer o chamado à oração (Adhan)?", opts:["Abu Bakr","Umar","Bilal ibn Rabah","Ali"], ans:2, exp:"Bilal ibn Rabah foi escolhido pelo Profeta ﷺ como o primeiro Muadhin." }
 ];
