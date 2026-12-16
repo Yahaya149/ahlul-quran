@@ -25,7 +25,9 @@ jobs:
           java-version: '17'
 
       - name: Instalar dependências e plugin de áudio nativo
-        run: npm install --legacy-peer-deps
+        run: |
+          npm install --legacy-peer-deps
+          sed -i 's/VERSION_21/VERSION_17/g; s/of(21)/of(17)/g' node_modules/@capacitor-community/text-to-speech/android/build.gradle
 
       - name: Gerar imagens do ícone oficial e splash
         run: |
