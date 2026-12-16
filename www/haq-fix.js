@@ -1,5 +1,5 @@
 // =========================================================
-// CORREÇÃO DEFINITIVA DOS CANAIS MOVTV / HAQ TV (HTTP NATIVO)
+// CANAL DE HAQ EXCLUSIVO (FILTRA E OCULTA TODOS OS OUTROS CANAIS)
 // =========================================================
 
 let activeHlsInstance = null;
@@ -9,6 +9,21 @@ function destroyHls() {
     try { activeHlsInstance.destroy(); } catch {}
     activeHlsInstance = null;
   }
+}
+
+function isOnlyHaqTV(ch) {
+  const name = String(ch?.title || ch?.name || "").trim();
+  return /haq/i.test(name);
+}
+
+function extractMovTVList(root) {
+  if (Array.isArray(root?.data)) return root.data;
+  if (root?.data && typeof root.data === "object") {
+    for (const k of ["tv", "tvs", "channels", "content", "items", "list"]) {
+      if (Array.isArray(root.data[k])) return root.data[k];
+    }
+  }
+  return [];
 }
 
 async function movNativeGet(ep, extra = {}, off = null, lim = 100) {
@@ -41,7 +56,6 @@ async function movNativeGet(ep, extra = {}, off = null, lim = 100) {
     "Accept": "application/json"
   };
 
-  // 1. Usa o HTTP Nativo do Capacitor (ignora CORS e Mixed Content no Android!)
   const capHttp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp;
   if (capHttp && typeof capHttp.get === "function") {
     const res = await capHttp.get({ url, headers, connectTimeout: 15000, readTimeout: 15000 });
@@ -49,47 +63,74 @@ async function movNativeGet(ep, extra = {}, off = null, lim = 100) {
     return typeof res.data === "string" ? JSON.parse(res.data) : res.data;
   }
 
-  // 2. Fallback para navegador
   const r = await fetch(url, { headers, cache: "no-store" });
   const text = await r.text();
   if (!r.ok) throw new Error("HTTP " + r.status);
   return JSON.parse(text);
 }
 
-// Sobrescreve o carregador de canais com HTTP Nativo
+// Carrega SOMENTE a Haq TV (descarta todos os outros canais)
 async function loadHaqChannels() {
   const loader = $("loadingHaq");
   loader.classList.remove("hidden");
-  loader.textContent = "Conectando ao servidor MOVTV (HTTP Nativo)...";
+  loader.textContent = "Conectando ao Canal de Haq (Haq TV)...";
   try {
-    const root = await movNativeGet("/partner/content/getAllTV", {}, 0, 100);
-    if (root && root.code !== undefined && Number(root.code) !== 0) {
-      throw new Error(root.message || "Código " + root.code);
+    const root1 = await movNativeGet("/partner/content/getAllTV", {}, 0, 100);
+    if (root1 && root1.code !== undefined && Number(root1.code) !== 0) {
+      throw new Error(root1.message || "Código " + root1.code);
     }
 
-    let list = [];
-    if (Array.isArray(root?.data)) list = root.data;
-    else if (root?.data && typeof root.data === "object") {
-      for (const k of ["tv", "tvs", "channels", "content", "items", "list"]) {
-        if (Array.isArray(root.data[k])) {
-          list = root.data[k];
-          break;
-        }
-      }
+    let onlyHaq = extractMovTVList(root1).filter(isOnlyHaqTV);
+
+    // Se a Haq TV não estiver nos 100 primeiros, verifica a página seguinte
+    if (!onlyHaq.length) {
+      try {
+        const root2 = await movNativeGet("/partner/content/getAllTV", {}, 100, 100);
+        onlyHaq = extractMovTVList(root2).filter(isOnlyHaqTV);
+      } catch {}
     }
 
-    haqState.channels = list;
+    haqState.channels = onlyHaq;
     haqState.loaded = true;
     loader.classList.add("hidden");
     renderHaqChannels();
-    if (list.length) showToast(`${list.length} canais carregados!`);
+    if (onlyHaq.length) showToast("Canal de Haq pronto!");
   } catch (err) {
-    loader.innerHTML = `Erro ao conectar à MOVTV (${err.message || "sem sinal"}). Verifique a ligação de rede e toque em Atualizar.`;
+    loader.innerHTML = `Não foi possível carregar o Canal de Haq (${err.message || "sem sinal"}). Verifique a rede e toque em Atualizar.`;
   }
 }
 
-// Sobrescreve o player de TV com suporte nativo + fallback HLS.js
+// Renderiza EXCLUSIVAMENTE a Haq TV em destaque
+function renderHaqChannels() {
+  const grid = $("gridHaqCanais");
+  grid.style.gridTemplateColumns = "1fr";
+  const list = (haqState.channels || []).filter(isOnlyHaqTV);
+
+  grid.innerHTML = "";
+  if (!list.length) {
+    grid.innerHTML = `<div class="reader-status">Canal de Haq não encontrado no sinal neste momento. Toque em "Atualizar Haq TV".</div>`;
+    return;
+  }
+
+  list.forEach((ch) => {
+    const name = String(ch.title || ch.name || "Haq TV").trim();
+    const img = ch.thumb || ch.poster || ch.image || ch.cover || ch.logo || "";
+    const card = document.createElement("div");
+    card.className = "channel haq-highlight";
+    card.innerHTML = `
+      <div class="channel-poster">
+        ${img ? `<img src="${img}" alt="${name}" onerror="this.style.display='none'" />` : `<span style="font-size:34px">📺</span>`}
+        <span class="play-badge">⭐ ASSISTIR AO VIVO</span>
+      </div>
+      <div class="channel-title" style="font-size:15px;padding:12px">📺 ${name}</div>
+    `;
+    card.onclick = () => openHaqPlayer(ch);
+    grid.appendChild(card);
+  });
+}
+
 async function openHaqPlayer(ch) {
+  if (!isOnlyHaqTV(ch)) return;
   const id = ch?.id || ch?.tv_id || ch?.tvId;
   const name = String(ch?.title || ch?.name || "Canal de Haq").trim();
   const modal = $("modalCanal"), video = $("videoCanal"), msg = $("playerMessageCanal");
@@ -123,7 +164,7 @@ async function openHaqPlayer(ch) {
     }
 
     if (!url) {
-      msg.innerHTML = "Stream do canal indisponível no momento.";
+      msg.innerHTML = "Stream do Canal de Haq indisponível no momento.";
       return;
     }
 
@@ -138,14 +179,13 @@ async function openHaqPlayer(ch) {
           video.play().catch(() => {});
         });
         activeHlsInstance.on(window.Hls.Events.ERROR, (_, data) => {
-          if (data.fatal) msg.innerHTML = "Não foi possível reproduzir este canal agora.";
+          if (data.fatal) msg.innerHTML = "Não foi possível reproduzir o Canal de Haq agora.";
         });
       } else {
-        msg.innerHTML = "Não foi possível reproduzir este canal no momento.";
+        msg.innerHTML = "Não foi possível reproduzir o Canal de Haq no momento.";
       }
     };
 
-    // Tenta player nativo do Android primeiro (reproduz .m3u8 sem CORS)
     video.onerror = () => {
       video.onerror = null;
       startHlsFallback();
@@ -157,12 +197,31 @@ async function openHaqPlayer(ch) {
       msg.classList.remove("show");
     });
   } catch (err) {
-    msg.innerHTML = `Erro ao abrir canal (${err.message || "rede"}). Tente novamente.`;
+    msg.innerHTML = `Erro ao abrir Canal de Haq (${err.message || "rede"}). Tente novamente.`;
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if ($("btn-reload-haq")) $("btn-reload-haq").onclick = loadHaqChannels;
+  // Oculta pesquisa e botão "Todos os Canais MOVTV" para deixar SOMENTE a Haq TV
+  const filters = $("haq-filters");
+  if (filters) filters.classList.add("hidden");
+  const searchBox = $("searchHaqCanais")?.closest(".search-box");
+  if (searchBox) searchBox.classList.add("hidden");
+
+  if ($("btn-reload-haq")) {
+    $("btn-reload-haq").textContent = "↻ Atualizar Haq TV";
+    $("btn-reload-haq").onclick = loadHaqChannels;
+  }
+
+  if ($("btn-watch-haq-direct")) {
+    $("btn-watch-haq-direct").onclick = async () => {
+      if (!haqState.loaded) await loadHaqChannels();
+      const haq = (haqState.channels || []).find(isOnlyHaqTV);
+      if (haq) openHaqPlayer(haq);
+      else showToast("Canal de Haq indisponível no momento. Tente atualizar.");
+    };
+  }
+
   if ($("closeModalCanal")) {
     $("closeModalCanal").onclick = () => {
       destroyHls();
