@@ -1,5 +1,4 @@
 import os
-import re
 from PIL import Image
 
 src = "assets/icon.jpg" if os.path.exists("assets/icon.jpg") else "assets/icon.png"
@@ -15,11 +14,9 @@ def make_square(im, size, pad_ratio=1.0):
 
 if os.path.exists(src):
     base = Image.open(src).convert("RGBA")
-    # Logo interna no app
     os.makedirs("www", exist_ok=True)
     make_square(base, 256, 0.96).save("www/logo.png")
 
-    # Se o projeto Android já existe, sobrescreve diretamente TODOS os ícones do Android
     if os.path.isdir(res_dir):
         densities = {
             "mipmap-mdpi": (48, 108),
@@ -35,13 +32,11 @@ if os.path.exists(src):
             make_square(base, icon_px, 0.96).save(os.path.join(path, "ic_launcher_round.png"))
             make_square(base, fg_px, 0.68).save(os.path.join(path, "ic_launcher_foreground.png"))
 
-        # Fundo preto no ícone adaptativo
         bg_xml = os.path.join(res_dir, "values", "ic_launcher_background.xml")
         os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
         with open(bg_xml, "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n  <color name="ic_launcher_background">#000000</color>\n</resources>\n')
 
-        # Splash preta com a logo dourada centralizada
         for root, _, files in os.walk(res_dir):
             for fn in files:
                 if fn == "splash.png":
@@ -54,19 +49,34 @@ if os.path.exists(src):
                     logo_sp.thumbnail((side, side), Image.LANCZOS)
                     sp.paste(logo_sp, ((w - logo_sp.width) // 2, (h - logo_sp.height) // 2), logo_sp)
                     sp.save(sp_path)
-        print("Icones oficiais e splash aplicados diretamente no Android!")
-else:
-    print("AVISO: assets/icon.jpg nao encontrado!")
 
-# Patch no AndroidManifest.xml (HTTP para Haq TV + Microfone para Tajwid e Dado Magico)
+# Criar network_security_config.xml para liberar HTTP (MOVTV / Haq TV) em qualquer Android
+if os.path.isdir(res_dir):
+    xml_dir = os.path.join(res_dir, "xml")
+    os.makedirs(xml_dir, exist_ok=True)
+    with open(os.path.join(xml_dir, "network_security_config.xml"), "w", encoding="utf-8") as f:
+        f.write(
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            '<network-security-config>\n'
+            '    <base-config cleartextTrafficPermitted="true">\n'
+            '        <trust-anchors>\n'
+            '            <certificates src="system" />\n'
+            '        </trust-anchors>\n'
+            '    </base-config>\n'
+            '</network-security-config>\n'
+        )
+
 manifest = "android/app/src/main/AndroidManifest.xml"
 if os.path.exists(manifest):
     with open(manifest, "r", encoding="utf-8") as f:
         xml = f.read()
     if "usesCleartextTraffic" not in xml:
         xml = xml.replace("<application", '<application android:usesCleartextTraffic="true"', 1)
+    if "networkSecurityConfig" not in xml:
+        xml = xml.replace("<application", '<application android:networkSecurityConfig="@xml/network_security_config"', 1)
     for perm in [
         "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
     ]:
@@ -74,4 +84,4 @@ if os.path.exists(manifest):
             xml = xml.replace("</manifest>", f'    <uses-permission android:name="{perm}" />\n</manifest>')
     with open(manifest, "w", encoding="utf-8") as f:
         f.write(xml)
-    print("AndroidManifest.xml configurado (HTTP + Microfone)!")
+    print("Icones, HTTP MOVTV e permissoes configurados!")

@@ -218,7 +218,8 @@
       <div class="section-sub">Parte Offline • Aprender brincando sem limites</div>
 
       <div class="filter-row" id="games-subtabs">
-        <button class="chip active" data-game="game-treasure">💎 Caça-Tesouro (30s)</button>
+        <button class="chip active" data-game="game-squad">👥 Squad (10 Jogadores)</button>
+        <button class="chip" data-game="game-treasure">💎 Caça-Tesouro (30s)</button>
         <button class="chip" data-game="game-hifz">⚔️ Batalha de Hifz</button>
         <button class="chip" data-game="game-jannah">🌿 Mapa do Jannah</button>
         <button class="chip" data-game="game-dice">🎲 Dado Mágico</button>
@@ -226,7 +227,114 @@
       </div>
 
       <!-- JOGO 1: CAÇA-TESOURO DO ALCORÃO (30 SEGUNDOS) -->
-      <div id="game-treasure" class="game-panel active">
+      <!-- JOGO 0: SQUAD MULTIPLAYER (ATÉ 10 JOGADORES) -->
+      <div id="game-squad" class="game-panel active">
+        <div id="sq-reactions-float" class="sq-reactions-float"></div>
+
+        <!-- TELA 1: CRIAR OU ENTRAR COM CÓDIGO -->
+        <div id="sq-view-setup" class="card">
+          <span class="badge-gold">👥 MULTIPLAYER AO VIVO • ATÉ 10 JOGADORES</span>
+          <h3 style="margin:8px 0 4px">Quiz Squad Ahlul Qur'an</h3>
+          <p class="muted" style="margin-bottom:12px">Crie um código de equipa e jogue as mesmas perguntas com até 10 amigos. Quem acertar primeiro pontua e muda a pergunta para todos!</p>
+
+          <div class="zakat-form">
+            <label>Seu Nome na Squad:</label>
+            <input type="text" id="sq-player-name" placeholder="Ex: Yayzy" maxlength="18" />
+
+            <div class="sq-divider">CRIAR NOVA SQUAD (LÍDER)</div>
+            <div class="jump-row">
+              <select id="sq-rounds-select" style="flex:1">
+                <option value="5">5 Perguntas (Rápida)</option>
+                <option value="10" selected>10 Perguntas</option>
+                <option value="15">15 Perguntas</option>
+                <option value="20">20 Perguntas (Épica)</option>
+              </select>
+              <select id="sq-cat-select" style="flex:1">
+                <option value="infinito">Tudo Misturado</option>
+                <option value="pilares">5 Pilares</option>
+                <option value="profetas">Profetas</option>
+                <option value="alcorao">Alcorão</option>
+                <option value="historia">História</option>
+              </select>
+            </div>
+            <button class="btn-primary full-width" id="btn-sq-create">🚀 Criar Código da Squad</button>
+
+            <div class="sq-divider">OU ENTRAR NUMA SQUAD EXISTENTE</div>
+            <div class="jump-row">
+              <input type="text" id="sq-join-code" placeholder="Código (ex: AQ1-4829)" autocapitalize="characters" />
+              <button class="btn-primary" id="btn-sq-join">Entrar</button>
+            </div>
+            <p id="sq-setup-status" class="muted" style="text-align:center;color:#fcd34d"></p>
+          </div>
+        </div>
+
+        <!-- TELA 2: SALA DE ESPERA (LOBBY DA SQUAD) -->
+        <div id="sq-view-lobby" class="card hidden">
+          <div class="card-header">
+            <span class="badge-gold">🔑 CÓDIGO DA EQUIPA</span>
+            <button class="btn-mini" id="btn-sq-leave-lobby">Sair</button>
+          </div>
+          <div class="sq-code-box" id="sq-lobby-code">AQ1-0000</div>
+          <div class="dua-actions" style="justify-content:center;margin-bottom:14px">
+            <button class="btn-mini" id="btn-sq-copy-code">📋 Copiar Código</button>
+            <button class="btn-audio-pill" id="btn-sq-invite-wa">📲 Convidar no WhatsApp</button>
+          </div>
+
+          <strong id="sq-lobby-count" style="display:block;margin-bottom:8px;color:var(--green-neon)">1/10 jogadores na Squad</strong>
+          <div id="sq-lobby-players" class="sq-players-grid"></div>
+
+          <div class="sq-react-bar">
+            <button class="sq-react-btn" data-emoji="🔥">🔥</button>
+            <button class="sq-react-btn" data-emoji="😂">😂</button>
+            <button class="sq-react-btn" data-emoji="👏">👏</button>
+            <button class="sq-react-btn" data-emoji="🤲">🤲</button>
+            <button class="sq-react-btn" data-emoji="⚡">⚡</button>
+          </div>
+
+          <button class="btn-primary full-width" id="btn-sq-start" style="margin-top:12px">⚔️ COMEÇAR PARTIDA PARA TODOS</button>
+          <p id="sq-wait-host-msg" class="muted hidden" style="text-align:center;margin-top:10px">⏳ Aguardando o líder iniciar a partida...</p>
+        </div>
+
+        <!-- TELA 3: PARTIDA EM TEMPO REAL -->
+        <div id="sq-view-play" class="card hidden">
+          <div class="card-header">
+            <span class="badge-soft" id="sq-play-round">Pergunta 1 / 10</span>
+            <strong id="sq-play-timer" style="color:#fcd34d">⏱️ 20s</strong>
+            <button class="btn-mini" id="btn-sq-leave-play">✕</button>
+          </div>
+          <div class="progress-bar-outer"><div class="progress-bar-inner" id="sq-timer-bar" style="width:100%"></div></div>
+          <div id="sq-live-scores" class="sq-live-scores"></div>
+
+          <h3 id="sq-play-question" style="font-size:17px;line-height:1.45;margin:12px 0">Carregando...</h3>
+          <div id="sq-play-options" class="quiz-options"></div>
+          <div id="sq-round-banner" class="tafsir-inline-box hidden" style="text-align:center;margin-top:12px"></div>
+
+          <div class="sq-react-bar" style="margin-top:12px">
+            <button class="sq-react-btn" data-emoji="🔥">🔥</button>
+            <button class="sq-react-btn" data-emoji="😂">😂</button>
+            <button class="sq-react-btn" data-emoji="👏">👏</button>
+            <button class="sq-react-btn" data-emoji="🤲">🤲</button>
+            <button class="sq-react-btn" data-emoji="⚡">⚡</button>
+          </div>
+        </div>
+
+        <!-- TELA 4: PÓDIO E LISTA DE VENCEDORES -->
+        <div id="sq-view-podium" class="card hidden" style="text-align:center">
+          <span class="badge-gold">🏆 FIM DA PARTIDA • VENCEDORES DA SQUAD</span>
+          <h2 style="margin:8px 0 14px;color:#fcd34d">🎉 MashaAllah, Campeões!</h2>
+          <div id="sq-podium-top3" class="sq-podium-top3"></div>
+          <h4 style="text-align:left;margin:14px 0 8px;color:var(--green-neon)">📋 Classificação Completa:</h4>
+          <div id="sq-podium-list" class="duas-list" style="text-align:left"></div>
+
+          <div class="dua-actions" style="margin-top:14px">
+            <button class="btn-primary full-width" id="btn-sq-share-podium">📲 Partilhar Vencedores no WhatsApp</button>
+            <button class="btn-audio-pill full-width" id="btn-sq-rematch">🔄 Jogar Outra Partida (Líder)</button>
+            <button class="btn-ghost full-width" id="btn-sq-exit-podium">Sair da Squad</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="game-treasure" class="game-panel">
         <div class="card">
           <div class="card-header">
             <span class="badge-gold">⏱️ 30 SEGUNDOS</span>
@@ -784,10 +892,14 @@
 
   <div id="toast" class="toast"></div>
 
+  <script src="mqtt.min.js"></script>
+  <script src="hls.min.js"></script>
   <script src="data.js"></script>
   <script src="fun-data.js"></script>
   <script src="app.js"></script>
   <script src="hadith-pt.js"></script>
   <script src="fun-modules.js"></script>
+  <script src="haq-fix.js"></script>
+  <script src="squad-quiz.js"></script>
 </body>
 </html>
