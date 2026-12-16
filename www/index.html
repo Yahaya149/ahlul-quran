@@ -233,7 +233,7 @@
 
         <!-- TELA 1: CRIAR OU ENTRAR COM CÓDIGO -->
         <div id="sq-view-setup" class="card">
-          <span class="badge-gold">👥 MULTIPLAYER AO VIVO • ATÉ 10 JOGADORES</span>
+          <span class="badge-gold">👥 MULTIPLAYER (2 A 10 JOGADORES) • TODOS OS JOGOS</span>
           <h3 style="margin:8px 0 4px">Quiz Squad Ahlul Qur'an</h3>
           <p class="muted" style="margin-bottom:12px">Crie um código de equipa e jogue as mesmas perguntas com até 10 amigos. Quem acertar primeiro pontua e muda a pergunta para todos!</p>
 
@@ -241,7 +241,15 @@
             <label>Seu Nome na Squad:</label>
             <input type="text" id="sq-player-name" placeholder="Ex: Yayzy" maxlength="18" />
 
-            <div class="sq-divider">CRIAR NOVA SQUAD (LÍDER)</div>
+            <div class="sq-divider">CRIAR NOVA SQUAD (2 A 10 JOGADORES)</div>
+            <label>Escolha o Jogo Multiplayer:</label>
+            <select id="sq-game-select">
+              <option value="quiz">🧠 Quiz Islâmico (6.000 Perguntas Sem Repetir)</option>
+              <option value="treasure">💎 Caça-Tesouro do Alcorão (30s Ao Vivo)</option>
+              <option value="hifz">⚔️ Batalha de Hifz Ao Vivo (Completar Ayah)</option>
+              <option value="jannah">🌿 Corrida do Mapa do Jannah (8 Níveis)</option>
+              <option value="dice">🎲 Dado Mágico em Equipa</option>
+            </select>
             <div class="jump-row">
               <select id="sq-rounds-select" style="flex:1">
                 <option value="5">5 Perguntas (Rápida)</option>
@@ -351,6 +359,7 @@
 
           <div id="tr-board" class="treasure-board"></div>
           <p id="tr-msg" class="muted" style="text-align:center;margin:10px 0">Toque em Iniciar Caçada para começar!</p>
+          <button class="btn-audio-pill full-width" style="margin-bottom:8px" onclick="openGameInSquad('treasure')">👥 Jogar Caça-Tesouro em Multiplayer (2–10)</button>
           <button class="btn-primary full-width" id="btn-tr-start">🚀 Iniciar Caçada (30s)</button>
         </div>
       </div>
@@ -388,6 +397,7 @@
           <div class="dua-actions" style="justify-content:center">
             <button class="btn-primary" id="btn-hifz-next">Próximo Ayah →</button>
             <button class="btn-ghost" id="btn-hifz-reset">Zerar Placar</button>
+            <button class="btn-audio-pill full-width" style="margin-top:6px" onclick="openGameInSquad('hifz')">👥 Jogar Batalha de Hifz Online (2–10 Amigos)</button>
           </div>
         </div>
       </div>
@@ -400,6 +410,7 @@
             <span class="badge-gold" id="jannah-level-badge">Nível 1/8</span>
           </div>
           <p class="muted" style="margin-bottom:12px">Cada Surah que você memoriza ilumina um nível do mapa rumo a <strong>Jannatul Firdaws</strong>! Marque abaixo as Surahs que já decorou.</p>
+          <button class="btn-audio-pill full-width" style="margin-bottom:10px" onclick="openGameInSquad('jannah')">👥 Corrida do Mapa do Jannah Multiplayer (2–10)</button>
           <div id="jannah-map" class="jannah-map"></div>
           <h4 style="margin:14px 0 8px;color:var(--accent-bright)">✅ Marque suas Surahs Memorizadas:</h4>
           <div id="jannah-surah-checks" class="jannah-checks"></div>
@@ -416,6 +427,7 @@
           <div class="magic-dice" id="magic-dice-cube">
             <span id="dice-letter">ق</span>
           </div>
+          <button class="btn-audio-pill full-width" style="margin-bottom:8px" onclick="openGameInSquad('dice')">👥 Jogar Dado Mágico em Equipa (2–10)</button>
           <button class="btn-primary full-width" id="btn-roll-dice" style="margin:12px 0">🎲 Rolar Dado Mágico</button>
 
           <div id="dice-ayah-box" class="tafsir-inline-box" style="text-align:center">
@@ -462,6 +474,7 @@
             <button class="btn-primary full-width" id="btn-next-question">Próxima Pergunta →</button>
           </div>
         </div>
+        <button class="btn-audio-pill full-width" style="margin-bottom:8px" onclick="openGameInSquad('quiz')">👥 Jogar Quiz 6.000 em Squad Multiplayer (2–10)</button>
         <button class="btn-ghost full-width" id="btn-share-quiz">📲 Desafiar amigo no WhatsApp</button>
       </div>
     </section>
@@ -900,6 +913,8 @@
   <script src="hadith-pt.js"></script>
   <script src="fun-modules.js"></script>
   <script src="haq-fix.js"></script>
+  <script src="quiz-6000.js"></script>
+  <script src="ustadh-online.js"></script>
   <script src="squad-quiz.js"></script>
 </body>
 </html>

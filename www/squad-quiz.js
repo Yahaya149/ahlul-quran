@@ -1,5 +1,6 @@
 // =========================================================
-// AHLUL QUR'AN • SQUAD MULTIPLAYER QUIZ (ATÉ 10 JOGADORES)
+// AHLUL QUR'AN v5.0 • MULTIPLAYER UNIVERSAL (TODOS OS JOGOS)
+// 2 A 10 JOGADORES • CÓDIGO DE SQUAD • PÓDIO SINCRONIZADO
 // =========================================================
 
 const SQUAD_BROKERS = [
@@ -8,6 +9,14 @@ const SQUAD_BROKERS = [
 ];
 const SQUAD_MAX_PLAYERS = 10;
 
+const SQUAD_GAME_LABELS = {
+  quiz: "🧠 Quiz Islâmico (6.000 Perguntas)",
+  treasure: "💎 Caça-Tesouro do Alcorão (30s)",
+  hifz: "⚔️ Batalha de Hifz Ao Vivo",
+  jannah: "🌿 Corrida do Mapa do Jannah (8 Níveis)",
+  dice: "🎲 Dado Mágico em Equipa"
+};
+
 const squad = {
   client: null,
   brokerIdx: 0,
@@ -15,13 +24,15 @@ const squad = {
   isHost: false,
   myId: "p_" + Math.random().toString(36).slice(2, 9),
   myName: localStorage.getItem("aq_squad_name") || "",
-  status: "idle", // idle | lobby | playing | finished
+  status: "idle",
   players: [],
+  gameType: "quiz",
   questions: [],
   totalRounds: 10,
   category: "infinito",
   qIndex: 0,
   currentQ: null,
+  treasureBoard: null,
   roundLocked: false,
   wrongIds: [],
   roundTimer: null,
@@ -30,7 +41,6 @@ const squad = {
   joinRetryInt: null
 };
 
-// ---------------- SONS DIVERTIDOS (WEB AUDIO API OFFLINE) ----------------
 function sqBeep(notes, type = "triangle") {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -52,7 +62,8 @@ function sqBeep(notes, type = "triangle") {
 const sqSound = {
   join: () => sqBeep([[523, 0, 0.1], [659, 0.1, 0.14]]),
   winRound: () => sqBeep([[523, 0, 0.09], [659, 0.09, 0.09], [784, 0.18, 0.18]]),
-  wrong: () => sqBeep([[240, 0, 0.15], [180, 0.14, 0.2]], "sawtooth"),
+  hit: () => sqBeep([[680, 0, 0.08]]),
+  wrong: () => sqBeep([[240, 0, 0.14], [180, 0.13, 0.18]], "sawtooth"),
   champion: () => sqBeep([[523, 0, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.12], [1046, 0.36, 0.35]])
 };
 
@@ -65,16 +76,13 @@ function sqShuffle(arr) {
   return a;
 }
 
-function sqTopic(suffix) {
-  return `ahlulquran_v4_squad/${squad.code}/${suffix}`;
-}
+function sqTopic(suffix) { return `ahlulquran_v5_squad/${squad.code}/${suffix}`; }
 
 function sqPublish(suffix, payload) {
   if (!squad.client || !squad.client.connected) return;
   squad.client.publish(sqTopic(suffix), JSON.stringify(payload), { qos: 0 });
 }
 
-// ---------------- REAÇÕES FLUTUANTES NA TELA DE TODOS ----------------
 function showFloatingReaction(emoji, name) {
   const stage = $("sq-reactions-float");
   if (!stage) return;
@@ -90,70 +98,119 @@ function sendSquadReaction(emoji) {
   sqPublish("event", { type: "react", emoji, name: squad.myName });
 }
 
-// ---------------- GERAR BANCO DE PERGUNTAS DA PARTIDA ----------------
-function buildSquadQuestions(total, cat) {
-  const out = [];
-  const basePool = cat === "infinito" ? QUIZ_BANK : QUIZ_BANK.filter((q) => q.cat === cat);
-  const shuffledBase = sqShuffle(basePool);
-
-  for (let i = 0; i < total; i++) {
-    let qObj;
-    if (i < shuffledBase.length && (cat !== "alcorao" || i % 2 === 0)) {
-      const raw = shuffledBase[i];
-      const correctText = raw.opts[raw.ans];
-      const opts = sqShuffle(raw.opts);
-      qObj = { q: raw.q, opts, ans: opts.indexOf(correctText), exp: raw.exp };
-    } else if (typeof generateDynamicQuestion === "function") {
-      const dyn = generateDynamicQuestion();
-      qObj = { q: dyn.q, opts: dyn.opts, ans: dyn.ans, exp: dyn.exp };
-    } else {
-      const raw = basePool[i % basePool.length];
-      qObj = { q: raw.q, opts: [...raw.opts], ans: raw.ans, exp: raw.exp };
-    }
-    out.push(qObj);
+// ---------------- GERADORES DE RODADAS PARA TODOS OS 5 JOGOS ----------------
+function buildMatchRounds(gameType, totalRounds, cat) {
+  if (gameType === "quiz") {
+    return window.Quiz6000.batchUnseen(totalRounds, cat).map((q) => ({
+      mode: "quiz",
+      badge: q.type || "Quiz 6.000",
+      q: q.q,
+      opts: q.opts,
+      ans: q.ans,
+      exp: q.exp
+    }));
   }
-  return out;
+
+  if (gameType === "hifz") {
+    const rounds = [];
+    const pool = sqShuffle(HIFZ_BATTLE_BANK);
+    for (let i = 0; i < totalRounds; i++) {
+      const base = pool[i % pool.length];
+      const correctTxt = base.opts[base.ans];
+      const opts = sqShuffle(base.opts);
+      rounds.push({
+        mode: "hifz",
+        badge: `⚔️ Hifz • ${base.ref}`,
+        q: `${base.start}\n(${base.pt})`,
+        opts,
+        ans: opts.indexOf(correctTxt),
+        exp: `${base.ref} completa-se com: ${correctTxt}`
+      });
+    }
+    return rounds;
+  }
+
+  if (gameType === "jannah") {
+    const qs = window.Quiz6000.batchUnseen(8, "alcorao");
+    return qs.map((q, idx) => ({
+      mode: "jannah",
+      badge: `${JANNAH_LEVELS[idx].icon} Nível ${idx + 1}/8: ${JANNAH_LEVELS[idx].name}`,
+      q: q.q,
+      opts: q.opts,
+      ans: q.ans,
+      exp: q.exp
+    }));
+  }
+
+  if (gameType === "dice") {
+    const rounds = [];
+    const missions = sqShuffle(DICE_MISSIONS);
+    for (let i = 0; i < totalRounds; i++) {
+      const m = missions[i % missions.length];
+      const wrongs = sqShuffle(DICE_MISSIONS.filter((x) => x.ar !== m.ar)).slice(0, 3);
+      const all = sqShuffle([m, ...wrongs]);
+      rounds.push({
+        mode: "dice",
+        diceLetter: m.l,
+        badge: `🎲 Dado sorteou a letra: ${m.l}`,
+        q: `Qual destes Ayahs do Alcorão começa com a letra sorteada "${m.l}" (${m.ref})?`,
+        opts: all.map((x) => x.ar),
+        ans: all.findIndex((x) => x.ar === m.ar),
+        exp: `${m.ref}: ${m.ar} — "${m.pt}"`
+      });
+    }
+    return rounds;
+  }
+
+  // gameType === "treasure" (Caça-Tesouro 30s por rodada)
+  const rounds = [];
+  const letters = sqShuffle(TREASURE_LETTERS);
+  const count = Math.min(totalRounds, 5);
+  for (let i = 0; i < count; i++) {
+    const target = letters[i % letters.length];
+    const good = sqShuffle(TREASURE_WORDS.filter((w) => w.plain.includes(target.ar))).slice(0, 6);
+    const bad = sqShuffle(TREASURE_WORDS.filter((w) => !w.plain.includes(target.ar))).slice(0, 6);
+    const words = sqShuffle([...good, ...bad]).map((w, idx) => ({
+      idx,
+      ar: w.ar,
+      pt: w.pt,
+      isGood: w.plain.includes(target.ar)
+    }));
+    rounds.push({
+      mode: "treasure",
+      badge: `💎 Caça-Tesouro • Letra ${target.ar} (${target.name})`,
+      target,
+      words
+    });
+  }
+  return rounds;
 }
 
-// ---------------- CONEXÃO MQTT COM FAILOVER AUTOMÁTICO ----------------
+// ---------------- CONEXÃO MQTT ----------------
 function connectToBroker(brokerIdx, onConnected, onFail) {
-  if (!window.mqtt) {
-    onFail("Biblioteca de rede indisponível.");
-    return;
-  }
+  if (!window.mqtt) { onFail("Biblioteca de rede indisponível."); return; }
   const url = SQUAD_BROKERS[brokerIdx];
   let settled = false;
-
   const client = window.mqtt.connect(url, {
-    clientId: "aq_" + squad.myId + "_" + Math.floor(Math.random() * 9999),
+    clientId: "aq5_" + squad.myId + "_" + Math.floor(Math.random() * 9999),
     clean: true,
     connectTimeout: 5000,
     reconnectPeriod: 0
   });
-
   const guard = setTimeout(() => {
-    if (!settled) {
-      settled = true;
-      try { client.end(true); } catch {}
-      onFail("Tempo limite no servidor");
-    }
+    if (!settled) { settled = true; try { client.end(true); } catch {} onFail("Tempo limite"); }
   }, 5500);
-
   client.on("connect", () => {
     if (settled) return;
-    settled = true;
-    clearTimeout(guard);
-    squad.client = client;
-    squad.brokerIdx = brokerIdx;
+    settled = true; clearTimeout(guard);
+    squad.client = client; squad.brokerIdx = brokerIdx;
     onConnected(client);
   });
-
   client.on("error", () => {
     if (settled) return;
-    settled = true;
-    clearTimeout(guard);
+    settled = true; clearTimeout(guard);
     try { client.end(true); } catch {}
-    onFail("Erro de ligação");
+    onFail("Erro de rede");
   });
 }
 
@@ -181,20 +238,28 @@ function leaveSquad(silent = false) {
   if (!silent) showToast("Saiu da Squad.");
 }
 
-// ---------------- CRIAR SQUAD (LÍDER / HOST) ----------------
+// Atalho chamado de qualquer outro jogo para abrir o Multiplayer já naquele jogo
+window.openGameInSquad = function (gameKey) {
+  document.querySelectorAll("#games-subtabs .chip").forEach((x) => {
+    x.classList.toggle("active", x.dataset.game === "game-squad");
+  });
+  document.querySelectorAll(".game-panel").forEach((p) => {
+    p.classList.toggle("active", p.id === "game-squad");
+  });
+  if ($("sq-game-select")) $("sq-game-select").value = gameKey;
+  showToast(`Modo ${SQUAD_GAME_LABELS[gameKey] || gameKey} selecionado para Squad!`);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 function createSquadRoom() {
-  if (!navigator.onLine) {
-    showToast("O Modo Squad precisa de internet ativa!");
-    return;
-  }
+  if (!navigator.onLine) { showToast("O Modo Squad precisa de internet ativa!"); return; }
   const name = ($("sq-player-name").value || "").trim();
-  if (!name) {
-    showToast("Escreva o seu nome primeiro!");
-    return;
-  }
+  if (!name) { showToast("Escreva o seu nome primeiro!"); return; }
+
   squad.myName = name;
   localStorage.setItem("aq_squad_name", name);
-  squad.totalRounds = Number($("sq-rounds-select").value || 10);
+  squad.gameType = ($("sq-game-select") && $("sq-game-select").value) || "quiz";
+  squad.totalRounds = squad.gameType === "jannah" ? 8 : (squad.gameType === "treasure" ? 3 : Number($("sq-rounds-select").value || 10));
   squad.category = $("sq-cat-select").value || "infinito";
   squad.isHost = true;
 
@@ -204,8 +269,7 @@ function createSquadRoom() {
     connectToBroker(
       bIdx,
       (client) => {
-        const randNum = Math.floor(1000 + Math.random() * 9000);
-        squad.code = `AQ${bIdx + 1}-${randNum}`;
+        squad.code = `AQ${bIdx + 1}-${Math.floor(1000 + Math.random() * 9000)}`;
         squad.status = "lobby";
         squad.players = [{ id: squad.myId, name: squad.myName, score: 0, correct: 0, streak: 0, isHost: true }];
 
@@ -220,23 +284,19 @@ function createSquadRoom() {
       },
       () => {
         if (bIdx + 1 < SQUAD_BROKERS.length) tryCreate(bIdx + 1);
-        else $("sq-setup-status").textContent = "Não foi possível conectar ao servidor multiplayer. Verifique sua internet.";
+        else $("sq-setup-status").textContent = "Não foi possível conectar ao servidor multiplayer.";
       }
     );
   };
   tryCreate(0);
 }
 
-// ---------------- ENTRAR NUMA SQUAD COM CÓDIGO ----------------
 function joinSquadRoom() {
-  if (!navigator.onLine) {
-    showToast("O Modo Squad precisa de internet ativa!");
-    return;
-  }
+  if (!navigator.onLine) { showToast("O Modo Squad precisa de internet ativa!"); return; }
   const name = ($("sq-player-name").value || "").trim();
   const code = ($("sq-join-code").value || "").trim().toUpperCase();
   if (!name) { showToast("Escreva o seu nome primeiro!"); return; }
-  if (!code || code.length < 4) { showToast("Digite o código da Squad (ex: AQ1-4829)"); return; }
+  if (!code || code.length < 4) { showToast("Digite o código da Squad!"); return; }
 
   squad.myName = name;
   localStorage.setItem("aq_squad_name", name);
@@ -246,7 +306,6 @@ function joinSquadRoom() {
 
   const m = code.match(/^AQ(\d)-/);
   const bIdx = m ? Math.max(0, Math.min(SQUAD_BROKERS.length - 1, Number(m[1]) - 1)) : 0;
-
   $("sq-setup-status").textContent = `Entrando na Squad ${code}...`;
 
   connectToBroker(
@@ -261,29 +320,35 @@ function joinSquadRoom() {
         sqPublish("action", { type: "join", playerId: squad.myId, name: squad.myName });
         if (tries >= 6 && squad.status === "joining") {
           clearInterval(squad.joinRetryInt);
-          $("sq-setup-status").textContent = "Squad não encontrada. Confira se o código está certo e se o líder está na sala.";
+          $("sq-setup-status").textContent = "Squad não encontrada. Confira o código com o líder.";
           leaveSquad(true);
         }
       };
       sendJoin();
       squad.joinRetryInt = setInterval(sendJoin, 1800);
     },
-    () => {
-      $("sq-setup-status").textContent = "Falha de conexão. Verifique sua internet e tente novamente.";
-    }
+    () => { $("sq-setup-status").textContent = "Falha de conexão. Verifique a internet."; }
   );
 }
 
 // ---------------- LÓGICA DO LÍDER (HOST) ----------------
 function broadcastHostState() {
   if (!squad.isHost) return;
-  const qSafe = squad.currentQ ? { q: squad.currentQ.q, opts: squad.currentQ.opts } : null;
+  let qSafe = null;
+  if (squad.currentQ) {
+    if (squad.currentQ.mode === "treasure") {
+      qSafe = { mode: "treasure", badge: squad.currentQ.badge, target: squad.currentQ.target, words: squad.currentQ.words };
+    } else {
+      qSafe = { mode: squad.currentQ.mode, badge: squad.currentQ.badge, diceLetter: squad.currentQ.diceLetter || "", q: squad.currentQ.q, opts: squad.currentQ.opts };
+    }
+  }
   sqPublish("state", {
     status: squad.status,
     code: squad.code,
+    gameType: squad.gameType,
     players: squad.players,
     qIndex: squad.qIndex,
-    totalRounds: squad.totalRounds,
+    totalRounds: squad.questions.length || squad.totalRounds,
     currentQ: qSafe,
     roundLocked: squad.roundLocked,
     wrongIds: squad.wrongIds,
@@ -294,7 +359,7 @@ function broadcastHostState() {
 function hostStartMatch() {
   if (!squad.isHost) return;
   squad.players.forEach((p) => { p.score = 0; p.correct = 0; p.streak = 0; });
-  squad.questions = buildSquadQuestions(squad.totalRounds, squad.category);
+  squad.questions = buildMatchRounds(squad.gameType, squad.totalRounds, squad.category);
   squad.qIndex = 0;
   squad.status = "playing";
   hostLoadCurrentQuestion();
@@ -317,7 +382,7 @@ function hostLoadCurrentQuestion() {
   squad.currentQ = squad.questions[squad.qIndex];
   squad.roundLocked = false;
   squad.wrongIds = [];
-  squad.secondsLeft = 20;
+  squad.secondsLeft = squad.currentQ.mode === "treasure" ? 30 : 20;
 
   broadcastHostState();
   renderSquadPlayView();
@@ -329,7 +394,11 @@ function hostLoadCurrentQuestion() {
     if (squad.secondsLeft <= 0) {
       clearInterval(squad.countdownInt);
       if (!squad.roundLocked) {
-        hostFinishRound(null, 0, "⏱️ Tempo esgotado! Ninguém acertou a tempo.");
+        if (squad.currentQ.mode === "treasure") {
+          hostFinishRound(null, 0, "⏱️ Fim dos 30 segundos! Próxima letra do Caça-Tesouro!");
+        } else {
+          hostFinishRound(null, 0, "⏱️ Tempo esgotado! Próxima rodada para todos!");
+        }
       }
     }
   }, 1000);
@@ -338,13 +407,32 @@ function hostLoadCurrentQuestion() {
 function hostHandleAnswer(playerId, choiceIdx, qIndex) {
   if (!squad.isHost || squad.status !== "playing" || squad.roundLocked) return;
   if (qIndex !== squad.qIndex) return;
-  if (squad.wrongIds.includes(playerId)) return;
 
   const player = squad.players.find((p) => p.id === playerId);
   if (!player) return;
 
+  // MODO CAÇA-TESOURO: cada palavra certa soma +30 pts ao vivo durante os 30s
+  if (squad.currentQ.mode === "treasure") {
+    const word = squad.currentQ.words[choiceIdx];
+    if (!word) return;
+    if (word.isGood) {
+      player.score += 30;
+      player.correct += 1;
+      sqPublish("event", { type: "score_sync", players: squad.players, note: `💎 ${player.name} achou ${word.ar}! (+30)` });
+      renderMiniLiveScoreboard();
+      showFloatingReaction("💎", `${player.name} +30`);
+    } else {
+      player.score = Math.max(0, player.score - 10);
+      sqPublish("event", { type: "score_sync", players: squad.players, note: "" });
+      renderMiniLiveScoreboard();
+    }
+    return;
+  }
+
+  // OUTROS 4 MODOS (Quiz 6.000, Hifz, Jannah, Dado): quem acertar PRIMEIRO pontua e muda para TODOS!
+  if (squad.wrongIds.includes(playerId)) return;
+
   if (choiceIdx === squad.currentQ.ans) {
-    // PRIMEIRO A ACERTAR! Trava para todos e muda a pergunta!
     const speedBonus = Math.max(0, squad.secondsLeft * 3);
     const streakBonus = player.streak * 20;
     const pts = 100 + speedBonus + streakBonus;
@@ -364,13 +452,7 @@ function hostHandleAnswer(playerId, choiceIdx, qIndex) {
   } else {
     squad.wrongIds.push(playerId);
     player.streak = 0;
-    sqPublish("event", {
-      type: "player_wrong",
-      qIndex: squad.qIndex,
-      playerId,
-      playerName: player.name,
-      choiceIdx
-    });
+    sqPublish("event", { type: "player_wrong", qIndex: squad.qIndex, playerId, playerName: player.name, choiceIdx });
     if (playerId === squad.myId) applyOwnWrongUI(choiceIdx);
     else showFloatingReaction("😅", `${player.name} errou!`);
 
@@ -392,26 +474,24 @@ function hostFinishRound(winner, pts, bannerMsg) {
     winnerName: winner ? winner.name : null,
     points: pts,
     bannerMsg,
-    correctIdx: squad.currentQ.ans,
-    exp: squad.currentQ.exp,
+    correctIdx: squad.currentQ.mode === "treasure" ? -1 : squad.currentQ.ans,
+    exp: squad.currentQ.exp || "",
     players: squad.players
   };
   sqPublish("event", payload);
   applyRoundResultUI(payload);
 
-  // Muda a pergunta automaticamente para TODOS após 3 segundos
   squad.roundTimer = setTimeout(() => {
     squad.qIndex += 1;
     hostLoadCurrentQuestion();
-  }, 3200);
+  }, 3000);
 }
 
-// ---------------- RECEBIMENTO DE MENSAGENS (HOST E JOGADORES) ----------------
+// ---------------- MENSAGENS MQTT ----------------
 function handleSquadMessage(topic, rawBuf) {
   let msg;
   try { msg = JSON.parse(rawBuf.toString()); } catch { return; }
 
-  // 1. Mensagens enviadas ao Host
   if (topic.endsWith("/action") && squad.isHost) {
     if (msg.type === "join") {
       const exists = squad.players.find((p) => p.id === msg.playerId);
@@ -423,9 +503,7 @@ function handleSquadMessage(topic, rawBuf) {
         squad.players.push({ id: msg.playerId, name: msg.name, score: 0, correct: 0, streak: 0, isHost: false });
         sqSound.join();
         showFloatingReaction("👋", `${msg.name} entrou!`);
-      } else {
-        exists.name = msg.name;
-      }
+      } else exists.name = msg.name;
       if (squad.status === "lobby") renderSquadLobby();
       broadcastHostState();
     } else if (msg.type === "leave") {
@@ -438,7 +516,6 @@ function handleSquadMessage(topic, rawBuf) {
     return;
   }
 
-  // 2. Estado enviado pelo Host para todos os Jogadores
   if (topic.endsWith("/state") && !squad.isHost) {
     clearInterval(squad.joinRetryInt);
     $("sq-setup-status").textContent = "";
@@ -447,6 +524,7 @@ function handleSquadMessage(topic, rawBuf) {
     const prevStatus = squad.status;
 
     squad.status = msg.status;
+    squad.gameType = msg.gameType || "quiz";
     squad.players = msg.players || [];
     squad.qIndex = msg.qIndex || 0;
     squad.totalRounds = msg.totalRounds || 10;
@@ -478,10 +556,12 @@ function handleSquadMessage(topic, rawBuf) {
     return;
   }
 
-  // 3. Eventos globais (reações, acerto de alguém, erro, sala cheia)
   if (topic.endsWith("/event")) {
-    if (msg.type === "react") {
-      showFloatingReaction(msg.emoji, msg.name);
+    if (msg.type === "react") showFloatingReaction(msg.emoji, msg.name);
+    else if (msg.type === "score_sync" && !squad.isHost) {
+      squad.players = msg.players || squad.players;
+      renderMiniLiveScoreboard();
+      if (msg.note) showFloatingReaction("💎", msg.note);
     } else if (msg.type === "room_full" && msg.targetId === squad.myId) {
       $("sq-setup-status").textContent = "Esta Squad já atingiu o limite de 10 jogadores!";
       leaveSquad(true);
@@ -500,10 +580,11 @@ function handleSquadMessage(topic, rawBuf) {
   }
 }
 
-// ---------------- RENDERIZAÇÃO DAS TELAS DA SQUAD ----------------
+// ---------------- RENDERIZAÇÃO DAS TELAS ----------------
 function renderSquadLobby() {
   $("sq-lobby-code").textContent = squad.code;
-  $("sq-lobby-count").textContent = `${squad.players.length}/${SQUAD_MAX_PLAYERS} jogadores na Squad`;
+  const gLabel = SQUAD_GAME_LABELS[squad.gameType] || "Quiz Squad";
+  $("sq-lobby-count").textContent = `${gLabel} • ${squad.players.length}/${SQUAD_MAX_PLAYERS} jogadores`;
 
   const list = $("sq-lobby-players");
   list.innerHTML = "";
@@ -519,15 +600,14 @@ function renderSquadLobby() {
 }
 
 function updateTimerDisplay(sec) {
-  const el = $("sq-play-timer");
-  if (el) el.textContent = `⏱️ ${sec}s`;
-  const bar = $("sq-timer-bar");
-  if (bar) bar.style.width = `${Math.max(0, Math.min(100, (sec / 20) * 100))}%`;
+  const maxS = squad.currentQ && squad.currentQ.mode === "treasure" ? 30 : 20;
+  if ($("sq-play-timer")) $("sq-play-timer").textContent = `⏱️ ${sec}s`;
+  if ($("sq-timer-bar")) $("sq-timer-bar").style.width = `${Math.max(0, Math.min(100, (sec / maxS) * 100))}%`;
 }
 
 function renderMiniLiveScoreboard() {
   const wrap = $("sq-live-scores");
-  const top = [...squad.players].sort((a, b) => b.score - a.score).slice(0, 5);
+  const top = [...squad.players].sort((a, b) => b.score - a.score).slice(0, 6);
   wrap.innerHTML = top
     .map((p, i) => `<span class="sq-mini-pill">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "👤"} ${p.name}: <b>${p.score}</b></span>`)
     .join("");
@@ -535,26 +615,59 @@ function renderMiniLiveScoreboard() {
 
 function renderSquadPlayView() {
   if (!squad.currentQ) return;
-  $("sq-play-round").textContent = `Pergunta ${squad.qIndex + 1} / ${squad.totalRounds}`;
+  const q = squad.currentQ;
+  $("sq-play-round").textContent = `${q.badge || "Rodada"} (${squad.qIndex + 1}/${squad.totalRounds})`;
   updateTimerDisplay(squad.secondsLeft);
   renderMiniLiveScoreboard();
-
-  $("sq-play-question").textContent = squad.currentQ.q;
   $("sq-round-banner").classList.add("hidden");
 
   const optsEl = $("sq-play-options");
   optsEl.innerHTML = "";
+
+  // Renderização especial para CAÇA-TESOURO MULTIPLAYER (30s)
+  if (q.mode === "treasure") {
+    $("sq-play-question").innerHTML = `Encontre todas as palavras que contêm a letra <span style="font-size:28px;color:#fcd34d">${q.target.ar}</span> (${q.target.name})!`;
+    optsEl.className = "treasure-board";
+    q.words.forEach((w) => {
+      const btn = document.createElement("button");
+      btn.className = "tr-word-btn";
+      btn.innerHTML = `<span class="ar">${w.ar}</span><span class="pt">${w.pt}</span>`;
+      btn.onclick = () => {
+        if (squad.roundLocked || btn.disabled) return;
+        btn.disabled = true;
+        if (w.isGood) {
+          btn.classList.add("hit");
+          sqSound.hit();
+        } else {
+          btn.classList.add("miss");
+          sqSound.wrong();
+        }
+        if (squad.isHost) hostHandleAnswer(squad.myId, w.idx, squad.qIndex);
+        else sqPublish("action", { type: "answer", playerId: squad.myId, qIndex: squad.qIndex, choiceIdx: w.idx });
+      };
+      optsEl.appendChild(btn);
+    });
+    return;
+  }
+
+  // Renderização para QUIZ 6.000, BATALHA DE HIFZ, MAPA DO JANNAH e DADO MÁGICO
+  optsEl.className = "quiz-options";
+  $("sq-play-question").textContent = q.q;
   const alreadyWrong = squad.wrongIds.includes(squad.myId);
 
-  squad.currentQ.opts.forEach((txt, idx) => {
+  q.opts.forEach((txt, idx) => {
     const b = document.createElement("button");
     b.className = "quiz-opt";
+    if (q.mode === "hifz" || q.mode === "dice") {
+      b.style.textAlign = "center";
+      b.style.fontSize = "20px";
+    }
     b.textContent = txt;
     b.disabled = squad.roundLocked || alreadyWrong;
     b.onclick = () => {
       if (squad.roundLocked) return;
       if (squad.isHost) hostHandleAnswer(squad.myId, idx, squad.qIndex);
-      else sqPublish("action", { type: "answer", playerId: squad.myId, name: squad.myName, qIndex: squad.qIndex, choiceIdx: idx });
+      else sqPublish("action", { type: "answer", playerId: squad.myId, qIndex: squad.qIndex, choiceIdx: idx });
     };
     optsEl.appendChild(b);
   });
@@ -563,35 +676,34 @@ function renderSquadPlayView() {
 function applyOwnWrongUI(choiceIdx) {
   sqSound.wrong();
   if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
-  const btns = document.querySelectorAll("#sq-play-options .quiz-opt");
-  btns.forEach((b, i) => {
+  document.querySelectorAll("#sq-play-options .quiz-opt").forEach((b, i) => {
     b.disabled = true;
     if (i === choiceIdx) b.classList.add("wrong");
   });
   const ban = $("sq-round-banner");
   ban.classList.remove("hidden");
-  ban.innerHTML = `<strong style="color:#fca5a5">❌ Você errou!</strong><p class="muted" style="margin-top:4px">Aguarde ver se um amigo da Squad acerta primeiro...</p>`;
+  ban.innerHTML = `<strong style="color:#fca5a5">❌ Você errou!</strong><p class="muted" style="margin-top:4px">Aguarde ver se alguém da Squad acerta primeiro...</p>`;
 }
 
 function applyRoundResultUI(res) {
-  if (res.winnerId) {
-    sqSound.winRound();
-    if (navigator.vibrate) navigator.vibrate(40);
-  }
+  if (res.winnerId) { sqSound.winRound(); if (navigator.vibrate) navigator.vibrate(40); }
   renderMiniLiveScoreboard();
 
-  const btns = document.querySelectorAll("#sq-play-options .quiz-opt");
-  btns.forEach((b, i) => {
-    b.disabled = true;
-    if (i === res.correctIdx) b.classList.add("correct");
-  });
+  if (res.correctIdx >= 0) {
+    document.querySelectorAll("#sq-play-options .quiz-opt").forEach((b, i) => {
+      b.disabled = true;
+      if (i === res.correctIdx) b.classList.add("correct");
+    });
+  } else {
+    document.querySelectorAll("#sq-play-options button").forEach((b) => (b.disabled = true));
+  }
 
   const ban = $("sq-round-banner");
   ban.classList.remove("hidden");
   ban.innerHTML = `
     <strong style="color:${res.winnerId ? "#3ED17E" : "#fcd34d"};font-size:15px">${res.bannerMsg}</strong>
-    <p style="font-size:12.5px;margin:6px 0;color:#d1fae5">${res.exp || ""}</p>
-    <span class="muted">🚀 Próxima pergunta para toda a Squad em 3 segundos...</span>
+    ${res.exp ? `<p style="font-size:12.5px;margin:6px 0;color:#d1fae5">${res.exp}</p>` : ""}
+    <span class="muted">🚀 Próxima rodada para toda a Squad em 3 segundos...</span>
   `;
 }
 
@@ -599,35 +711,28 @@ function renderSquadPodium() {
   const ranked = [...squad.players].sort((a, b) => b.score - a.score || b.correct - a.correct);
   const medals = ["🥇", "🥈", "🥉"];
 
-  const top3 = $("sq-podium-top3");
-  top3.innerHTML = ranked
+  $("sq-podium-top3").innerHTML = ranked
     .slice(0, 3)
-    .map(
-      (p, i) => `
+    .map((p, i) => `
       <div class="sq-podium-card place-${i + 1}">
         <div class="sq-medal">${medals[i]}</div>
         <strong>${p.name}</strong>
         <span>${p.score} pts</span>
         <small>${p.correct} acertos</small>
-      </div>`
-    )
+      </div>`)
     .join("");
 
-  const full = $("sq-podium-list");
-  full.innerHTML = ranked
-    .map(
-      (p, i) => `
+  $("sq-podium-list").innerHTML = ranked
+    .map((p, i) => `
       <div class="dua-card" style="display:flex;justify-content:space-between;align-items:center">
         <strong>${medals[i] || `#${i + 1}`} ${p.name}${p.id === squad.myId ? " (Você)" : ""}</strong>
         <span class="badge-gold">${p.score} pts • ${p.correct} ✓</span>
-      </div>`
-    )
+      </div>`)
     .join("");
 
   $("btn-sq-rematch").classList.toggle("hidden", !squad.isHost);
 }
 
-// ---------------- EVENTOS DA INTERFACE SQUAD ----------------
 document.addEventListener("DOMContentLoaded", () => {
   if (!$("sq-player-name")) return;
   if (squad.myName) $("sq-player-name").value = squad.myName;
@@ -646,15 +751,16 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   $("btn-sq-invite-wa").onclick = () => {
-    const txt = `⚔️ *DESAFIO SQUAD — AHLUL QUR'AN!*\n\nEntra na nossa equipa do Quiz Islâmico Multiplayer (até 10 jogadores)!\n\n🔑 Código da Squad: *${squad.code}*\n\nAbre o app *Ahlul Qur'an* → *Jogos* → *Squad (10 Jogadores)* e cola o código! 🏆`;
+    const gName = SQUAD_GAME_LABELS[squad.gameType] || "Quiz Squad";
+    const txt = `⚔️ *DESAFIO MULTIPLAYER — AHLUL QUR'AN!*\n\n🎮 Jogo: *${gName}*\n👥 De 2 a 10 jogadores!\n🔑 Código da Squad: *${squad.code}*\n\nAbre o app *Ahlul Qur'an* → *Jogos* → *Squad* e cola o código! 🏆`;
     window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
   };
 
   $("btn-sq-share-podium").onclick = () => {
     const ranked = [...squad.players].sort((a, b) => b.score - a.score);
     const medals = ["🥇", "🥈", "🥉"];
-    const lines = ranked.map((p, i) => `${medals[i] || `${i + 1}º`} *${p.name}* — ${p.score} pts (${p.correct} acertos)`).join("\n");
-    const txt = `🏆 *LISTA DE VENCEDORES — SQUAD AHLUL QUR'AN*\n\n${lines}\n\nQuem aceita a revanche? ⚔️📖`;
+    const lines = ranked.map((p, i) => `${medals[i] || `${i + 1}º`} *${p.name}* — ${p.score} pts (${p.correct} ✓)`).join("\n");
+    const txt = `🏆 *VENCEDORES — ${SQUAD_GAME_LABELS[squad.gameType] || "SQUAD"}*\n\n${lines}\n\nQuem aceita a revanche no Ahlul Qur'an? ⚔️📖`;
     window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
   };
 

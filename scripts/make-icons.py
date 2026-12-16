@@ -50,7 +50,6 @@ if os.path.exists(src):
                     sp.paste(logo_sp, ((w - logo_sp.width) // 2, (h - logo_sp.height) // 2), logo_sp)
                     sp.save(sp_path)
 
-# Criar network_security_config.xml para liberar HTTP (MOVTV / Haq TV) em qualquer Android
 if os.path.isdir(res_dir):
     xml_dir = os.path.join(res_dir, "xml")
     os.makedirs(xml_dir, exist_ok=True)
@@ -59,9 +58,7 @@ if os.path.isdir(res_dir):
             '<?xml version="1.0" encoding="utf-8"?>\n'
             '<network-security-config>\n'
             '    <base-config cleartextTrafficPermitted="true">\n'
-            '        <trust-anchors>\n'
-            '            <certificates src="system" />\n'
-            '        </trust-anchors>\n'
+            '        <trust-anchors><certificates src="system" /></trust-anchors>\n'
             '    </base-config>\n'
             '</network-security-config>\n'
         )
@@ -82,6 +79,15 @@ if os.path.exists(manifest):
     ]:
         if perm not in xml:
             xml = xml.replace("</manifest>", f'    <uses-permission android:name="{perm}" />\n</manifest>')
+    if "android.speech.RecognitionService" not in xml:
+        queries = (
+            '    <queries>\n'
+            '        <intent>\n'
+            '            <action android:name="android.speech.RecognitionService" />\n'
+            '        </intent>\n'
+            '    </queries>\n'
+        )
+        xml = xml.replace("</manifest>", queries + "</manifest>")
     with open(manifest, "w", encoding="utf-8") as f:
         f.write(xml)
-    print("Icones, HTTP MOVTV e permissoes configurados!")
+    print("Manifest, Reconhecimento de Voz e Icones configurados!")
