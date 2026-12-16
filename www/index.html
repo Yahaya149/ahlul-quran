@@ -24,12 +24,12 @@
     <!-- Conteúdo Principal -->
     <main class="main-content">
 
-      <!-- ABA 1: INÍCIO & ORAÇÕES (100% OFFLINE) -->
+      <!-- ABA 1: INÍCIO & ORAÇÕES (100% OFFLINE + HORÁRIO DO MASJID) -->
       <section id="tab-home" class="tab-view active">
         <div class="welcome-banner">
-          <div class="welcome-tag">YAYZY ISLAM</div>
+          <div class="welcome-tag">YAYZY ISLAM • v2.0</div>
           <h2>Seja bem-vindo ao Yayzy Islam Offline</h2>
-          <p>Seu companheiro espiritual diário leve, rápido e sempre com você.</p>
+          <p>Horários de entrada, horário exato do seu Masjid, Alcorão, Quiz infinito e Biblioteca Islâmica.</p>
         </div>
 
         <div class="city-bar">
@@ -39,7 +39,7 @@
 
         <div class="hero-grid">
           <div class="card next-prayer-card">
-            <span class="badge-soft">Próxima Oração</span>
+            <span class="badge-soft">Próxima Entrada</span>
             <h3 id="next-prayer-name">Asr</h3>
             <div class="big-time" id="next-prayer-time">15:17</div>
             <p class="countdown" id="next-prayer-countdown">Em --h --m</p>
@@ -61,9 +61,12 @@
 
         <div class="card prayer-list-card">
           <div class="card-header">
-            <h3>Horários de Hoje</h3>
+            <h3>Horários de Salat</h3>
             <span id="today-gregorian" class="muted"></span>
           </div>
+          <p class="muted" style="margin-bottom:10px">
+            Mostra a <strong>Entrada</strong> automática e permite preencher a <strong>Hora Exata do Masjid</strong>.
+          </p>
           <div id="prayer-list" class="prayer-list"></div>
           <button class="btn-primary full-width" id="btn-mark-all">Marcar todas como oradas</button>
         </div>
@@ -79,7 +82,7 @@
         </div>
       </section>
 
-      <!-- ABA 2: ALCORÃO (114 SURATAS ONLINE + CACHE OFFLINE AUTOMÁTICO) -->
+      <!-- ABA 2: ALCORÃO (114 SURATAS ONLINE + CACHE OFFLINE + TA'AWUDH/TASMIYAH + TAFSIR) -->
       <section id="tab-quran" class="tab-view">
         <div id="quran-list-view">
           <div class="section-head">
@@ -133,6 +136,15 @@
             <button class="btn-mini" id="btn-audio-prev">⏮</button>
             <button class="btn-mini" id="btn-audio-next">⏭</button>
           </div>
+
+          <!-- Botão de Tafsir da Surata -->
+          <div style="margin-bottom:10px">
+            <button class="btn-ghost full-width" id="reader-tafsir-btn">📚 Ver Tafsir (Explicação desta Surata)</button>
+            <div id="reader-tafsir-box" class="tafsir-inline-box hidden"></div>
+          </div>
+
+          <!-- Abertura Separada: Ta'awudh e Tasmiyah -->
+          <div id="reader-opening-box" class="opening-box hidden"></div>
 
           <div id="reader-status" class="reader-status hidden"></div>
           <div id="ayah-container" class="ayah-container theme-dark"></div>
@@ -240,7 +252,7 @@
           <button class="chip" data-cat="pilares">5 Pilares</button>
           <button class="chip" data-cat="profetas">Profetas</button>
           <button class="chip" data-cat="alcorao">Alcorão</button>
-          <button class="chip" data-cat="historia">História & Ramadã</button>
+          <button class="chip" data-cat="historia">História & Ramadão</button>
         </div>
 
         <div class="card quiz-card">
@@ -263,32 +275,98 @@
         </div>
       </section>
 
-      <!-- ABA 5: EXPLORAR (HISTÓRIAS OFFLINE + 2ª ÁREA ONLINE) -->
+      <!-- ABA 5: BIBLIOTECA ISLÂMICA COMPLETA (OFFLINE + DESTAQUE ONLINE) -->
       <section id="tab-explore" class="tab-view">
         <div class="section-head">
           <div>
-            <h2>Histórias & Conteúdo</h2>
-            <p class="muted">Leitura offline + Espaço online</p>
+            <h2>Biblioteca Islâmica</h2>
+            <p class="muted">Duas com Áudio, Hadiths, Tajwid, Tafsir e Hijri</p>
           </div>
-          <span class="badge-online">Híbrido</span>
+          <span class="badge-soft">Offline + Áudio</span>
         </div>
 
-        <!-- 2ª Área Online: Feed & Aulas / Recitações -->
-        <div class="card online-hub-card">
-          <div class="card-header">
-            <h3>🌐 Espaço Online • Inspirações & Recitações</h3>
-            <button class="btn-mini" id="btn-refresh-online">↻ Atualizar</button>
-          </div>
-          <div id="online-hub-content" class="online-hub-content">
-            <p class="muted">Toque em atualizar com internet para carregar o versículo em destaque e recitações especiais.</p>
-          </div>
+        <!-- Menu de Sub-abas da Biblioteca -->
+        <div class="filter-row" id="explore-subtabs">
+          <button class="chip active" data-exp="exp-duas">🤲 Duas & Áudio</button>
+          <button class="chip" data-exp="exp-hadith">📜 Hadiths</button>
+          <button class="chip" data-exp="exp-tajwid">🎓 Tajwid</button>
+          <button class="chip" data-exp="exp-tafsir">📚 Tafsir</button>
+          <button class="chip" data-exp="exp-calendar">📅 Hijri & Jejum</button>
         </div>
 
-        <h3 class="sub-heading">📖 Histórias dos Profetas (100% Offline)</h3>
-        <div id="stories-list" class="stories-list"></div>
+        <!-- SUB 1: DUAS COM ÁUDIO, HISTÓRIAS & DESTAQUE ONLINE -->
+        <div id="exp-duas" class="exp-panel active">
+          <div class="card online-hub-card">
+            <div class="card-header">
+              <h3>🌐 Destaque Online (Áudio)</h3>
+              <button class="btn-mini" id="btn-refresh-online">↻ Novo</button>
+            </div>
+            <div id="online-hub-content" class="online-hub-content">
+              <p class="muted">Conecte-se para ouvir um versículo aleatório recitado.</p>
+            </div>
+          </div>
 
-        <h3 class="sub-heading">🤲 Duas Essenciais do Dia a Dia (Offline)</h3>
-        <div id="duas-list" class="duas-list"></div>
+          <div class="card-header" style="margin-top:14px">
+            <h3 class="sub-heading" style="margin:0">🤲 Duas do Wudu e do Dia a Dia</h3>
+            <button class="btn-mini" id="btn-stop-voice">⏹ Parar Voz</button>
+          </div>
+          <p class="muted" style="margin-bottom:10px">Toque em 🔊 para ouvir em Árabe ou 🎧 para ouvir a tradução em Português.</p>
+          <div id="duas-list" class="duas-list"></div>
+
+          <h3 class="sub-heading">📖 Histórias dos Profetas (Offline)</h3>
+          <div id="stories-list" class="stories-list"></div>
+        </div>
+
+        <!-- SUB 2: BIBLIOTECA DE HADITHS AUTÊNTICOS -->
+        <div id="exp-hadith" class="exp-panel">
+          <div class="filter-row" id="hadith-filters">
+            <button class="chip active" data-hcat="all">Todos</button>
+            <button class="chip" data-hcat="fe">Fé & Intenção</button>
+            <button class="chip" data-hcat="oracao">Oração & Alcorão</button>
+            <button class="chip" data-hcat="carater">Caráter & Irmandade</button>
+            <button class="chip" data-hcat="jejum">Jejum & Ramadão</button>
+          </div>
+          <div id="hadith-list" class="duas-list"></div>
+        </div>
+
+        <!-- SUB 3: AULAS DE TAJWID -->
+        <div id="exp-tajwid" class="exp-panel">
+          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
+            <h3>🎓 Curso Prático de Tajwid (Offline)</h3>
+            <p class="muted" style="margin-top:4px">Aprenda as regras essenciais para recitar o Sagrado Alcorão com pronúncia correta, ritmo e respeito.</p>
+          </div>
+          <div id="tajwid-list" class="duas-list"></div>
+        </div>
+
+        <!-- SUB 4: TAFSIR DO ALCORÃO -->
+        <div id="exp-tafsir" class="exp-panel">
+          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
+            <h3>📚 Tafsir do Alcorão (Explicações)</h3>
+            <p class="muted" style="margin-top:4px">Comentários claros em português das suratas mais recitadas + acesso ao Tafsir dentro de qualquer surata no leitor.</p>
+          </div>
+          <div id="tafsir-list" class="duas-list"></div>
+        </div>
+
+        <!-- SUB 5: CALENDÁRIO HIJRI, DATAS IMPORTANTES, JEJUM, RAMADÃO & ARAFAH -->
+        <div id="exp-calendar" class="exp-panel">
+          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
+            <span class="badge-soft">Calendário Islâmico (Hijri)</span>
+            <h3 id="cal-hijri-today" style="margin-top:8px">Hoje no Calendário Hijri</h3>
+            <p class="muted" style="margin-top:4px">Os 12 meses lunares islâmicos — o mês atual fica destacado abaixo.</p>
+          </div>
+
+          <h3 class="sub-heading">🌙 Os 12 Meses Islâmicos</h3>
+          <div id="hijri-months-grid" class="months-grid"></div>
+
+          <h3 class="sub-heading">⭐ Datas Importantes do Calendário Hijri</h3>
+          <div id="hijri-dates-list" class="duas-list"></div>
+
+          <h3 class="sub-heading">🌙 Guia do Ramadão & Dia de Arafah</h3>
+          <div id="ramadan-guide" class="duas-list"></div>
+
+          <h3 class="sub-heading">🍽️ Jejum Voluntário & Dias Recomendados</h3>
+          <div id="fasting-list" class="duas-list"></div>
+        </div>
       </section>
 
     </main>
@@ -312,17 +390,17 @@
         <span>Quiz ∞</span>
       </button>
       <button class="nav-btn" data-tab="tab-explore">
-        <span class="nav-ico">✨</span>
-        <span>Explorar</span>
+        <span class="nav-ico">📚</span>
+        <span>Biblioteca</span>
       </button>
     </nav>
   </div>
 
-  <!-- Modal de Leitura de História -->
+  <!-- Modal de Leitura -->
   <div id="story-modal" class="modal hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modal-story-title">História</h3>
+        <h3 id="modal-story-title">Leitura</h3>
         <button class="btn-mini" id="btn-close-modal">✕</button>
       </div>
       <div id="modal-story-body" class="modal-body"></div>
