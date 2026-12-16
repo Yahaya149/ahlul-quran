@@ -1,0 +1,12 @@
+{
+  "name": "ahlul-quran",
+  "version": "1.0.0",
+  "description": "Ahlul Qur'an - Yayzy Islam Offline",
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}

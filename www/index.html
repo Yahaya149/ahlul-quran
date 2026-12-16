@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#061c17" />
+  <title>Ahlul Qur'an</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho Fixo -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">☪</div>
+        <div>
+          <h1>Ahlul Qur'an</h1>
+          <span class="subtitle" id="header-hijri">Carregando data islâmica...</span>
+        </div>
+      </div>
+      <div class="status-pill" id="net-status">Offline</div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+
+      <!-- ABA 1: INÍCIO & ORAÇÕES (100% OFFLINE) -->
+      <section id="tab-home" class="tab-view active">
+        <div class="welcome-banner">
+          <div class="welcome-tag">YAYZY ISLAM</div>
+          <h2>Seja bem-vindo ao Yayzy Islam Offline</h2>
+          <p>Seu companheiro espiritual diário leve, rápido e sempre com você.</p>
+        </div>
+
+        <div class="city-bar">
+          <label for="city-select">📍 Localização (Offline):</label>
+          <select id="city-select"></select>
+        </div>
+
+        <div class="hero-grid">
+          <div class="card next-prayer-card">
+            <span class="badge-soft">Próxima Oração</span>
+            <h3 id="next-prayer-name">Asr</h3>
+            <div class="big-time" id="next-prayer-time">15:17</div>
+            <p class="countdown" id="next-prayer-countdown">Em --h --m</p>
+          </div>
+
+          <div class="card tracker-card">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+                <circle class="ring-fill" id="prayer-ring" cx="50" cy="50" r="42"></circle>
+              </svg>
+              <div class="ring-text">
+                <strong id="prayed-count">0/5</strong>
+                <span>oradas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card prayer-list-card">
+          <div class="card-header">
+            <h3>Horários de Hoje</h3>
+            <span id="today-gregorian" class="muted"></span>
+          </div>
+          <div id="prayer-list" class="prayer-list"></div>
+          <button class="btn-primary full-width" id="btn-mark-all">Marcar todas como oradas</button>
+        </div>
+
+        <div class="card daily-card">
+          <span class="badge-soft">Lembrete do Dia</span>
+          <p class="daily-arabic" id="daily-arabic"></p>
+          <p class="daily-text" id="daily-text"></p>
+          <div class="daily-footer">
+            <span id="daily-ref" class="muted"></span>
+            <button class="btn-ghost" id="btn-share-daily">Compartilhar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: ALCORÃO (114 SURATAS ONLINE + CACHE OFFLINE AUTOMÁTICO) -->
+      <section id="tab-quran" class="tab-view">
+        <div id="quran-list-view">
+          <div class="section-head">
+            <div>
+              <h2>Sagrado Alcorão</h2>
+              <p class="muted" id="cached-counter">0/114 suratas salvas offline</p>
+            </div>
+            <span class="badge-online">Online + Cache</span>
+          </div>
+
+          <div class="search-box">
+            <input type="text" id="surah-search" placeholder="Pesquisar surata (ex: Al-Fatiha, 36, Maria)..." />
+          </div>
+
+          <div class="filter-row">
+            <button class="chip active" data-filter="all">Todas (114)</button>
+            <button class="chip" data-filter="cached">Salvas Offline</button>
+            <button class="chip" data-filter="Meca">Meca</button>
+            <button class="chip" data-filter="Medina">Medina</button>
+          </div>
+
+          <div id="surah-list" class="surah-list"></div>
+        </div>
+
+        <!-- Leitor da Surata -->
+        <div id="quran-reader-view" class="hidden">
+          <div class="reader-topbar">
+            <button class="btn-icon" id="btn-back-surahs">← Voltar</button>
+            <div class="reader-title">
+              <strong id="reader-surah-name">Al-Fatiha</strong>
+              <span id="reader-surah-meta">7 versículos</span>
+            </div>
+            <div class="font-controls">
+              <button class="btn-mini" id="btn-font-minus">A-</button>
+              <button class="btn-mini" id="btn-font-plus">A+</button>
+            </div>
+          </div>
+
+          <div class="theme-switcher">
+            <button class="theme-btn active" data-theme="dark">Escuro</button>
+            <button class="theme-btn" data-theme="paper">Papel</button>
+            <button class="theme-btn" data-theme="modern">Moderno</button>
+          </div>
+
+          <div class="audio-bar" id="audio-bar">
+            <button class="btn-play" id="btn-audio-toggle">▶</button>
+            <div class="audio-info">
+              <strong id="audio-label">Recitação • Mishary Alafasy</strong>
+              <span id="audio-sub">Toque em ▶ para ouvir (requer internet)</span>
+            </div>
+            <button class="btn-mini" id="btn-audio-prev">⏮</button>
+            <button class="btn-mini" id="btn-audio-next">⏭</button>
+          </div>
+
+          <div id="reader-status" class="reader-status hidden"></div>
+          <div id="ayah-container" class="ayah-container theme-dark"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3: QIBLA & TASBIH (100% OFFLINE) -->
+      <section id="tab-tools" class="tab-view">
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-sub="tasbih">📿 Tasbih Digital</button>
+          <button class="subtab-btn" data-sub="qibla">🧭 Bússola Qibla</button>
+        </div>
+
+        <!-- TASBIH -->
+        <div id="sub-tasbih" class="subtab-view active">
+          <div class="card dhikr-selector">
+            <select id="dhikr-select"></select>
+            <div class="target-chips">
+              <button class="chip active" data-target="33">33</button>
+              <button class="chip" data-target="99">99</button>
+              <button class="chip" data-target="0">∞ Livre</button>
+            </div>
+          </div>
+
+          <div class="tasbih-stage" id="tasbih-tap-area">
+            <div class="tasbih-beads" id="tasbih-beads">
+              <span></span><span></span><span></span><span class="active-bead"></span><span></span><span></span>
+            </div>
+            <div class="tasbih-counter">
+              <span id="tasbih-count">0</span>
+              <small id="tasbih-target">/ 33</small>
+            </div>
+            <div class="dhikr-display">
+              <div class="dhikr-ar" id="dhikr-ar">سُبْحَانَ اللَّهِ</div>
+              <div class="dhikr-tr" id="dhikr-tr">SubhanAllah</div>
+              <div class="dhikr-pt" id="dhikr-pt">Glória a Allah</div>
+            </div>
+            <p class="tap-hint">Toque em qualquer lugar deste cartão para contar</p>
+          </div>
+
+          <div class="tasbih-footer">
+            <div class="stat-pill">Total acumulado: <strong id="tasbih-total">0</strong></div>
+            <button class="btn-ghost" id="btn-tasbih-reset">Zerar ciclo</button>
+          </div>
+        </div>
+
+        <!-- QIBLA -->
+        <div id="sub-qibla" class="subtab-view">
+          <div class="card qibla-card">
+            <div class="qibla-header">
+              <span>Direção de Meca (Kaaba)</span>
+              <strong id="qibla-angle-text">Qibla: --°</strong>
+            </div>
+
+            <div class="compass-stage style-emerald" id="compass-stage">
+              <div class="compass-dial" id="compass-dial">
+                <span class="dir-n">N</span>
+                <span class="dir-e">E</span>
+                <span class="dir-s">S</span>
+                <span class="dir-w">W</span>
+                <div class="qibla-marker" id="qibla-marker">🕋</div>
+              </div>
+              <div class="compass-needle"></div>
+            </div>
+
+            <p class="qibla-status" id="qibla-status">Ative a bússola para girar conforme o aparelho.</p>
+            <button class="btn-primary full-width" id="btn-enable-compass">Ativar Sensor da Bússola</button>
+
+            <div class="compass-styles">
+              <button class="chip active" data-cstyle="style-emerald">Esmeralda</button>
+              <button class="chip" data-cstyle="style-classic">Clássica</button>
+              <button class="chip" data-cstyle="style-gold">Dourada</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: QUIZ ISLÂMICO SEM LIMITES (100% OFFLINE) -->
+      <section id="tab-quiz" class="tab-view">
+        <div class="section-head">
+          <div>
+            <h2>Quiz Islâmico Infinito</h2>
+            <p class="muted">100% Offline • Sem vidas • Sem limites</p>
+          </div>
+          <span class="badge-infinite">∞ LIVRE</span>
+        </div>
+
+        <div class="quiz-stats-grid">
+          <div class="stat-box">
+            <span class="muted">Acertos</span>
+            <strong id="quiz-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Sequência</span>
+            <strong id="quiz-streak">0 🔥</strong>
+          </div>
+          <div class="stat-box">
+            <span class="muted">Recorde</span>
+            <strong id="quiz-best">0 🏆</strong>
+          </div>
+        </div>
+
+        <div class="filter-row" id="quiz-categories">
+          <button class="chip active" data-cat="infinito">∞ Tudo Misturado</button>
+          <button class="chip" data-cat="pilares">5 Pilares</button>
+          <button class="chip" data-cat="profetas">Profetas</button>
+          <button class="chip" data-cat="alcorao">Alcorão</button>
+          <button class="chip" data-cat="historia">História & Ramadã</button>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="quiz-meta">
+            <span class="badge-soft" id="quiz-q-cat">Modo Infinito</span>
+            <span class="muted" id="quiz-q-num">Pergunta #1</span>
+          </div>
+          <h3 id="quiz-question">Carregando pergunta...</h3>
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback hidden">
+            <strong id="quiz-fb-title"></strong>
+            <p id="quiz-fb-text"></p>
+            <button class="btn-primary full-width" id="btn-next-question">Próxima Pergunta →</button>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn-ghost full-width" id="btn-share-quiz">📲 Desafiar amigo no WhatsApp</button>
+        </div>
+      </section>
+
+      <!-- ABA 5: EXPLORAR (HISTÓRIAS OFFLINE + 2ª ÁREA ONLINE) -->
+      <section id="tab-explore" class="tab-view">
+        <div class="section-head">
+          <div>
+            <h2>Histórias & Conteúdo</h2>
+            <p class="muted">Leitura offline + Espaço online</p>
+          </div>
+          <span class="badge-online">Híbrido</span>
+        </div>
+
+        <!-- 2ª Área Online: Feed & Aulas / Recitações -->
+        <div class="card online-hub-card">
+          <div class="card-header">
+            <h3>🌐 Espaço Online • Inspirações & Recitações</h3>
+            <button class="btn-mini" id="btn-refresh-online">↻ Atualizar</button>
+          </div>
+          <div id="online-hub-content" class="online-hub-content">
+            <p class="muted">Toque em atualizar com internet para carregar o versículo em destaque e recitações especiais.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">📖 Histórias dos Profetas (100% Offline)</h3>
+        <div id="stories-list" class="stories-list"></div>
+
+        <h3 class="sub-heading">🤲 Duas Essenciais do Dia a Dia (Offline)</h3>
+        <div id="duas-list" class="duas-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Barra de Navegação Inferior -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="tab-home">
+        <span class="nav-ico">🕌</span>
+        <span>Orações</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-quran">
+        <span class="nav-ico">📖</span>
+        <span>Alcorão</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-tools">
+        <span class="nav-ico">🧭</span>
+        <span>Qibla/Tasbih</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-quiz">
+        <span class="nav-ico">🧠</span>
+        <span>Quiz ∞</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-explore">
+        <span class="nav-ico">✨</span>
+        <span>Explorar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal de Leitura de História -->
+  <div id="story-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-story-title">História</h3>
+        <button class="btn-mini" id="btn-close-modal">✕</button>
+      </div>
+      <div id="modal-story-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

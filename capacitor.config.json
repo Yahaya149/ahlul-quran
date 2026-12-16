@@ -1,0 +1,8 @@
+{
+  "appId": "com.yayzy.ahlulquran",
+  "appName": "Ahlul Qur'an",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
