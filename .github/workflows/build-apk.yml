@@ -24,12 +24,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Instalar dependências e plugin de áudio nativo
+      - name: Instalar dependências e ajustar Java 17 no TTS
         run: |
           npm install --legacy-peer-deps
           sed -i 's/VERSION_21/VERSION_17/g; s/of(21)/of(17)/g' node_modules/@capacitor-community/text-to-speech/android/build.gradle
 
-      - name: Gerar imagens do ícone oficial e splash
+      - name: Preparar logo interna
         run: |
           python3 -m pip install --quiet pillow
           python3 scripts/make-icons.py
@@ -39,11 +39,8 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Aplicar ícone oficial Ahlul Qur'an no APK
-        run: |
-          if [ -f "assets/icon-only.png" ]; then
-            npx @capacitor/assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'
-          fi
+      - name: Aplicar ícone oficial dourado e permissões no Android
+        run: python3 scripts/make-icons.py
 
       - name: Compilar APK pronto para instalar
         working-directory: android

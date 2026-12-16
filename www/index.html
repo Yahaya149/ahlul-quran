@@ -3,282 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#061c17" />
-  <title>Ahlul Qur'an</title>
+  <meta name="theme-color" content="#06080A" />
+  <title>Ahlul Qur'an — Yayzy Islam Offline</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Cabeçalho Fixo com a Logo Oficial -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon">
-          <img src="logo.png" alt="Ahlul Qur'an" onerror="this.style.display='none';this.parentNode.textContent='☪'" />
+
+  <!-- OVERLAY E MENU LATERAL (ESTILO ULTMIO.HTML DIVIDIDO EM OFFLINE / ONLINE) -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand-row">
+        <img src="logo.png" class="sidebar-logo-img" alt="Logo" onerror="this.style.display='none'" />
+        <div class="logo">Ahlul Qur'an<small>YAYZY ISLAM OFFLINE</small></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-group-label offline-lbl">● PARTE OFFLINE (SEM MEGAS)</div>
+      <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span> Início & Lembretes</button>
+      <button class="nav-item" data-page="oracoes"><span class="nav-icon">🕌</span> Orações & Masjid</button>
+      <button class="nav-item" data-page="haqtv"><span class="nav-icon">📺</span> Canal de Haq (Haq TV)</button>
+      <button class="nav-item" data-page="jogos"><span class="nav-icon">🎮</span> Jogos do Alcorão</button>
+      <button class="nav-item" data-page="aprender"><span class="nav-icon">🎓</span> Ustadh IA, Histórias & Alfabeto</button>
+      <button class="nav-item" data-page="desafio"><span class="nav-icon">🏆</span> Desafio 30 Dias & Família</button>
+      <button class="nav-item" data-page="ferramentas"><span class="nav-icon">🧭</span> Qibla, Tasbih & Zakat</button>
+      <button class="nav-item" data-page="biblioteca"><span class="nav-icon">📚</span> Duas, 99 Nomes, Tafsir & Hijri</button>
+
+      <div class="nav-divider"></div>
+      <div class="nav-group-label online-lbl">● PARTE ONLINE (+ CACHE)</div>
+      <button class="nav-item" data-page="alcorao"><span class="nav-icon">📖</span> Alcorão (114 Suratas + Áudio)</button>
+      <button class="nav-item" data-page="hadiths"><span class="nav-icon">📜</span> Todos os Hadiths (35.000+ PT)</button>
+      <button class="nav-item" data-page="destaque"><span class="nav-icon">🌐</span> Recitação & Placar Online</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      AHLUL QUR'AN v4.0<br />
+      <span style="color:var(--green-neon);font-size:10px;" id="sidebarHijri">Yayzy Islam Offline</span>
+    </div>
+  </aside>
+
+  <!-- CABEÇALHO FIXO (ESTILO ULTMIO.HTML) -->
+  <header class="header">
+    <button id="menuToggle" class="menu-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="header-logo">
+      Ahlul Qur'an
+      <small id="header-hijri">Carregando data islâmica...</small>
+    </div>
+    <div class="header-actions">
+      <button class="btn-mini" id="btn-stop-voice" title="Parar Voz">⏹</button>
+      <div class="status-pill" id="net-status">Offline</div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ==================== 1. INÍCIO (HOME ESTILO ULTMIO.HTML) ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="home-profile-wrap">
+        <div class="home-banner"></div>
+        <div class="home-avatar">
+          <img src="logo.png" alt="Ahlul Qur'an" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="av-fallback" style="display:none">☪</div>
         </div>
-        <div>
-          <h1>Ahlul Qur'an</h1>
-          <span class="subtitle" id="header-hijri">Carregando data islâmica...</span>
+        <div class="home-name">Seja bem-vindo ao Yayzy Islam Offline</div>
+        <div class="home-sub">AHLUL QUR'AN • FÉ, APRENDIZADO E ALEGRIA</div>
+      </div>
+
+      <!-- Lembrete com Carinho -->
+      <div class="love-reminder-card" id="love-reminder-card">
+        <div class="love-badge">💚 LEMBRETE COM CARINHO</div>
+        <p id="love-reminder-text">"O teu Alcorão tem saudades tuas, vens ler 1 Ayah hoje?"</p>
+        <div class="love-actions">
+          <button class="btn-primary" onclick="navegarPara('alcorao')">📖 Ler 1 Ayah Agora</button>
+          <button class="btn-ghost" id="btn-next-love">Outro carinho ↻</button>
         </div>
       </div>
-      <div class="status-pill" id="net-status">Offline</div>
-    </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="main-content">
+      <!-- Divisão Visual Rápida: Parte Offline vs Parte Online -->
+      <div class="zone-header offline-zone">⚡ PARTE OFFLINE • SEMPRE CONTIGO</div>
+      <div class="quick-grid">
+        <button class="quick-tile" onclick="navegarPara('oracoes')"><span>🕌</span><strong>Orações</strong><small>Entrada + Masjid</small></button>
+        <button class="quick-tile haq-tile" onclick="navegarPara('haqtv')"><span>📺</span><strong>Haq TV</strong><small>Canal de Haq</small></button>
+        <button class="quick-tile" onclick="navegarPara('jogos')"><span>🎮</span><strong>Jogos</strong><small>Caça, Hifz, Mapa</small></button>
+        <button class="quick-tile" onclick="navegarPara('aprender')"><span>🎓</span><strong>Aprender</strong><small>Ustadh, Alfabeto</small></button>
+        <button class="quick-tile" onclick="navegarPara('desafio')"><span>🏆</span><strong>30 Dias</strong><small>Certificado + Grupo</small></button>
+        <button class="quick-tile" onclick="navegarPara('biblioteca')"><span>📚</span><strong>Biblioteca</strong><small>Duas, 99 Nomes</small></button>
+      </div>
 
-      <!-- ABA 1: ORAÇÕES (OFFLINE + HORÁRIO DO MASJID) -->
-      <section id="tab-home" class="tab-view active">
-        <div class="welcome-banner">
-          <div class="welcome-tag">YAYZY ISLAM • v3.0</div>
-          <h2>Seja bem-vindo ao Yayzy Islam Offline</h2>
-          <p>Orações com horário do Masjid, 114 Suratas, Coleções de Hadiths, 99 Nomes de Allah, Zakat e Quiz infinito.</p>
+      <div class="zone-header online-zone">🌐 PARTE ONLINE • SALVA NO CACHE AUTOMATICAMENTE</div>
+      <div class="quick-grid two-cols">
+        <button class="quick-tile online-tile" onclick="navegarPara('alcorao')"><span>📖</span><strong>114 Suratas</strong><small>Árabe, PT e Áudio</small></button>
+        <button class="quick-tile online-tile" onclick="navegarPara('hadiths')"><span>📜</span><strong>35.000+ Hadiths</strong><small>Traduzidos em PT</small></button>
+      </div>
+
+      <!-- Letreiro Animado Islâmico (Estilo ultmio.html) -->
+      <div class="home-marquee">
+        <div class="home-marquee-inner">
+          <h3>SOBRE O AHLUL QUR'AN</h3>
+          <p>Bem-vindo ao <strong>Yayzy Islam Offline</strong> — o teu companheiro completo para amar o Alcorão.</p>
+          <p>Brinca no <strong>Caça-Tesouro</strong>, desafia amigos na <strong>Batalha de Hifz</strong> e desbloqueia o <strong>Mapa do Jannah</strong>.</p>
+          <div class="sep"></div>
+          <p>Assiste ao <strong>Canal de Haq (Haq TV)</strong>, treina com o <strong>Professor de Tajwid</strong> e aprende com o <strong>Alfabeto Vivo</strong>.</p>
+          <p><strong>"Em verdade, com a dificuldade vem a facilidade."</strong> (Alcorão 94:5)</p>
+          <div class="sep"></div>
+          <h3>SOBRE O AHLUL QUR'AN</h3>
+          <p>Bem-vindo ao <strong>Yayzy Islam Offline</strong> — o teu companheiro completo para amar o Alcorão.</p>
+          <p>Brinca no <strong>Caça-Tesouro</strong>, desafia amigos na <strong>Batalha de Hifz</strong> e desbloqueia o <strong>Mapa do Jannah</strong>.</p>
         </div>
+      </div>
 
-        <div class="city-bar">
-          <label for="city-select">📍 Localização (Offline):</label>
-          <select id="city-select"></select>
+      <!-- Configuração de Lembrete Diário -->
+      <div class="card">
+        <div class="card-header">
+          <h3>🔔 Configurar Lembrete Carinhoso</h3>
+          <span class="badge-soft" id="reminder-status-badge">Ativo</span>
         </div>
-
-        <div class="hero-grid">
-          <div class="card next-prayer-card">
-            <span class="badge-soft">Próxima Entrada</span>
-            <h3 id="next-prayer-name">Asr</h3>
-            <div class="big-time" id="next-prayer-time">15:17</div>
-            <p class="countdown" id="next-prayer-countdown">Em --h --m</p>
+        <div class="zakat-form">
+          <label>Horário preferido para o aviso de leitura:</label>
+          <div class="jump-row">
+            <input type="time" id="reminder-time-input" value="19:30" />
+            <button class="btn-primary" id="btn-save-reminder">Salvar</button>
           </div>
+          <p class="muted" id="reminder-saved-msg">Lembretes carinhosos ativados ao abrir o app no horário escolhido.</p>
+        </div>
+      </div>
+    </section>
 
-          <div class="card tracker-card">
-            <div class="ring-wrap">
-              <svg class="progress-ring" viewBox="0 0 100 100">
-                <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
-                <circle class="ring-fill" id="prayer-ring" cx="50" cy="50" r="42"></circle>
-              </svg>
-              <div class="ring-text">
-                <strong id="prayed-count">0/5</strong>
-                <span>oradas</span>
-              </div>
+    <!-- ==================== 2. ORAÇÕES & MASJID (OFFLINE) ==================== -->
+    <section id="page-oracoes" class="page-section">
+      <div class="section-title">Orações & Masjid</div>
+      <div class="section-sub">Parte Offline • Entrada automática + Hora exata do seu Masjid</div>
+
+      <div class="city-bar">
+        <label for="city-select">📍 Localização:</label>
+        <select id="city-select"></select>
+      </div>
+
+      <div class="hero-grid">
+        <div class="card next-prayer-card">
+          <span class="badge-soft">Próxima Entrada</span>
+          <h3 id="next-prayer-name">Asr</h3>
+          <div class="big-time" id="next-prayer-time">15:17</div>
+          <p class="countdown" id="next-prayer-countdown">Em --h --m</p>
+        </div>
+
+        <div class="card tracker-card">
+          <div class="ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="ring-fill" id="prayer-ring" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div class="ring-text">
+              <strong id="prayed-count">0/5</strong>
+              <span>oradas</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="card prayer-list-card">
+      <div class="card">
+        <div class="card-header">
+          <h3>Horários de Salat</h3>
+          <span id="today-gregorian" class="muted"></span>
+        </div>
+        <div id="prayer-list" class="prayer-list"></div>
+        <button class="btn-primary full-width" id="btn-mark-all">Marcar todas como oradas</button>
+      </div>
+
+      <div class="card">
+        <span class="badge-soft">Lembrete do Dia</span>
+        <p class="daily-arabic" id="daily-arabic"></p>
+        <p class="daily-text" id="daily-text"></p>
+        <div class="daily-footer">
+          <span id="daily-ref" class="muted"></span>
+          <button class="btn-ghost" id="btn-share-daily">Compartilhar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CANAL DE HAQ / HAQ TV (NA PARTE OFFLINE - MOTOR ULTMIO.HTML) ==================== -->
+    <section id="page-haqtv" class="page-section">
+      <div class="section-title">Canal de Haq (Haq TV)</div>
+      <div class="section-sub">Área Offline / Baixo Consumo MOVTV • Programação Islâmica</div>
+
+      <div class="card haq-hero">
+        <div class="card-header">
+          <span class="badge-gold">📺 CANAL DE HAQ</span>
+          <button class="btn-mini" id="btn-reload-haq">↻ Atualizar Canais</button>
+        </div>
+        <h3 style="margin:6px 0">Assista ao Canal de Haq e TV Islâmica</h3>
+        <p class="muted" style="margin-bottom:12px">Integrado com o motor de TV do seu sistema MOVTV. Toque abaixo para abrir o Canal de Haq direto em tela cheia.</p>
+        <button class="btn-primary full-width" id="btn-watch-haq-direct">▶ ABRIR CANAL DE HAQ AGORA</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchHaqCanais" placeholder="Pesquisar canal (ex: Haq, Islam, Quran, TVM)..." />
+      </div>
+
+      <div class="filter-row" id="haq-filters">
+        <button class="chip active" data-hfilter="islam">☪ Haq & Islâmicos</button>
+        <button class="chip" data-hfilter="all">📺 Todos os Canais MOVTV</button>
+      </div>
+
+      <div id="loadingHaq" class="reader-status hidden">Carregando Canal de Haq...</div>
+      <div id="gridHaqCanais" class="grid-canais"></div>
+    </section>
+
+    <!-- ==================== 4. JOGOS & BRINCADEIRAS DO ALCORÃO (OFFLINE) ==================== -->
+    <section id="page-jogos" class="page-section">
+      <div class="section-title">Jogos do Alcorão</div>
+      <div class="section-sub">Parte Offline • Aprender brincando sem limites</div>
+
+      <div class="filter-row" id="games-subtabs">
+        <button class="chip active" data-game="game-treasure">💎 Caça-Tesouro (30s)</button>
+        <button class="chip" data-game="game-hifz">⚔️ Batalha de Hifz</button>
+        <button class="chip" data-game="game-jannah">🌿 Mapa do Jannah</button>
+        <button class="chip" data-game="game-dice">🎲 Dado Mágico</button>
+        <button class="chip" data-game="game-quiz">🧠 Quiz Infinito</button>
+      </div>
+
+      <!-- JOGO 1: CAÇA-TESOURO DO ALCORÃO (30 SEGUNDOS) -->
+      <div id="game-treasure" class="game-panel active">
+        <div class="card">
           <div class="card-header">
-            <h3>Horários de Salat</h3>
-            <span id="today-gregorian" class="muted"></span>
+            <span class="badge-gold">⏱️ 30 SEGUNDOS</span>
+            <span class="muted">Recorde: <strong id="tr-best">0</strong></span>
           </div>
-          <p class="muted" style="margin-bottom:10px">
-            Mostra a <strong>Entrada</strong> automática e permite preencher a <strong>Hora Exata do Masjid</strong>.
-          </p>
-          <div id="prayer-list" class="prayer-list"></div>
-          <button class="btn-primary full-width" id="btn-mark-all">Marcar todas como oradas</button>
+          <h3>💎 Caça-Tesouro do Alcorão</h3>
+          <p class="muted" style="margin:4px 0 12px">Encontre todas as palavras do Alcorão que contêm a letra sorteada antes do tempo acabar!</p>
+
+          <div class="treasure-hud">
+            <div class="hud-box"><small>Letra Alvo</small><strong id="tr-target-letter" style="font-size:32px;color:#fcd34d">ر</strong><span id="tr-target-name" class="muted">Raa</span></div>
+            <div class="hud-box"><small>Tempo</small><strong id="tr-timer" style="font-size:28px;color:var(--accent-bright)">30s</strong></div>
+            <div class="hud-box"><small>Tesouros</small><strong id="tr-score" style="font-size:28px">0</strong></div>
+          </div>
+
+          <div id="tr-board" class="treasure-board"></div>
+          <p id="tr-msg" class="muted" style="text-align:center;margin:10px 0">Toque em Iniciar Caçada para começar!</p>
+          <button class="btn-primary full-width" id="btn-tr-start">🚀 Iniciar Caçada (30s)</button>
         </div>
+      </div>
 
-        <div class="card daily-card">
-          <span class="badge-soft">Lembrete do Dia</span>
-          <p class="daily-arabic" id="daily-arabic"></p>
-          <p class="daily-text" id="daily-text"></p>
-          <div class="daily-footer">
-            <span id="daily-ref" class="muted"></span>
-            <button class="btn-ghost" id="btn-share-daily">Compartilhar</button>
-          </div>
-        </div>
-      </section>
+      <!-- JOGO 2: BATALHA DE HIFZ (2 AMIGOS AO VIVO) -->
+      <div id="game-hifz" class="game-panel">
+        <div class="card">
+          <span class="badge-gold">⚔️ DUELO DE 2 AMIGOS AO VIVO</span>
+          <h3 style="margin:8px 0 4px">Batalha de Hifz</h3>
+          <p class="muted" style="margin-bottom:12px">Dois amigos no mesmo celular! Aparece o início do Ayah — quem tocar no seu botão e completar corretamente primeiro ganha o ponto!</p>
 
-      <!-- ABA 2: ALCORÃO (114 SURATAS + TA'AWUDH/TASMIYAH + TAFSIR) -->
-      <section id="tab-quran" class="tab-view">
-        <div id="quran-list-view">
-          <div class="section-head">
-            <div>
-              <h2>Sagrado Alcorão</h2>
-              <p class="muted" id="cached-counter">0/114 suratas salvas offline</p>
-            </div>
-            <span class="badge-online">Online + Cache</span>
+          <div class="hifz-scoreboard">
+            <div class="hifz-player p1"><span>👤 Irmão 1</span><strong id="hifz-p1-score">0</strong></div>
+            <div class="hifz-vs">VS</div>
+            <div class="hifz-player p2"><span>👤 Irmão 2</span><strong id="hifz-p2-score">0</strong></div>
           </div>
 
-          <div class="search-box">
-            <input type="text" id="surah-search" placeholder="Pesquisar surata (ex: Al-Fatiha, 36, Maria)..." />
+          <div class="hifz-stage">
+            <span class="badge-soft" id="hifz-ref">Surata Al-Fatiha</span>
+            <div class="dua-ar" id="hifz-prompt-ar" style="text-align:center;font-size:24px;margin:10px 0">...</div>
+            <p class="muted" id="hifz-prompt-pt" style="text-align:center"></p>
           </div>
 
-          <div class="filter-row">
-            <button class="chip active" data-filter="all">Todas (114)</button>
-            <button class="chip" data-filter="cached">Salvas Offline</button>
-            <button class="chip" data-filter="Meca">Meca</button>
-            <button class="chip" data-filter="Medina">Medina</button>
+          <div id="hifz-buzz-row" class="hifz-buzz-row">
+            <button class="btn-buzz p1" id="btn-buzz-p1">⚡ IRMÃO 1 SABE!</button>
+            <button class="btn-buzz p2" id="btn-buzz-p2">⚡ IRMÃO 2 SABE!</button>
           </div>
 
-          <div id="surah-list" class="surah-list"></div>
-        </div>
-
-        <div id="quran-reader-view" class="hidden">
-          <div class="reader-topbar">
-            <button class="btn-icon" id="btn-back-surahs">← Voltar</button>
-            <div class="reader-title">
-              <strong id="reader-surah-name">Al-Fatiha</strong>
-              <span id="reader-surah-meta">7 versículos</span>
-            </div>
-            <div class="font-controls">
-              <button class="btn-mini" id="btn-font-minus">A-</button>
-              <button class="btn-mini" id="btn-font-plus">A+</button>
-            </div>
+          <div id="hifz-options-box" class="hidden" style="margin-top:12px">
+            <p id="hifz-turn-label" style="text-align:center;font-weight:800;color:#fcd34d;margin-bottom:8px"></p>
+            <div id="hifz-options" class="quiz-options"></div>
           </div>
 
-          <div class="theme-switcher">
-            <button class="theme-btn active" data-theme="dark">Escuro</button>
-            <button class="theme-btn" data-theme="paper">Papel</button>
-            <button class="theme-btn" data-theme="modern">Moderno</button>
-          </div>
-
-          <div class="audio-bar" id="audio-bar">
-            <button class="btn-play" id="btn-audio-toggle">▶</button>
-            <div class="audio-info">
-              <strong id="audio-label">Recitação • Mishary Alafasy</strong>
-              <span id="audio-sub">Toque em ▶ para ouvir (requer internet)</span>
-            </div>
-            <button class="btn-mini" id="btn-audio-prev">⏮</button>
-            <button class="btn-mini" id="btn-audio-next">⏭</button>
-          </div>
-
-          <div style="margin-bottom:10px">
-            <button class="btn-ghost full-width" id="reader-tafsir-btn">📚 Ver Tafsir (Explicação desta Surata)</button>
-            <div id="reader-tafsir-box" class="tafsir-inline-box hidden"></div>
-          </div>
-
-          <div id="reader-opening-box" class="opening-box hidden"></div>
-          <div id="reader-status" class="reader-status hidden"></div>
-          <div id="ayah-container" class="ayah-container theme-dark"></div>
-        </div>
-      </section>
-
-      <!-- ABA 3: QIBLA, TASBIH & ZAKAT (100% OFFLINE) -->
-      <section id="tab-tools" class="tab-view">
-        <div class="subtab-bar three-cols">
-          <button class="subtab-btn active" data-sub="tasbih">📿 Tasbih</button>
-          <button class="subtab-btn" data-sub="qibla">🧭 Qibla</button>
-          <button class="subtab-btn" data-sub="zakat">💰 Zakat</button>
-        </div>
-
-        <!-- TASBIH -->
-        <div id="sub-tasbih" class="subtab-view active">
-          <div class="card dhikr-selector">
-            <select id="dhikr-select"></select>
-            <div class="target-chips">
-              <button class="chip active" data-target="33">33</button>
-              <button class="chip" data-target="99">99</button>
-              <button class="chip" data-target="0">∞ Livre</button>
-            </div>
-          </div>
-
-          <div class="tasbih-stage" id="tasbih-tap-area">
-            <div class="tasbih-beads" id="tasbih-beads">
-              <span></span><span></span><span></span><span class="active-bead"></span><span></span><span></span>
-            </div>
-            <div class="tasbih-counter">
-              <span id="tasbih-count">0</span>
-              <small id="tasbih-target">/ 33</small>
-            </div>
-            <div class="dhikr-display">
-              <div class="dhikr-ar" id="dhikr-ar">سُبْحَانَ اللَّهِ</div>
-              <div class="dhikr-tr" id="dhikr-tr">SubhanAllah</div>
-              <div class="dhikr-pt" id="dhikr-pt">Glória a Allah</div>
-            </div>
-            <p class="tap-hint">Toque em qualquer lugar deste cartão para contar</p>
-          </div>
-
-          <div class="tasbih-footer">
-            <div class="stat-pill">Total acumulado: <strong id="tasbih-total">0</strong></div>
-            <button class="btn-ghost" id="btn-tasbih-reset">Zerar ciclo</button>
+          <p id="hifz-result-msg" style="text-align:center;font-weight:700;margin:10px 0"></p>
+          <div class="dua-actions" style="justify-content:center">
+            <button class="btn-primary" id="btn-hifz-next">Próximo Ayah →</button>
+            <button class="btn-ghost" id="btn-hifz-reset">Zerar Placar</button>
           </div>
         </div>
+      </div>
 
-        <!-- QIBLA -->
-        <div id="sub-qibla" class="subtab-view">
-          <div class="card qibla-card">
-            <div class="qibla-header">
-              <span>Direção de Meca (Kaaba)</span>
-              <strong id="qibla-angle-text">Qibla: --°</strong>
-            </div>
+      <!-- JOGO 3: MAPA DO JANNAH -->
+      <div id="game-jannah" class="game-panel">
+        <div class="card">
+          <div class="card-header">
+            <h3>🌿 Mapa do Jannah</h3>
+            <span class="badge-gold" id="jannah-level-badge">Nível 1/8</span>
+          </div>
+          <p class="muted" style="margin-bottom:12px">Cada Surah que você memoriza ilumina um nível do mapa rumo a <strong>Jannatul Firdaws</strong>! Marque abaixo as Surahs que já decorou.</p>
+          <div id="jannah-map" class="jannah-map"></div>
+          <h4 style="margin:14px 0 8px;color:var(--accent-bright)">✅ Marque suas Surahs Memorizadas:</h4>
+          <div id="jannah-surah-checks" class="jannah-checks"></div>
+        </div>
+      </div>
 
-            <div class="compass-stage style-emerald" id="compass-stage">
-              <div class="compass-dial" id="compass-dial">
-                <span class="dir-n">N</span>
-                <span class="dir-e">E</span>
-                <span class="dir-s">S</span>
-                <span class="dir-w">W</span>
-                <div class="qibla-marker" id="qibla-marker">🕋</div>
-              </div>
-              <div class="compass-needle"></div>
-            </div>
+      <!-- JOGO 4: DADO MÁGICO DIÁRIO (COM GRAVAÇÃO DE VOZ) -->
+      <div id="game-dice" class="game-panel">
+        <div class="card" style="text-align:center">
+          <span class="badge-gold">🎲 MISSÃO DIÁRIA DE RECITAÇÃO</span>
+          <h3 style="margin:8px 0 4px">Dado Mágico Diário</h3>
+          <p class="muted" style="margin-bottom:14px">Role o dado para sortear a letra do dia, leia o Ayah sorteado e grave sua voz para ouvir e treinar!</p>
 
-            <p class="qibla-status" id="qibla-status">Ative a bússola para girar conforme o aparelho.</p>
-            <button class="btn-primary full-width" id="btn-enable-compass">Ativar Sensor da Bússola</button>
+          <div class="magic-dice" id="magic-dice-cube">
+            <span id="dice-letter">ق</span>
+          </div>
+          <button class="btn-primary full-width" id="btn-roll-dice" style="margin:12px 0">🎲 Rolar Dado Mágico</button>
 
-            <div class="compass-styles">
-              <button class="chip active" data-cstyle="style-emerald">Esmeralda</button>
-              <button class="chip" data-cstyle="style-classic">Clássica</button>
-              <button class="chip" data-cstyle="style-gold">Dourada</button>
-            </div>
+          <div id="dice-ayah-box" class="tafsir-inline-box" style="text-align:center">
+            <span class="badge-soft" id="dice-ayah-ref">Surata Al-Ikhlas 112:1</span>
+            <div class="dua-ar" id="dice-ayah-ar" style="text-align:center;font-size:24px;margin:10px 0">قُلْ هُوَ اللَّهُ أَحَدٌ</div>
+            <p class="muted" id="dice-ayah-pt">"Dize: Ele é Allah, o Único."</p>
+          </div>
+
+          <div class="recorder-box">
+            <button class="btn-audio-pill" id="btn-dice-record">🎙️ Gravar Minha Recitação</button>
+            <button class="btn-mini hidden" id="btn-dice-stop">⏹ Parar</button>
+            <p class="muted" id="dice-rec-status" style="margin-top:8px">Toque em gravar e recite o Ayah em voz alta.</p>
+            <audio id="dice-audio-playback" controls class="hidden" style="width:100%;margin-top:10px;height:38px"></audio>
           </div>
         </div>
+      </div>
 
-        <!-- CALCULADORA DE ZAKAT -->
-        <div id="sub-zakat" class="subtab-view">
-          <div class="card">
-            <span class="badge-gold">3º Pilar do Islã • 2,5% ao ano</span>
-            <h3 style="margin:8px 0 4px">💰 Calculadora de Zakat (Offline)</h3>
-            <p class="muted" style="margin-bottom:14px">Calcule o Zakat anual sobre dinheiro guardado há 1 ano lunar, ouro, prata e mercadorias.</p>
-
-            <div class="zakat-form">
-              <label>Moeda</label>
-              <select id="zakat-currency">
-                <option value="MZN">Metical (MZN)</option>
-                <option value="USD">Dólar (USD)</option>
-                <option value="EUR">Euro (EUR)</option>
-                <option value="BRL">Real (BRL)</option>
-              </select>
-
-              <label>Dinheiro em mãos / Banco / M-Pesa / e-Mola</label>
-              <input type="number" id="zakat-cash" placeholder="0" min="0" />
-
-              <label>Valor em Ouro / Prata / Mercadorias de venda</label>
-              <input type="number" id="zakat-assets" placeholder="0" min="0" />
-
-              <label>Dívidas imediatas a descontar</label>
-              <input type="number" id="zakat-debts" placeholder="0" min="0" />
-
-              <label>Valor de referência do Nisab (85g de ouro na sua moeda)</label>
-              <input type="number" id="zakat-nisab" value="460000" min="0" />
-
-              <button class="btn-primary full-width" id="btn-calc-zakat">Calcular Zakat</button>
-            </div>
-
-            <div id="zakat-result" class="tafsir-inline-box hidden" style="margin-top:14px"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 4: QUIZ ISLÂMICO SEM LIMITES (100% OFFLINE) -->
-      <section id="tab-quiz" class="tab-view">
-        <div class="section-head">
-          <div>
-            <h2>Quiz Islâmico Infinito</h2>
-            <p class="muted">100% Offline • Sem vidas • Sem limites</p>
-          </div>
-          <span class="badge-infinite">∞ LIVRE</span>
-        </div>
-
+      <!-- JOGO 5: QUIZ ISLÂMICO INFINITO -->
+      <div id="game-quiz" class="game-panel">
         <div class="quiz-stats-grid">
-          <div class="stat-box">
-            <span class="muted">Acertos</span>
-            <strong id="quiz-score">0</strong>
-          </div>
-          <div class="stat-box">
-            <span class="muted">Sequência</span>
-            <strong id="quiz-streak">0 🔥</strong>
-          </div>
-          <div class="stat-box">
-            <span class="muted">Recorde</span>
-            <strong id="quiz-best">0 🏆</strong>
-          </div>
+          <div class="stat-box"><span class="muted">Acertos</span><strong id="quiz-score">0</strong></div>
+          <div class="stat-box"><span class="muted">Sequência</span><strong id="quiz-streak">0 🔥</strong></div>
+          <div class="stat-box"><span class="muted">Recorde</span><strong id="quiz-best">0 🏆</strong></div>
         </div>
 
         <div class="filter-row" id="quiz-categories">
@@ -296,208 +348,430 @@
           </div>
           <h3 id="quiz-question">Carregando pergunta...</h3>
           <div id="quiz-options" class="quiz-options"></div>
-
           <div id="quiz-feedback" class="quiz-feedback hidden">
             <strong id="quiz-fb-title"></strong>
             <p id="quiz-fb-text"></p>
             <button class="btn-primary full-width" id="btn-next-question">Próxima Pergunta →</button>
           </div>
         </div>
+        <button class="btn-ghost full-width" id="btn-share-quiz">📲 Desafiar amigo no WhatsApp</button>
+      </div>
+    </section>
 
-        <div class="quiz-actions">
-          <button class="btn-ghost full-width" id="btn-share-quiz">📲 Desafiar amigo no WhatsApp</button>
+    <!-- ==================== 5. APRENDER DIVERTIDO (OFFLINE) ==================== -->
+    <section id="page-aprender" class="page-section">
+      <div class="section-title">Aprender Divertido</div>
+      <div class="section-sub">Parte Offline • Ustadh no Bolso, Desenhos Animados e Alfabeto Vivo</div>
+
+      <div class="filter-row" id="learn-subtabs">
+        <button class="chip active" data-learn="learn-ustadh">🎙️ Professor Tajwid IA</button>
+        <button class="chip" data-learn="learn-cartoon">🎬 Histórias Animadas</button>
+        <button class="chip" data-learn="learn-alphabet">🔤 Alfabeto Vivo</button>
+        <button class="chip" data-learn="learn-tajwid">🎓 Aulas Tajwid</button>
+      </div>
+
+      <!-- USTADH DE TAJWID NO BOLSO -->
+      <div id="learn-ustadh" class="learn-panel active">
+        <div class="card">
+          <span class="badge-gold">🎙️ USTADH NO BOLSO (ANÁLISE VOCAL OFFLINE)</span>
+          <h3 style="margin:8px 0 4px">Professor de Tajwid</h3>
+          <p class="muted" style="margin-bottom:12px">Escolha uma regra, ouça o exemplo e recite no microfone. O app analisa a duração, a pausa e o ritmo vocal para treinar <strong>Qalqalah</strong>, <strong>Ghunnah</strong> e <strong>Madd</strong>.</p>
+
+          <select id="ustadh-drill-select" class="full-width" style="background:var(--bg-card-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px"></select>
+
+          <div class="tafsir-inline-box" style="text-align:center">
+            <span class="badge-soft" id="ustadh-rule-tag">Qalqalah</span>
+            <div class="dua-ar" id="ustadh-drill-ar" style="text-align:center;font-size:28px;margin:10px 0">قُلْ هُوَ اللَّهُ أَحَدٌ</div>
+            <div id="ustadh-drill-tr" style="color:var(--accent-bright);font-weight:700;font-size:14px">Qul huwallahu Ahad(e)</div>
+            <p class="muted" id="ustadh-drill-tip" style="margin-top:6px"></p>
+          </div>
+
+          <div class="meter-wrap">
+            <div class="meter-bar" id="ustadh-meter-bar"></div>
+          </div>
+
+          <div class="dua-actions" style="justify-content:center;margin-top:12px">
+            <button class="btn-audio-pill" id="btn-ustadh-model">🔊 Ouvir Modelo</button>
+            <button class="btn-primary" id="btn-ustadh-listen">🎙️ Recitar Agora</button>
+          </div>
+
+          <div id="ustadh-feedback" class="tafsir-inline-box hidden" style="margin-top:12px"></div>
         </div>
-      </section>
+      </div>
 
-      <!-- ABA 5: BIBLIOTECA ISLÂMICA COMPLETA -->
-      <section id="tab-explore" class="tab-view">
+      <!-- MODO HISTÓRIA COM DESENHOS ANIMADOS -->
+      <div id="learn-cartoon" class="learn-panel">
+        <div class="card">
+          <span class="badge-gold">🎬 DESENHOS ANIMADOS EM PORTUGUÊS</span>
+          <h3 style="margin:8px 0 4px">Modo História das Surahs</h3>
+          <p class="muted" style="margin-bottom:10px">Escolha uma Surah para assistir à cena animada com narração em português.</p>
+          <div class="filter-row" id="cartoon-surah-tabs"></div>
+
+          <div class="cartoon-stage" id="cartoon-stage"></div>
+          <h4 id="cartoon-title" style="margin-top:12px;color:var(--accent-bright)"></h4>
+          <p id="cartoon-caption" style="font-size:14px;line-height:1.6;margin:8px 0;color:#e2f5ee"></p>
+
+          <div class="dua-actions">
+            <button class="btn-audio-pill" id="btn-cartoon-narrate">🎧 Ouvir Narração</button>
+            <button class="btn-ghost" id="btn-cartoon-next-scene">Próxima Cena →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALFABETO VIVO (28 PERSONAGENS QUE FALAM E CANTAM) -->
+      <div id="learn-alphabet" class="learn-panel">
+        <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
+          <h3>🔤 Alfabeto Vivo (28 Personagens)</h3>
+          <p class="muted" style="margin-top:4px">Toque em qualquer letra para conhecê-la, ouvir sua voz e tocar sua musiquinha divertida!</p>
+        </div>
+
+        <div id="alpha-spotlight" class="card alpha-spotlight hidden">
+          <div class="alpha-hero-top">
+            <div class="alpha-big-char" id="alpha-spot-ar">أ</div>
+            <div>
+              <span class="badge-gold" id="alpha-spot-role">Super-Herói</span>
+              <h3 id="alpha-spot-name" style="margin-top:4px">Alif</h3>
+              <p class="muted" id="alpha-spot-sound">Som: A</p>
+            </div>
+          </div>
+          <p id="alpha-spot-story" style="font-size:13.5px;line-height:1.55;margin:10px 0;color:#e2f5ee"></p>
+          <div class="dua-actions">
+            <button class="btn-audio-pill" id="btn-alpha-speak">🗣️ Ouvir Personagem</button>
+            <button class="btn-primary" id="btn-alpha-sing">🎵 Cantar Musiquinha</button>
+          </div>
+        </div>
+
+        <div id="alphabet-grid" class="alphabet-grid"></div>
+      </div>
+
+      <!-- AULAS COMPLETAS DE TAJWID -->
+      <div id="learn-tajwid" class="learn-panel">
+        <div id="tajwid-list" class="duas-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. DESAFIO 30 DIAS & FAMÍLIA AHLUL QUR'AN ==================== -->
+    <section id="page-desafio" class="page-section">
+      <div class="section-title">Desafio 30 Dias & Família</div>
+      <div class="section-sub">Motivação diária, certificado oficial e competição saudável do grupo</div>
+
+      <div class="subtab-bar">
+        <button class="subtab-btn active" data-dtab="d-30days">🗓️ Desafio 30 Dias</button>
+        <button class="subtab-btn" data-dtab="d-family">👨‍👩‍👧‍👦 Família Ahlul Qur'an</button>
+      </div>
+
+      <!-- DESAFIO 30 DIAS + CERTIFICADO -->
+      <div id="d-30days" class="dtab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <h3>🗓️ 30 Surahs Curtas em 30 Dias</h3>
+            <span class="badge-gold" id="ch30-progress-text">0/30 dias</span>
+          </div>
+          <div class="progress-bar-outer"><div class="progress-bar-inner" id="ch30-bar"></div></div>
+          <div id="ch30-grid" class="ch30-grid"></div>
+
+          <div class="tafsir-inline-box" style="margin-top:14px">
+            <h4>🎓 Certificado Oficial Ahlul Qur'an</h4>
+            <p class="muted" style="margin:4px 0 10px">Digite seu nome completo para gerar seu certificado de progresso ou conclusão dos 30 dias:</p>
+            <div class="jump-row">
+              <input type="text" id="cert-name-input" placeholder="Seu nome (ex: Yahaya)" />
+              <button class="btn-primary" id="btn-gen-cert">Gerar</button>
+            </div>
+            <canvas id="cert-canvas" width="900" height="600" class="hidden" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid #fcd34d"></canvas>
+            <button class="btn-ghost full-width hidden" id="btn-download-cert" style="margin-top:8px">⬇️ Salvar Certificado em Imagem</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAMÍLIA AHLUL QUR'AN (PLACAR SEMANAL DO GRUPO) -->
+      <div id="d-family" class="dtab-panel">
+        <div class="card">
+          <span class="badge-gold">🏆 COMPETIÇÃO SEMANAL DO BEM</span>
+          <h3 style="margin:8px 0 4px">Família Ahlul Qur'an</h3>
+          <p class="muted" style="margin-bottom:12px">Registe quantos Ayahs leu hoje e dispute com os irmãos do grupo quem lê mais nesta semana!</p>
+
+          <div class="zakat-form">
+            <label>Seu nome no ranking da família:</label>
+            <div class="jump-row">
+              <input type="text" id="fam-my-name" placeholder="Ex: Yayzy" />
+              <button class="btn-primary" id="btn-fam-add5">+5 Ayahs</button>
+              <button class="btn-mini" id="btn-fam-add20">+20</button>
+            </div>
+            <label>Adicionar irmão/irmã do grupo para comparar pontuação:</label>
+            <div class="jump-row">
+              <input type="text" id="fam-member-name" placeholder="Nome do irmão" />
+              <input type="number" id="fam-member-pts" placeholder="Ayahs" style="width:90px" min="0" />
+              <button class="btn-mini" id="btn-fam-add-member">+</button>
+            </div>
+          </div>
+
+          <div id="family-leaderboard" class="duas-list" style="margin-top:14px"></div>
+          <button class="btn-primary full-width" id="btn-share-family" style="margin-top:12px">📲 Enviar Placar da Semana no Grupo WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FERRAMENTAS (QIBLA, TASBIH & ZAKAT - OFFLINE) ==================== -->
+    <section id="page-ferramentas" class="page-section">
+      <div class="section-title">Ferramentas Islâmicas</div>
+      <div class="section-sub">Parte Offline • Tasbih Digital, Bússola Qibla e Calculadora de Zakat</div>
+
+      <div class="subtab-bar three-cols" id="tab-tools">
+        <button class="subtab-btn active" data-sub="tasbih">📿 Tasbih</button>
+        <button class="subtab-btn" data-sub="qibla">🧭 Qibla</button>
+        <button class="subtab-btn" data-sub="zakat">💰 Zakat</button>
+      </div>
+
+      <div id="sub-tasbih" class="subtab-view active">
+        <div class="card dhikr-selector">
+          <select id="dhikr-select"></select>
+          <div class="target-chips">
+            <button class="chip active" data-target="33">33</button>
+            <button class="chip" data-target="99">99</button>
+            <button class="chip" data-target="0">∞ Livre</button>
+          </div>
+        </div>
+        <div class="tasbih-stage" id="tasbih-tap-area">
+          <div class="tasbih-beads" id="tasbih-beads"><span></span><span></span><span></span><span class="active-bead"></span><span></span><span></span></div>
+          <div class="tasbih-counter"><span id="tasbih-count">0</span><small id="tasbih-target">/ 33</small></div>
+          <div class="dhikr-ar" id="dhikr-ar">سُبْحَانَ اللَّهِ</div>
+          <div class="dhikr-tr" id="dhikr-tr">SubhanAllah</div>
+          <div class="dhikr-pt" id="dhikr-pt">Glória a Allah</div>
+          <p class="tap-hint">Toque em qualquer lugar deste cartão para contar</p>
+        </div>
+        <div class="tasbih-footer">
+          <div class="stat-pill">Total acumulado: <strong id="tasbih-total">0</strong></div>
+          <button class="btn-ghost" id="btn-tasbih-reset">Zerar ciclo</button>
+        </div>
+      </div>
+
+      <div id="sub-qibla" class="subtab-view">
+        <div class="card">
+          <div class="qibla-header"><span>Direção de Meca</span><strong id="qibla-angle-text">Qibla: --°</strong></div>
+          <div class="compass-stage style-emerald" id="compass-stage">
+            <div class="compass-dial" id="compass-dial">
+              <span class="dir-n">N</span><span class="dir-e">E</span><span class="dir-s">S</span><span class="dir-w">W</span>
+              <div class="qibla-marker" id="qibla-marker">🕋</div>
+            </div>
+            <div class="compass-needle"></div>
+          </div>
+          <p class="qibla-status" id="qibla-status">Ative a bússola para girar conforme o aparelho.</p>
+          <button class="btn-primary full-width" id="btn-enable-compass">Ativar Sensor da Bússola</button>
+          <div class="compass-styles">
+            <button class="chip active" data-cstyle="style-emerald">Esmeralda</button>
+            <button class="chip" data-cstyle="style-classic">Clássica</button>
+            <button class="chip" data-cstyle="style-gold">Dourada</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-zakat" class="subtab-view">
+        <div class="card">
+          <span class="badge-gold">3º Pilar • 2,5% ao ano</span>
+          <h3 style="margin:8px 0 10px">💰 Calculadora de Zakat</h3>
+          <div class="zakat-form">
+            <label>Moeda</label>
+            <select id="zakat-currency"><option value="MZN">Metical (MZN)</option><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option><option value="BRL">Real (BRL)</option></select>
+            <label>Dinheiro / Banco / M-Pesa / e-Mola</label>
+            <input type="number" id="zakat-cash" placeholder="0" min="0" />
+            <label>Ouro / Prata / Mercadorias</label>
+            <input type="number" id="zakat-assets" placeholder="0" min="0" />
+            <label>Dívidas a descontar</label>
+            <input type="number" id="zakat-debts" placeholder="0" min="0" />
+            <label>Nisab (85g de ouro)</label>
+            <input type="number" id="zakat-nisab" value="460000" min="0" />
+            <button class="btn-primary full-width" id="btn-calc-zakat">Calcular Zakat</button>
+          </div>
+          <div id="zakat-result" class="tafsir-inline-box hidden" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. BIBLIOTECA OFFLINE (DUAS, 99 NOMES, WUDU, TAFSIR, HIJRI) ==================== -->
+    <section id="page-biblioteca" class="page-section">
+      <div class="section-title">Biblioteca Offline</div>
+      <div class="section-sub">Duas com voz, 99 Nomes de Allah, Guia Wudu/Salat, Tafsir e Hijri</div>
+
+      <div class="filter-row" id="explore-subtabs">
+        <button class="chip active" data-exp="exp-duas">🤲 Duas & Histórias</button>
+        <button class="chip" data-exp="exp-names">✨ 99 Nomes</button>
+        <button class="chip" data-exp="exp-guide">🧼 Wudu & Salat</button>
+        <button class="chip" data-exp="exp-tafsir">📚 Tafsir</button>
+        <button class="chip" data-exp="exp-calendar">📅 Hijri & Jejum</button>
+      </div>
+
+      <div id="exp-duas" class="exp-panel active">
+        <h3 class="sub-heading">🤲 Duas do Wudu e do Dia a Dia</h3>
+        <div id="duas-list" class="duas-list"></div>
+        <h3 class="sub-heading">📖 Histórias dos Profetas</h3>
+        <div id="stories-list" class="stories-list"></div>
+      </div>
+
+      <div id="exp-names" class="exp-panel">
+        <div class="search-box"><input type="text" id="names-search" placeholder="Pesquisar nos 99 Nomes de Allah..." /></div>
+        <div id="names-grid" class="names-grid"></div>
+      </div>
+
+      <div id="exp-guide" class="exp-panel">
+        <h3 class="sub-heading">💧 Como fazer o Wudu</h3>
+        <div id="wudu-steps-list" class="duas-list"></div>
+        <h3 class="sub-heading">🕌 Como fazer o Salat</h3>
+        <div id="salat-steps-list" class="duas-list"></div>
+      </div>
+
+      <div id="exp-tafsir" class="exp-panel">
+        <div id="tafsir-list" class="duas-list"></div>
+      </div>
+
+      <div id="exp-calendar" class="exp-panel">
+        <div class="card"><span class="badge-soft">Calendário Islâmico</span><h3 id="cal-hijri-today" style="margin-top:8px">Hoje</h3></div>
+        <h3 class="sub-heading">🌙 Os 12 Meses Islâmicos</h3>
+        <div id="hijri-months-grid" class="months-grid"></div>
+        <h3 class="sub-heading">⭐ Datas Importantes</h3>
+        <div id="hijri-dates-list" class="duas-list"></div>
+        <h3 class="sub-heading">🌙 Ramadão & Dia de Arafah</h3>
+        <div id="ramadan-guide" class="duas-list"></div>
+        <h3 class="sub-heading">🍽️ Jejum Voluntário</h3>
+        <div id="fasting-list" class="duas-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ALCORÃO 114 SURATAS (PARTE ONLINE + CACHE) ==================== -->
+    <section id="page-alcorao" class="page-section">
+      <div id="quran-list-view">
         <div class="section-head">
           <div>
-            <h2>Biblioteca Islâmica</h2>
-            <p class="muted">Duas, Todos os Hadiths, 99 Nomes, Tajwid, Tafsir e Hijri</p>
+            <div class="section-title" style="margin-bottom:2px">Sagrado Alcorão</div>
+            <p class="muted" id="cached-counter">0/114 suratas salvas offline</p>
           </div>
-          <button class="btn-mini" id="btn-stop-voice">⏹ Parar Voz</button>
+          <span class="badge-online">Parte Online</span>
         </div>
 
-        <!-- Menu da Biblioteca -->
-        <div class="filter-row" id="explore-subtabs">
-          <button class="chip active" data-exp="exp-duas">🤲 Duas & Áudio</button>
-          <button class="chip" data-exp="exp-hadith">📜 Todos Hadiths</button>
-          <button class="chip" data-exp="exp-names">✨ 99 Nomes</button>
-          <button class="chip" data-exp="exp-guide">🧼 Guia Wudu/Salat</button>
-          <button class="chip" data-exp="exp-tajwid">🎓 Tajwid</button>
-          <button class="chip" data-exp="exp-tafsir">📚 Tafsir</button>
-          <button class="chip" data-exp="exp-calendar">📅 Hijri & Jejum</button>
+        <div class="search-box"><input type="text" id="surah-search" placeholder="Pesquisar surata (ex: Al-Fatiha, 36, Maria)..." /></div>
+        <div class="filter-row" id="tab-quran">
+          <button class="chip active" data-filter="all">Todas (114)</button>
+          <button class="chip" data-filter="cached">Salvas Offline</button>
+          <button class="chip" data-filter="Meca">Meca</button>
+          <button class="chip" data-filter="Medina">Medina</button>
+        </div>
+        <div id="surah-list" class="surah-list"></div>
+      </div>
+
+      <div id="quran-reader-view" class="hidden">
+        <div class="reader-topbar">
+          <button class="btn-icon" id="btn-back-surahs">← Voltar</button>
+          <div class="reader-title"><strong id="reader-surah-name">Al-Fatiha</strong><span id="reader-surah-meta">7 versículos</span></div>
+          <div class="font-controls"><button class="btn-mini" id="btn-font-minus">A-</button><button class="btn-mini" id="btn-font-plus">A+</button></div>
+        </div>
+        <div class="theme-switcher">
+          <button class="theme-btn active" data-theme="dark">Escuro</button>
+          <button class="theme-btn" data-theme="paper">Papel</button>
+          <button class="theme-btn" data-theme="modern">Moderno</button>
+        </div>
+        <div class="audio-bar" id="audio-bar">
+          <button class="btn-play" id="btn-audio-toggle">▶</button>
+          <div class="audio-info"><strong id="audio-label">Mishary Alafasy</strong><span id="audio-sub">Toque em ▶ para recitar</span></div>
+          <button class="btn-mini" id="btn-audio-prev">⏮</button>
+          <button class="btn-mini" id="btn-audio-next">⏭</button>
+        </div>
+        <div style="margin-bottom:10px">
+          <button class="btn-ghost full-width" id="reader-tafsir-btn">📚 Ver Tafsir desta Surata</button>
+          <div id="reader-tafsir-box" class="tafsir-inline-box hidden"></div>
+        </div>
+        <div id="reader-opening-box" class="opening-box hidden"></div>
+        <div id="reader-status" class="reader-status hidden"></div>
+        <div id="ayah-container" class="ayah-container theme-dark"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. TODOS OS HADITHS (PARTE ONLINE + TRADUÇÃO PT + CACHE) ==================== -->
+    <section id="page-hadiths" class="page-section">
+      <div class="section-head">
+        <div>
+          <div class="section-title" style="margin-bottom:2px">Todos os Hadiths</div>
+          <p class="muted">35.000+ Hadiths traduzidos em Português + Cache Offline</p>
+        </div>
+        <span class="badge-online">Parte Online</span>
+      </div>
+
+      <div id="exp-hadith">
+        <div class="subtab-bar" style="margin-bottom:12px">
+          <button class="subtab-btn active" data-hmode="hmode-collections">📚 Coleções Completas (35.000+)</button>
+          <button class="subtab-btn" data-hmode="hmode-offline">🇵🇹 Essenciais Offline</button>
         </div>
 
-        <!-- SUB 1: DUAS COM ÁUDIO NATIVO + HISTÓRIAS + DESTAQUE ONLINE -->
-        <div id="exp-duas" class="exp-panel active">
-          <div class="card online-hub-card">
-            <div class="card-header">
-              <h3>🌐 Destaque Online (Áudio)</h3>
-              <button class="btn-mini" id="btn-refresh-online">↻ Novo</button>
-            </div>
-            <div id="online-hub-content" class="online-hub-content">
-              <p class="muted">Conecte-se para ouvir um versículo aleatório recitado.</p>
-            </div>
-          </div>
-
-          <h3 class="sub-heading">🤲 Duas do Wudu e do Dia a Dia (Com Voz Nativa)</h3>
-          <p class="muted" style="margin-bottom:10px">Toque em 🔊 para ouvir em Árabe/Pronúncia ou 🎧 para ouvir em Português.</p>
-          <div id="duas-list" class="duas-list"></div>
-
-          <h3 class="sub-heading">📖 Histórias dos Profetas (Offline)</h3>
-          <div id="stories-list" class="stories-list"></div>
-        </div>
-
-        <!-- SUB 2: TODOS OS HADITHS (OFFLINE PT + COLEÇÕES COMPLETAS ONLINE COM CACHE) -->
-        <div id="exp-hadith" class="exp-panel">
-          <div class="subtab-bar" style="margin-bottom:12px">
-            <button class="subtab-btn active" data-hmode="hmode-collections">📚 Coleções Completas (35.000+)</button>
-            <button class="subtab-btn" data-hmode="hmode-offline">🇵🇹 Essenciais Offline</button>
-          </div>
-
-          <!-- Modo A: Todas as Coleções Completas (Bukhari, Muslim, Tirmidhi, Abu Dawud, Nasa'i, Ibn Majah, Malik, Nawawi) -->
-          <div id="hmode-collections" class="hmode-panel active">
-            <div class="card">
-              <span class="badge-online">Online + Cache Automático Offline</span>
-              <h3 style="margin:8px 0 10px">Explore Todos os Livros de Hadith</h3>
-
-              <div class="zakat-form">
-                <label>Escolha a Coleção Autêntica:</label>
-                <select id="hadith-book-select">
-                  <option value="bukhari">Sahih al-Bukhari (7.563 Hadiths)</option>
-                  <option value="muslim">Sahih Muslim (7.563 Hadiths)</option>
-                  <option value="abudawud">Sunan Abu Dawud (5.274 Hadiths)</option>
-                  <option value="tirmidhi">Jami' at-Tirmidhi (3.956 Hadiths)</option>
-                  <option value="nasai">Sunan an-Nasa'i (5.758 Hadiths)</option>
-                  <option value="ibnmajah">Sunan Ibn Majah (4.341 Hadiths)</option>
-                  <option value="malik">Muwatta Malik (1.858 Hadiths)</option>
-                  <option value="nawawi">40 Hadiths de An-Nawawi (42 Hadiths)</option>
-                </select>
-
-                <div class="jump-row">
-                  <input type="number" id="hadith-jump-num" placeholder="Ir para Hadith nº (ex: 1, 50, 1000)..." min="1" />
-                  <button class="btn-primary" id="btn-hadith-jump">Ir</button>
-                </div>
+        <div id="hmode-collections" class="hmode-panel active">
+          <div class="card">
+            <div class="zakat-form">
+              <label>Escolha a Coleção Autêntica:</label>
+              <select id="hadith-book-select">
+                <option value="bukhari">Sahih al-Bukhari (7.563 Hadiths)</option>
+                <option value="muslim">Sahih Muslim (7.563 Hadiths)</option>
+                <option value="abudawud">Sunan Abu Dawud (5.274 Hadiths)</option>
+                <option value="tirmidhi">Jami' at-Tirmidhi (3.956 Hadiths)</option>
+                <option value="nasai">Sunan an-Nasa'i (5.758 Hadiths)</option>
+                <option value="ibnmajah">Sunan Ibn Majah (4.341 Hadiths)</option>
+                <option value="malik">Muwatta Malik (1.858 Hadiths)</option>
+                <option value="nawawi">40 Hadiths de An-Nawawi (42 Hadiths)</option>
+              </select>
+              <div class="jump-row">
+                <input type="number" id="hadith-jump-num" placeholder="Ir para Hadith nº (ex: 1, 50)..." min="1" />
+                <button class="btn-primary" id="btn-hadith-jump">Ir</button>
               </div>
             </div>
-
-            <div id="hadith-api-status" class="reader-status hidden"></div>
-            <div id="hadith-api-list" class="duas-list"></div>
-
-            <div class="pager-bar">
-              <button class="btn-ghost" id="btn-hadith-prev">← Anteriores</button>
-              <span id="hadith-page-label" class="muted">Hadiths 1 – 5</span>
-              <button class="btn-primary" id="btn-hadith-next">Próximos →</button>
-            </div>
           </div>
-
-          <!-- Modo B: Seleções em Português 100% Offline -->
-          <div id="hmode-offline" class="hmode-panel">
-            <div class="filter-row" id="hadith-filters">
-              <button class="chip active" data-hcat="all">Todos</button>
-              <button class="chip" data-hcat="fe">Fé & Intenção</button>
-              <button class="chip" data-hcat="oracao">Oração & Alcorão</button>
-              <button class="chip" data-hcat="carater">Caráter & Família</button>
-              <button class="chip" data-hcat="jejum">Jejum & Ramadão</button>
-            </div>
-            <div id="hadith-list" class="duas-list"></div>
+          <div id="hadith-api-status" class="reader-status hidden"></div>
+          <div id="hadith-api-list" class="duas-list"></div>
+          <div class="pager-bar">
+            <button class="btn-ghost" id="btn-hadith-prev">← Anteriores</button>
+            <span id="hadith-page-label" class="muted">Hadiths 1 – 5</span>
+            <button class="btn-primary" id="btn-hadith-next">Próximos →</button>
           </div>
         </div>
 
-        <!-- SUB 3: 99 NOMES DE ALLAH (ASMA UL-HUSNA) -->
-        <div id="exp-names" class="exp-panel">
-          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
-            <h3>✨ Os 99 Nomes de Allah (Asma ul-Husna)</h3>
-            <p class="muted" style="margin-top:4px">100% Offline • Toque em qualquer nome para ouvir a pronúncia e o significado.</p>
+        <div id="hmode-offline" class="hmode-panel">
+          <div class="filter-row" id="hadith-filters">
+            <button class="chip active" data-hcat="all">Todos</button>
+            <button class="chip" data-hcat="fe">Fé & Intenção</button>
+            <button class="chip" data-hcat="oracao">Oração & Alcorão</button>
+            <button class="chip" data-hcat="carater">Caráter & Família</button>
+            <button class="chip" data-hcat="jejum">Jejum & Ramadão</button>
           </div>
-          <div class="search-box">
-            <input type="text" id="names-search" placeholder="Pesquisar nome ou significado (ex: Rahman, Paz, Perdoador)..." />
-          </div>
-          <div id="names-grid" class="names-grid"></div>
+          <div id="hadith-list" class="duas-list"></div>
         </div>
+      </div>
+    </section>
 
-        <!-- SUB 4: GUIA PASSO A PASSO DO WUDU E DO SALAT -->
-        <div id="exp-guide" class="exp-panel">
-          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
-            <h3>🧼 Guia Prático do Wudu e do Salat</h3>
-            <p class="muted" style="margin-top:4px">Passo a passo ilustrado e com áudio para ensinar ou revisar a ablução e a oração.</p>
-          </div>
-          <h3 class="sub-heading">💧 Como fazer o Wudu (Ablução)</h3>
-          <div id="wudu-steps-list" class="duas-list"></div>
-          <h3 class="sub-heading">🕌 Como fazer o Salat (Oração)</h3>
-          <div id="salat-steps-list" class="duas-list"></div>
+    <!-- ==================== 11. DESTAQUE ONLINE ==================== -->
+    <section id="page-destaque" class="page-section">
+      <div class="section-title">Espaço Online</div>
+      <div class="section-sub">Recitação aleatória em áudio + Partilha com a Família Ahlul Qur'an</div>
+      <div class="card">
+        <div class="card-header">
+          <h3>🌐 Versículo Recitado em Destaque</h3>
+          <button class="btn-mini" id="btn-refresh-online">↻ Novo</button>
         </div>
+        <div id="online-hub-content"><p class="muted">Conecte-se para ouvir um versículo aleatório.</p></div>
+      </div>
+    </section>
 
-        <!-- SUB 5: AULAS DE TAJWID -->
-        <div id="exp-tajwid" class="exp-panel">
-          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
-            <h3>🎓 Curso Prático de Tajwid (Offline)</h3>
-            <p class="muted" style="margin-top:4px">Aprenda as regras essenciais para recitar o Sagrado Alcorão com pronúncia correta.</p>
-          </div>
-          <div id="tajwid-list" class="duas-list"></div>
-        </div>
+  </main>
 
-        <!-- SUB 6: TAFSIR DO ALCORÃO -->
-        <div id="exp-tafsir" class="exp-panel">
-          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
-            <h3>📚 Tafsir do Alcorão (Explicações)</h3>
-            <p class="muted" style="margin-top:4px">Explicações em português das principais suratas + botão Tafsir dentro do leitor de qualquer surata.</p>
-          </div>
-          <div id="tafsir-list" class="duas-list"></div>
-        </div>
-
-        <!-- SUB 7: CALENDÁRIO HIJRI, DATAS IMPORTANTES, RAMADÃO, ARAFAH & JEJUM -->
-        <div id="exp-calendar" class="exp-panel">
-          <div class="card" style="background:linear-gradient(135deg,#0d3b30,#09241e)">
-            <span class="badge-soft">Calendário Islâmico (Hijri)</span>
-            <h3 id="cal-hijri-today" style="margin-top:8px">Hoje no Calendário Hijri</h3>
-            <p class="muted" style="margin-top:4px">Os 12 meses lunares islâmicos — o mês atual fica destacado abaixo.</p>
-          </div>
-
-          <h3 class="sub-heading">🌙 Os 12 Meses Islâmicos</h3>
-          <div id="hijri-months-grid" class="months-grid"></div>
-
-          <h3 class="sub-heading">⭐ Datas Importantes do Calendário Hijri</h3>
-          <div id="hijri-dates-list" class="duas-list"></div>
-
-          <h3 class="sub-heading">🌙 Guia do Ramadão & Dia de Arafah</h3>
-          <div id="ramadan-guide" class="duas-list"></div>
-
-          <h3 class="sub-heading">🍽️ Jejum Voluntário & Dias Recomendados</h3>
-          <div id="fasting-list" class="duas-list"></div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Barra de Navegação Inferior -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="tab-home">
-        <span class="nav-ico">🕌</span>
-        <span>Orações</span>
-      </button>
-      <button class="nav-btn" data-tab="tab-quran">
-        <span class="nav-ico">📖</span>
-        <span>Alcorão</span>
-      </button>
-      <button class="nav-btn" data-tab="tab-tools">
-        <span class="nav-ico">🧭</span>
-        <span>Ferramentas</span>
-      </button>
-      <button class="nav-btn" data-tab="tab-quiz">
-        <span class="nav-ico">🧠</span>
-        <span>Quiz ∞</span>
-      </button>
-      <button class="nav-btn" data-tab="tab-explore">
-        <span class="nav-ico">📚</span>
-        <span>Biblioteca</span>
-      </button>
-    </nav>
+  <!-- MODAL PLAYER DO CANAL DE HAQ (DO ULTMIO.HTML) -->
+  <div id="modalCanal" class="modal-player">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button id="closeModalCanal" class="close-modal">×</button>
+        <div id="modalCanalTitle" class="modal-title">Canal de Haq</div>
+      </div>
+      <div class="player-box">
+        <video id="videoCanal" controls playsinline webkit-playsinline preload="metadata"></video>
+        <div id="playerMessageCanal" class="player-message"><div class="mini-spinner"></div>Carregando Canal de Haq...</div>
+      </div>
+    </div>
   </div>
 
-  <!-- Modal de Leitura -->
+  <!-- MODAL DE LEITURA -->
   <div id="story-modal" class="modal hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -508,8 +782,12 @@
     </div>
   </div>
 
+  <div id="toast" class="toast"></div>
+
   <script src="data.js"></script>
+  <script src="fun-data.js"></script>
   <script src="app.js"></script>
   <script src="hadith-pt.js"></script>
+  <script src="fun-modules.js"></script>
 </body>
 </html>
