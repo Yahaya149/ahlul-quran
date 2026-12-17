@@ -401,3 +401,19 @@ button:active { transform: scale(.97); }
 .owner-tab-pane.active { display: block; }
 .sq-kick-btn { background: rgba(239,68,68,.25); color: #fca5a5; border: 1px solid #ef4444; border-radius: 7px; padding: 2px 7px; font-size: 11px; font-weight: 900; }
 .sq-mini-kick { background: rgba(239,68,68,.3); color: #fecaca; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; font-weight: 900; margin-left: 4px; display: inline-grid; place-items: center; }
+
+/* CHAT DA COMUNIDADE (ESTILO WHATSAPP) & TELA DE LICENÇA */
+.chat-box { height: 56vh; overflow-y: auto; background: #071410; border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
+.chat-bubble { max-width: 86%; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; }
+.chat-bubble.mine { align-self: flex-end; background: #124634; border: 1px solid var(--green-bright); }
+.chat-bubble.other { align-self: flex-start; background: var(--bg-card-2); border: 1px solid var(--border); }
+.chat-bubble.mentioned { border: 1.5px solid #fcd34d; box-shadow: 0 0 12px rgba(245, 158, 11, .25); }
+.chat-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.chat-sender { color: #fcd34d; cursor: pointer; }
+.owner-pill { background: #fcd34d; color: #05140d; font-size: 9px; padding: 1px 5px; border-radius: 5px; font-weight: 900; }
+.chat-mention { color: #fcd34d; font-weight: 800; background: rgba(245,158,11,.18); padding: 1px 4px; border-radius: 5px; }
+.chat-owner-tools { display: flex; gap: 6px; margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.08); }
+.chat-composer { display: flex; align-items: center; gap: 7px; }
+.chat-composer input { flex: 1; min-width: 0; background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.lic-id-box { display: flex; justify-content: space-between; align-items: center; background: #071914; border: 1.5px solid var(--green-bright); border-radius: 13px; padding: 11px 12px; gap: 8px; }
+.lic-pay-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; }

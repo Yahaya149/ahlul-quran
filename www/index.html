@@ -34,10 +34,12 @@
       <div class="nav-group-label online-lbl">● PARTE ONLINE (+ CACHE)</div>
       <button class="nav-item" data-page="alcorao"><span class="nav-icon">📖</span> Alcorão (114 Suratas + Áudio)</button>
       <button class="nav-item" data-page="hadiths"><span class="nav-icon">📜</span> Todos os Hadiths (35.000+ PT)</button>
+      <button class="nav-item" data-page="chat"><span class="nav-icon">💬</span> Chat da Comunidade</button>
       <button class="nav-item" data-page="destaque"><span class="nav-icon">🌐</span> Recitação & Placar Online</button>
     </nav>
 
     <div class="sidebar-footer">
+      <div id="sidebarLicenseBadge" style="color:#fcd34d;font-size:10.5px;margin-bottom:6px;font-weight:800"></div>
       <div id="sidebarUserBadge" style="color:#ecfdf5;font-size:11px;margin-bottom:8px;word-break:break-word"></div>
       <button id="btn-open-owner" class="btn-mini full-width" style="margin-bottom:10px;border-color:rgba(245,158,11,.45);color:#fcd34d">🔐 Modo Dono</button>
       AHLUL QUR'AN v4.0<br />
@@ -98,6 +100,7 @@
       <div class="zone-header online-zone">🌐 PARTE ONLINE • SALVA NO CACHE AUTOMATICAMENTE</div>
       <div class="quick-grid two-cols">
         <button class="quick-tile online-tile" onclick="navegarPara('alcorao')"><span>📖</span><strong>114 Suratas</strong><small>Árabe, PT e Áudio</small></button>
+        <button class="quick-tile online-tile" onclick="navegarPara('chat')"><span>💬</span><strong>Chat Grupo</strong><small>Texto, Áudio & @</small></button>
         <button class="quick-tile online-tile" onclick="navegarPara('hadiths')"><span>📜</span><strong>35.000+ Hadiths</strong><small>Traduzidos em PT</small></button>
       </div>
 
@@ -219,13 +222,18 @@
       <div class="section-title">Jogos do Alcorão</div>
       <div class="section-sub">Parte Offline • Aprender brincando sem limites</div>
 
+      <div class="subtab-bar" style="margin-bottom:10px">
+        <button class="subtab-btn active" id="btn-mode-multi">👥 Jogar Multiplayer (2–10)</button>
+        <button class="subtab-btn" id="btn-mode-solo">👤 Jogar Sozinho (Solo)</button>
+      </div>
       <div class="filter-row" id="games-subtabs">
         <button class="chip active" data-game="game-squad">👥 Squad (10 Jogadores)</button>
         <button class="chip" data-game="game-treasure">💎 Caça-Tesouro (30s)</button>
         <button class="chip" data-game="game-hifz">⚔️ Batalha de Hifz</button>
         <button class="chip" data-game="game-jannah">🌿 Mapa do Jannah</button>
         <button class="chip" data-game="game-dice">🎲 Dado Mágico</button>
-        <button class="chip" data-game="game-quiz">🧠 Quiz Infinito</button>
+        <button class="chip" data-game="game-quiz">🧠 Quiz 6.000</button>
+        <button class="chip" data-game="game-online-extra">🌐 Jogos Online Extras</button>
       </div>
 
       <!-- JOGO 1: CAÇA-TESOURO DO ALCORÃO (30 SEGUNDOS) -->
@@ -482,6 +490,39 @@
         <button class="btn-audio-pill full-width" style="margin-bottom:8px" onclick="openGameInSquad('quiz')">👥 Jogar Quiz 6.000 em Squad Multiplayer (2–10)</button>
         <button class="btn-ghost full-width" id="btn-share-quiz">📲 Desafiar amigo no WhatsApp</button>
       </div>
+
+      <!-- JOGOS 6, 7 E 8: ALEATÓRIOS ONLINE (SEM REPETIÇÃO) -->
+      <div id="game-online-extra" class="game-panel">
+        <div class="card">
+          <span class="badge-online">🌐 AO VIVO • 6.236 VERSÍCULOS SEM REPETIR</span>
+          <h3 style="margin:8px 0 6px">📖 Desafio Online: Qual é a Surata?</h3>
+          <div id="live-ayah-box" style="margin:10px 0"><p class="muted">Toque no botão abaixo para sortear um versículo inédito online!</p></div>
+          <button class="btn-primary full-width" id="btn-live-ayah-next">🎲 Sortear Versículo Online</button>
+        </div>
+
+        <div class="card">
+          <span class="badge-gold">⚡ RELÂMPAGO VERDADEIRO OU FALSO</span>
+          <h3 id="vf-statement" style="margin:10px 0">...</h3>
+          <div class="jump-row">
+            <button class="btn-primary" id="btn-vf-true" style="flex:1">✅ Verdadeiro</button>
+            <button class="btn-mini" id="btn-vf-false" style="flex:1;color:#fca5a5;border-color:#ef4444">❌ Falso</button>
+          </div>
+          <p id="vf-fb" style="margin:10px 0;font-size:13px;font-weight:700"></p>
+          <button class="btn-ghost full-width" id="btn-vf-next">Próxima Afirmação →</button>
+        </div>
+
+        <div class="card">
+          <span class="badge-gold">🧩 DECIFRE A PALAVRA ISLÂMICA</span>
+          <div id="scr-letters" style="font-size:22px;font-weight:900;color:#fcd34d;text-align:center;margin:10px 0;letter-spacing:2px"></div>
+          <p id="scr-hint" class="muted" style="text-align:center;margin-bottom:10px"></p>
+          <div class="jump-row">
+            <input type="text" id="scr-input" placeholder="Digite a palavra..." style="background:var(--bg-card-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px" />
+            <button class="btn-primary" id="btn-scr-check">OK</button>
+          </div>
+          <p id="scr-fb" style="margin:8px 0;font-size:13px;font-weight:700"></p>
+          <button class="btn-ghost full-width" id="btn-scr-next">Outra Palavra ↻</button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== 5. APRENDER DIVERTIDO (OFFLINE) ==================== -->
@@ -723,6 +764,9 @@
         <button class="chip" data-exp="exp-names">✨ 99 Nomes</button>
         <button class="chip" data-exp="exp-guide">🧼 Wudu & Salat</button>
         <button class="chip" data-exp="exp-tafsir">📚 Tafsir</button>
+        <button class="chip" data-exp="exp-adhkar">☀️ Adhkar</button>
+        <button class="chip" data-exp="exp-khatm">📖 Khatm 30 Juz</button>
+        <button class="chip" data-exp="exp-hajj">🕋 Hajj & Sahaba</button>
         <button class="chip" data-exp="exp-calendar">📅 Hijri & Jejum</button>
       </div>
 
@@ -747,6 +791,32 @@
 
       <div id="exp-tafsir" class="exp-panel">
         <div id="tafsir-list" class="duas-list"></div>
+      </div>
+
+      
+      <div id="exp-adhkar" class="exp-panel">
+        <div class="filter-row" id="adhkar-period-tabs">
+          <button class="chip active" data-period="manha">☀️ Adhkar da Manhã</button>
+          <button class="chip" data-period="noite">🌙 Adhkar da Noite</button>
+        </div>
+        <div id="adhkar-list" class="duas-list"></div>
+      </div>
+
+      <div id="exp-khatm" class="exp-panel">
+        <div class="card">
+          <div class="card-header"><h3>📖 Rastreador de Khatm (30 Juz)</h3><span class="badge-gold" id="khatm-progress-lbl">0/30</span></div>
+          <div class="progress-bar-outer"><div class="progress-bar-inner" id="khatm-bar"></div></div>
+          <div id="khatm-juz-grid" class="ch30-grid"></div>
+        </div>
+      </div>
+
+      <div id="exp-hajj" class="exp-panel">
+        <h3 class="sub-heading">🕋 Guia do Hajj e da Umrah</h3>
+        <div id="hajj-guide-list" class="duas-list"></div>
+        <h3 class="sub-heading">🌟 Grandes Companheiros (Sahaba)</h3>
+        <div id="sahaba-list" class="duas-list"></div>
+        <h3 class="sub-heading">💎 Glossário Islâmico Essencial</h3>
+        <div id="glossary-list" class="duas-list"></div>
       </div>
 
       <div id="exp-calendar" class="exp-panel">
@@ -878,6 +948,28 @@
           <button class="btn-mini" id="btn-refresh-online">↻ Novo</button>
         </div>
         <div id="online-hub-content"><p class="muted">Conecte-se para ouvir um versículo aleatório.</p></div>
+      </div>
+    </section>
+
+  
+    <!-- ==================== 12. CHAT DA COMUNIDADE (ESTILO WHATSAPP) ==================== -->
+    <section id="page-chat" class="page-section">
+      <div class="section-head">
+        <div>
+          <div class="section-title" style="margin-bottom:2px">Chat da Comunidade</div>
+          <p class="muted">Texto, áudio, @menções • Moderado pelo Dono</p>
+        </div>
+        <span class="badge-online" id="chat-conn-status">Conectando...</span>
+      </div>
+
+      <div id="chat-messages-box" class="chat-box"></div>
+      <div id="chat-mention-picker" class="filter-row hidden" style="margin:8px 0 4px"></div>
+
+      <div class="chat-composer">
+        <button class="btn-mini" id="btn-chat-mention" title="Mencionar alguém">@</button>
+        <input type="text" id="chat-text-input" placeholder="Escreva ou mencione com @..." />
+        <button class="btn-audio-pill" id="btn-chat-voice" title="Gravar Áudio">🎙️</button>
+        <button class="btn-primary" id="btn-chat-send" style="padding:9px 13px">➤</button>
       </div>
     </section>
 
@@ -1030,6 +1122,27 @@
             <button class="btn-primary full-width" id="btn-owner-unlock-all" style="margin-top:8px">👑 Desbloquear Jannah (8/8) & Desafio 30 Dias</button>
           </div>
 
+          
+          <div class="card" style="border-color:#3ED17E">
+            <h4 style="color:#3ED17E;margin-bottom:8px">🔑 Criar Chave pelo ID do Cliente (Após 6 Dias Grátis)</h4>
+            <p class="muted" style="margin-bottom:8px">Cole o ID único do aparelho do cliente (1 chave = 1 pessoa):</p>
+            <div class="zakat-form">
+              <input type="text" id="owner-client-id-input" placeholder="ID do Cliente (ex: AQ-C806-443F)" autocapitalize="characters" />
+              <div class="jump-row">
+                <select id="owner-key-plan-v7" style="flex:1">
+                  <option value="07D">7 Dias</option>
+                  <option value="30D" selected>30 Dias</option>
+                  <option value="90D">90 Dias</option>
+                  <option value="365">1 Ano (365 Dias)</option>
+                  <option value="VIT">Vitalícia</option>
+                </select>
+                <button class="btn-primary" id="btn-owner-gen-id-key">Gerar Chave</button>
+              </div>
+            </div>
+            <div id="owner-generated-key-out" class="tafsir-inline-box hidden"></div>
+            <button class="btn-ghost full-width" id="btn-owner-preview-lock" style="margin-top:10px">👁️ Ver Tela de Bloqueio (6 Dias)</button>
+          </div>
+
           <div class="card">
             <h4 style="color:#fcd34d;margin-bottom:8px">🔑 Gerador de Chaves VIP</h4>
             <div class="jump-row" style="margin-bottom:10px">
@@ -1077,6 +1190,56 @@
     </div>
   </div>
 
+  
+  <!-- TELA DE ATIVAÇÃO POR CHAVE (APÓS 6 DIAS GRÁTIS) -->
+  <div id="aq-license-screen" class="aq-fullscreen-overlay hidden" style="z-index:2600">
+    <div class="aq-gate-box" style="text-align:left;border-color:var(--green-bright)">
+      <div style="text-align:center;margin-bottom:14px">
+        <span class="badge-gold">● ACESSO EXCLUSIVO • TESTE DE 6 DIAS CONCLUÍDO</span>
+        <h2 style="color:#fcd34d;margin:8px 0 4px">Ahlul Qur'an</h2>
+        <p class="muted">Yayzy Islam Offline • Chave individual por aparelho</p>
+      </div>
+
+      <div class="lic-id-box">
+        <div>
+          <small class="muted" style="display:block;font-size:10px">ID DESTE APARELHO (1 CHAVE = 1 PESSOA)</small>
+          <strong id="lic-device-id" style="font-family:monospace;font-size:17px;color:#ecfdf5">AQ-0000-0000</strong>
+        </div>
+        <button class="btn-mini" id="btn-lic-copy-id">Copiar ID</button>
+      </div>
+
+      <div class="subtab-bar" style="margin:12px 0">
+        <button class="subtab-btn lic-tab-btn active" data-lpane="lic-pane-key">Ativar Chave</button>
+        <button class="subtab-btn lic-tab-btn" data-lpane="lic-pane-owner">Modo Dono</button>
+      </div>
+
+      <div id="lic-pane-key" class="lic-pane">
+        <label class="muted" style="display:block;margin-bottom:6px;font-weight:800">CHAVE DE ATIVAÇÃO</label>
+        <input type="text" id="lic-key-input" class="full-width" placeholder="AQ-30D-XXXXXX-XXXXXXXX" autocapitalize="characters" style="background:var(--bg-card-2);color:var(--text);border:1.5px solid var(--green-bright);border-radius:11px;padding:12px;margin-bottom:10px;font-family:monospace" />
+        <button class="btn-primary full-width" id="btn-lic-unlock">Desbloquear Ahlul Qur'an</button>
+        <p id="lic-error-msg" style="color:#fca5a5;font-size:12px;text-align:center;margin:8px 0;min-height:16px"></p>
+
+        <div style="text-align:center;font-size:11px;font-weight:900;color:#fcd34d;margin:10px 0 8px">COMPRAR CHAVE DE ACESSO</div>
+        <div class="lic-pay-row">
+          <div><small class="muted">e-Mola / WhatsApp</small><strong style="display:block">870563591</strong></div>
+          <button class="btn-mini" id="btn-lic-copy-emola">Copiar</button>
+        </div>
+        <div class="lic-pay-row">
+          <div><small class="muted">M-Pesa (Vodacom)</small><strong style="display:block">852138335</strong></div>
+          <button class="btn-mini" id="btn-lic-copy-mpesa">Copiar</button>
+        </div>
+        <button class="btn-audio-pill full-width" id="btn-lic-wa-ask" style="margin-top:10px;padding:11px">📲 Pedir Chave no WhatsApp (com meu ID)</button>
+      </div>
+
+      <div id="lic-pane-owner" class="lic-pane hidden">
+        <label class="muted" style="display:block;margin-bottom:6px;font-weight:800">SENHA DO DONO</label>
+        <input type="password" id="lic-owner-pass" class="full-width" placeholder="Digite a senha do fundador..." style="background:var(--bg-card-2);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:12px;margin-bottom:8px" />
+        <p id="lic-owner-err" style="color:#fca5a5;font-size:12px;min-height:16px;margin-bottom:8px"></p>
+        <button class="btn-primary full-width" id="btn-lic-owner-unlock">👑 Entrar como Dono</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script src="mqtt.min.js"></script>
@@ -1091,5 +1254,11 @@
   <script src="ustadh-online.js"></script>
   <script src="squad-quiz.js"></script>
   <script src="owner-auth.js"></script>
+  <script src="reciters-v7.js"></script>
+  <script src="back-fix.js"></script>
+  <script src="community-chat.js"></script>
+  <script src="islamic-plus.js"></script>
+  <script src="online-games-v7.js"></script>
+  <script src="license-v7.js"></script>
 </body>
 </html>

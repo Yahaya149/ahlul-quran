@@ -1,9 +1,10 @@
 {
   "name": "ahlul-quran",
-  "version": "5.0.0",
+  "version": "7.0.0",
   "description": "Ahlul Qur'an - Yayzy Islam Offline",
   "dependencies": {
     "@capacitor/core": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
     "@capacitor-community/text-to-speech": "^6.0.0",
     "@capacitor-community/speech-recognition": "^6.0.0"
   },
