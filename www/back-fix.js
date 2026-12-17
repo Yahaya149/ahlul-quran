@@ -45,6 +45,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    if ($("page-chat")?.classList.contains("active") && typeof window.handleChatBack === "function" && window.handleChatBack()) return;
+
     // 4. Se estiver lendo uma Surata, volta para a lista das 114 Suratas
     if (
       $("page-alcorao")?.classList.contains("active") &&
