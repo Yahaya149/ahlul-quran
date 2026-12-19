@@ -24,7 +24,6 @@ os.makedirs("www", exist_ok=True)
 make_square(base, 256, 0.96).save("www/logo.png")
 
 if os.path.isdir(res_dir):
-    # Remove os vetores azuis padrão do Capacitor que impediam o novo ícone no Android 8+
     for old_vec in [
         os.path.join(res_dir, "drawable", "ic_launcher_foreground.xml"),
         os.path.join(res_dir, "drawable-v24", "ic_launcher_foreground.xml"),
@@ -47,7 +46,6 @@ if os.path.isdir(res_dir):
         make_square(base, icon_px, 0.96).save(os.path.join(path, "ic_launcher_round.png"))
         make_square(base, fg_px, 0.72).save(os.path.join(path, "ic_launcher_foreground.png"))
 
-    # Fundo preto puro + XML adaptativo apontando para o PNG dourado (não o vetor azul)
     bg_xml = os.path.join(res_dir, "values", "ic_launcher_background.xml")
     os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
     with open(bg_xml, "w", encoding="utf-8") as f:
@@ -66,7 +64,6 @@ if os.path.isdir(res_dir):
         with open(os.path.join(anydpi, fn), "w", encoding="utf-8") as f:
             f.write(adaptive_xml)
 
-    # Splash screen preta com a logo islâmica dourada
     for root, _, files in os.walk(res_dir):
         for fn in files:
             if fn == "splash.png":
@@ -100,12 +97,20 @@ if os.path.exists(manifest):
         xml = xml.replace("<application", '<application android:usesCleartextTraffic="true"', 1)
     if "networkSecurityConfig" not in xml:
         xml = xml.replace("<application", '<application android:networkSecurityConfig="@xml/network_security_config"', 1)
-    for perm in [
+    perms = [
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
-    ]:
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+    ]
+    for perm in perms:
         if perm not in xml:
             xml = xml.replace("</manifest>", f'    <uses-permission android:name="{perm}" />\n</manifest>')
     if "android.speech.RecognitionService" not in xml:
@@ -115,4 +120,78 @@ if os.path.exists(manifest):
         )
     with open(manifest, "w", encoding="utf-8") as f:
         f.write(xml)
-    print("Icone islamico dourado, Adaptive XML e permissoes aplicados com sucesso!")
+
+java_root = "android/app/src/main/java"
+if os.path.isdir(java_root):
+    for root, _, files in os.walk(java_root):
+        for fn in files:
+            if fn == "MainActivity.java":
+                mpath = os.path.join(root, fn)
+                with open(mpath, "r", encoding="utf-8") as f:
+                    orig = f.read()
+                pkg_line = next((ln for ln in orig.splitlines() if ln.startswith("package ")), "package com.yayzy.ahlulquran;")
+                main_java = f"""{pkg_line}
+
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.view.WindowManager;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebChromeClient;
+
+public class MainActivity extends BridgeActivity {{
+
+    public class NativeSecurityBridge {{
+        @JavascriptInterface
+        public void setSecure(final boolean enable) {{
+            runOnUiThread(() -> {{
+                if (enable) {{
+                    getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                }} else {{
+                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                }}
+            }});
+        }}
+    }}
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {{
+        super.onCreate(savedInstanceState);
+        String[] reqPerms = new String[]{{
+            Manifest.permission.CAMERA,
+            Manifest.permission.RECORD_AUDIO,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        }};
+        boolean needReq = false;
+        for (String p : reqPerms) {{
+            if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {{
+                needReq = true;
+            }}
+        }}
+        if (needReq) {{
+            ActivityCompat.requestPermissions(this, reqPerms, 1009);
+        }}
+        if (getBridge() != null && getBridge().getWebView() != null) {{
+            getBridge().getWebView().addJavascriptInterface(new NativeSecurityBridge(), "AhlulNative");
+            getBridge().getWebView().setWebChromeClient(new BridgeWebChromeClient(getBridge()) {{
+                @Override
+                public void onPermissionRequest(final PermissionRequest request) {{
+                    runOnUiThread(() -> request.grant(request.getResources()));
+                }}
+                @Override
+                public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {{
+                    callback.invoke(origin, true, false);
+                }}
+            }});
+        }}
+    }}
+}}
+"""
+                with open(mpath, "w", encoding="utf-8") as f:
+                    f.write(main_java)
+                print("MainActivity.java atualizado com FLAG_SECURE e WebRTC!")

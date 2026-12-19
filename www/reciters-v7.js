@@ -1,8 +1,5 @@
-// =========================================================
-// AHLUL QUR'AN v7.0 • 20 SHEIKHS RECITADORES SELECIONÁVEIS
-// =========================================================
-
-const RECITERS_20 = [
+// AHLUL QUR'AN v9.0 • 220+ SHEIKHS DO RANKING MUNDIAL + PESQUISA
+const FEATURED_21 = [
   { id: "abdulbasit", name: "1. Sheikh Abdul Basit Abdus Samad — Egipto", everyayah: "Abdul_Basit_Murattal_64kbps", mp3Match: ["abdulbasit", "abdulsamad"], serverHint: "" },
   { id: "husary", name: "2. Sheikh Mahmoud Khalil Al-Husary — Egipto", everyayah: "Husary_64kbps", mp3Match: ["hussary", "husary"], serverHint: "" },
   { id: "minshawi", name: "3. Sheikh Muhammad Siddiq Al-Minshawi — Egipto", everyayah: "Minshawy_Murattal_128kbps", mp3Match: ["minshawi", "minshawy"], serverHint: "" },
@@ -20,86 +17,125 @@ const RECITERS_20 = [
   { id: "rifai", name: "15. Sheikh Hani Ar-Rifai — Arábia Saudita", everyayah: "Hani_Rifai_64kbps", mp3Match: ["rifai"], serverHint: "" },
   { id: "hazza", name: "16. Hazza Al-Balushi — Omã", everyayah: "", mp3Match: ["hazza", "balushi"], serverHint: "https://server11.mp3quran.net/hazza/" },
   { id: "mossad", name: "17. Abdurrahman Mossad — Egipto", everyayah: "", mp3Match: ["mossad", "musaad", "masaad"], serverHint: "" },
-  { id: "omar", name: "18. Omar Hisham Al-Arabi — Egipto", everyayah: "", mp3Match: ["omar hisham", "hisham al-arabi", "hisham"], serverHint: "" },
+  { id: "omar", name: "18. Omar Hisham Al-Arabi — Egipto", everyayah: "", mp3Match: ["omar hisham", "hisham"], serverHint: "" },
   { id: "ziyaad", name: "19. Ziyaad Patel — África do Sul", everyayah: "", mp3Match: ["ziyaad", "patel"], serverHint: "" },
-  { id: "alossi", name: "20. Abdul Rahman Al-Ossi — Arábia Saudita", everyayah: "", mp3Match: ["aloosi", "al-ossi", "ossi", "ousi"], serverHint: "https://server6.mp3quran.net/aloosi/" }
+  { id: "alossi", name: "20. Abdul Rahman Al-Ossi — Arábia Saudita", everyayah: "", mp3Match: ["aloosi", "al-ossi", "ossi"], serverHint: "https://server6.mp3quran.net/aloosi/" },
+  { id: "mansur", name: "21. Sheikh Mansour Al-Salimi — Arábia Saudita", everyayah: "", mp3Match: ["mansour", "salimi", "mansur"], serverHint: "https://server14.mp3quran.net/mansor/" }
 ];
 
+let ALL_RECITERS_220 = [...FEATURED_21];
 let selectedReciterId = localStorage.getItem("aq_reciter_v7") || "afasy";
 let mp3QuranDirectory = null;
 let surahFullMode = false;
 
 function pad3(n) { return String(n).padStart(3, "0"); }
+function getSelectedReciter() { return ALL_RECITERS_220.find((r) => r.id === selectedReciterId) || ALL_RECITERS_220[7]; }
 
-function getSelectedReciter() {
-  return RECITERS_20.find((r) => r.id === selectedReciterId) || RECITERS_20[7];
-}
-
-async function fetchMp3QuranDirectory() {
-  if (mp3QuranDirectory) return mp3QuranDirectory;
+async function loadWorld220Reciters() {
   try {
-    const cached = JSON.parse(localStorage.getItem("aq_mp3quran_dir") || "null");
-    if (cached && Array.isArray(cached) && cached.length > 50) {
+    const cached = JSON.parse(localStorage.getItem("aq_mp3quran_220_v9") || "null");
+    if (cached && Array.isArray(cached) && cached.length >= 150) {
       mp3QuranDirectory = cached;
-      return cached;
+      mergeDirectoryInto220(cached);
+      return;
     }
   } catch {}
+  if (!navigator.onLine) return;
   try {
     const res = await fetch("https://www.mp3quran.net/api/v3/reciters?language=eng");
     const json = await res.json();
     if (json && Array.isArray(json.reciters)) {
-      mp3QuranDirectory = json.reciters;
-      try { localStorage.setItem("aq_mp3quran_dir", JSON.stringify(json.reciters.slice(0, 260))); } catch {}
-      return mp3QuranDirectory;
+      const compact = json.reciters.slice(0, 260).map((r) => ({
+        id: r.id,
+        name: r.name,
+        moshaf: (r.moshaf || []).slice(0, 1).map((m) => ({ server: m.server, surah_list: m.surah_list }))
+      }));
+      mp3QuranDirectory = compact;
+      try { localStorage.setItem("aq_mp3quran_220_v9", JSON.stringify(compact)); } catch {}
+      mergeDirectoryInto220(compact);
     }
   } catch {}
-  return [];
+}
+
+function mergeDirectoryInto220(dir) {
+  const existingKeys = new Set(FEATURED_21.flatMap((r) => r.mp3Match));
+  const extras = [];
+  let rank = FEATURED_21.length + 1;
+  for (const item of dir) {
+    const nm = String(item.name || "").trim();
+    const low = nm.toLowerCase();
+    const m0 = item.moshaf && item.moshaf[0];
+    if (!nm || !m0 || !m0.server) continue;
+    if ([...existingKeys].some((k) => k && low.includes(k))) continue;
+    extras.push({
+      id: "mp3q_" + item.id,
+      name: `${rank}. Sheikh ${nm}`,
+      everyayah: "",
+      mp3Match: [low],
+      serverHint: m0.server.endsWith("/") ? m0.server : m0.server + "/",
+      surahList: String(m0.surah_list || "")
+    });
+    rank++;
+    if (FEATURED_21.length + extras.length >= 225) break;
+  }
+  ALL_RECITERS_220 = [...FEATURED_21, ...extras];
+  renderReciterOptions($("reciter-search-input")?.value || "");
+  if ($("reciter-count-lbl")) $("reciter-count-lbl").textContent = `🎙️ RECITADORES (${ALL_RECITERS_220.length} SHEIKHS DO RANKING MUNDIAL):`;
+}
+
+function renderReciterOptions(filterText = "") {
+  const sel = $("reciter-select");
+  if (!sel) return;
+  const q = String(filterText || "").trim().toLowerCase();
+  const list = q ? ALL_RECITERS_220.filter((r) => r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)) : ALL_RECITERS_220;
+  sel.innerHTML = "";
+  if (!list.length) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "Nenhum Sheikh encontrado com esse nome...";
+    sel.appendChild(opt);
+    return;
+  }
+  list.forEach((r) => {
+    const opt = document.createElement("option");
+    opt.value = r.id;
+    opt.textContent = r.name;
+    sel.appendChild(opt);
+  });
+  if (list.some((r) => r.id === selectedReciterId)) sel.value = selectedReciterId;
+  else { sel.value = list[0].id; selectedReciterId = list[0].id; }
 }
 
 async function resolveSurahMp3Url(reciter, surahNum) {
   const s3 = pad3(surahNum);
-  const dir = await fetchMp3QuranDirectory();
-  if (dir.length) {
-    const match = dir.find((entry) => {
-      const nm = String(entry.name || "").toLowerCase();
-      return reciter.mp3Match.some((k) => nm.includes(k));
-    });
-    if (match && Array.isArray(match.moshaf) && match.moshaf.length) {
-      const moshafWithSurah = match.moshaf.find((m) =>
-        String(m.surah_list || "").split(",").includes(String(surahNum))
-      ) || match.moshaf[0];
-      if (moshafWithSurah && moshafWithSurah.server) {
-        const base = moshafWithSurah.server.endsWith("/") ? moshafWithSurah.server : moshafWithSurah.server + "/";
-        return { url: `${base}${s3}.mp3`, available: String(moshafWithSurah.surah_list || "").split(",").includes(String(surahNum)) };
-      }
-    }
-  }
-  if (reciter.serverHint) {
+  if (reciter.surahList && reciter.serverHint && reciter.surahList.split(",").includes(String(surahNum))) {
     return { url: `${reciter.serverHint}${s3}.mp3`, available: true };
   }
-  // Fallback seguro (Al-Afasy) caso o recitador selecionado não tenha gravado essa surata específica
+  if (!mp3QuranDirectory) await loadWorld220Reciters();
+  if (mp3QuranDirectory && mp3QuranDirectory.length) {
+    const match = mp3QuranDirectory.find((entry) => reciter.mp3Match.some((k) => String(entry.name || "").toLowerCase().includes(k)));
+    if (match && match.moshaf && match.moshaf[0] && match.moshaf[0].server) {
+      const srv = match.moshaf[0].server.endsWith("/") ? match.moshaf[0].server : match.moshaf[0].server + "/";
+      if (String(match.moshaf[0].surah_list || "").split(",").includes(String(surahNum))) return { url: `${srv}${s3}.mp3`, available: true };
+    }
+  }
+  if (reciter.serverHint) return { url: `${reciter.serverHint}${s3}.mp3`, available: true };
   return { url: `https://server8.mp3quran.net/afs/${s3}.mp3`, available: false };
 }
 
-// Sobrescreve playAyahAt para usar qualquer um dos 20 Sheikhs selecionados
 window.playAyahAt = async function (index) {
   if (!state.currentSurah || !state.currentSurah.ayahs[index]) return;
-  if (!navigator.onLine) {
-    $("audio-sub").textContent = "A recitação em áudio requer internet";
-    return;
-  }
-
+  if (!navigator.onLine) { $("audio-sub").textContent = "A recitação em áudio requer internet"; return; }
   const rec = getSelectedReciter();
   const sNum = state.currentSurah.number;
   const ayah = state.currentSurah.ayahs[index];
-  $("audio-label").textContent = `${state.currentSurah.name} • ${rec.name.replace(/^\d+\.\s*/, "")}`;
+  const cleanName = rec.name.replace(/^\d+\.\s*/, "");
+  $("audio-label").textContent = `${state.currentSurah.name} • ${cleanName}`;
 
-  // Se o recitador tem áudio versículo por versículo (Sheikhs 1 a 15)
   if (rec.everyayah) {
     surahFullMode = false;
     state.audioAyahIndex = index;
-    const url = `https://everyayah.com/data/${rec.everyayah}/${pad3(sNum)}${pad3(ayah.numInSurah)}.mp3`;
-    state.audio.src = url;
+    state.audio.src = `https://everyayah.com/data/${rec.everyayah}/${pad3(sNum)}${pad3(ayah.numInSurah)}.mp3`;
     state.audio.play().then(() => {
       state.isPlaying = true;
       $("btn-audio-toggle").textContent = "⏸";
@@ -108,69 +144,49 @@ window.playAyahAt = async function (index) {
       const el = $(`ayah-card-${index}`);
       if (el) { el.classList.add("playing"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
     }).catch(() => {
-      // Fallback para o áudio padrão da API se o servidor falhar
-      if (ayah.audio) {
-        state.audio.src = ayah.audio;
-        state.audio.play().catch(() => { $("audio-sub").textContent = "Erro ao reproduzir áudio"; });
-      }
+      if (ayah.audio) { state.audio.src = ayah.audio; state.audio.play().catch(() => {}); }
     });
     return;
   }
 
-  // Sheikhs 16 a 20: toca a Surata completa em MP3 contínuo!
   surahFullMode = true;
-  $("audio-sub").textContent = `Buscando Surata completa com ${rec.name.replace(/^\d+\.\s*/, "")}...`;
+  $("audio-sub").textContent = `Carregando Surata com ${cleanName}...`;
   const resolved = await resolveSurahMp3Url(rec, sNum);
   state.audio.src = resolved.url;
   state.audio.play().then(() => {
     state.isPlaying = true;
     $("btn-audio-toggle").textContent = "⏸";
-    $("audio-sub").textContent = resolved.available
-      ? `Reproduzindo Surata completa • ${rec.name.replace(/^\d+\.\s*/, "")}`
-      : `Este Sheikh não gravou esta surata; reproduzindo com Sheikh Al-Afasy`;
-  }).catch(() => {
-    $("audio-sub").textContent = "Não foi possível carregar este recitador nesta surata agora.";
-  });
+    $("audio-sub").textContent = resolved.available ? `Surata completa • ${cleanName}` : `Surata indisponível neste recitador; tocando com Sheikh Al-Afasy`;
+  }).catch(() => { $("audio-sub").textContent = "Não foi possível carregar este recitador agora."; });
 };
 
-// Evita reiniciar surata completa no evento ended se estiver no modo contínuo
 state.audio.addEventListener("ended", () => {
-  if (surahFullMode) {
-    stopAudio();
-    $("audio-sub").textContent = "Surata concluída ✓";
-  }
+  if (surahFullMode) { stopAudio(); $("audio-sub").textContent = "Surata concluída ✓"; }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
   const audioBar = $("audio-bar");
   if (!audioBar || $("reciter-select")) return;
-
   const box = document.createElement("div");
   box.style.cssText = "margin-bottom:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;";
   box.innerHTML = `
-    <label for="reciter-select" style="display:block;font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:6px">🎙️ ESCOLHER RECITADOR (20 SHEIKHS):</label>
+    <label id="reciter-count-lbl" for="reciter-select" style="display:block;font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:6px">🎙️ RECITADORES (220+ SHEIKHS DO RANKING MUNDIAL):</label>
+    <input type="text" id="reciter-search-input" placeholder="🔍 Pesquisar Sheikh (ex: Mansour, Sudais, Hazza, Minshawi)..." style="width:100%;background:#061410;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:7px" />
     <select id="reciter-select" style="width:100%;background:var(--bg-card-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;font-weight:700"></select>
   `;
   audioBar.parentNode.insertBefore(box, audioBar);
-
-  const sel = $("reciter-select");
-  RECITERS_20.forEach((r) => {
-    const opt = document.createElement("option");
-    opt.value = r.id;
-    opt.textContent = r.name;
-    sel.appendChild(opt);
-  });
-  sel.value = selectedReciterId;
-  sel.onchange = () => {
-    selectedReciterId = sel.value;
+  renderReciterOptions("");
+  loadWorld220Reciters();
+  $("reciter-search-input").oninput = (e) => renderReciterOptions(e.target.value);
+  $("reciter-select").onchange = () => {
+    const val = $("reciter-select").value;
+    if (!val) return;
+    selectedReciterId = val;
     localStorage.setItem("aq_reciter_v7", selectedReciterId);
     const rec = getSelectedReciter();
-    $("audio-label").textContent = `${state.currentSurah ? state.currentSurah.name + " • " : ""}${rec.name.replace(/^\d+\.\s*/, "")}`;
-    if (state.isPlaying) {
-      stopAudio();
-      playAyahAt(state.audioAyahIndex || 0);
-    } else {
-      showToast(`Recitador: ${rec.name.replace(/^\d+\.\s*/, "")}`);
-    }
+    const cleanName = rec.name.replace(/^\d+\.\s*/, "");
+    $("audio-label").textContent = `${state.currentSurah ? state.currentSurah.name + " • " : ""}${cleanName}`;
+    if (state.isPlaying) { stopAudio(); playAyahAt(state.audioAyahIndex || 0); }
+    else showToast(`Recitador: ${cleanName}`);
   };
 });
