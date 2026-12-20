@@ -1,0 +1,12 @@
+{
+  "name": "Ahlul Qur'an — Yayzy Islam Offline",
+  "short_name": "Ahlul Qur'an",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#06080A",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "logo.png", "sizes": "256x256", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

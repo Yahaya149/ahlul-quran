@@ -1,0 +1,44 @@
+name: Deploy Ahlul Quran iPhone (Web App PWA)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Preparar bibliotecas e ícone PWA
+        run: |
+          curl -fSL https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js -o www/mqtt.min.js || true
+          curl -fSL https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js -o www/hls.min.js || true
+          python3 -m pip install --quiet pillow
+          python3 scripts/make-icons.py || true
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar pasta www para iPhone/iOS
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'www'
+
+      - name: Publicar versão iPhone (PWA)
+        id: deployment
+        uses: actions/deploy-pages@v4
