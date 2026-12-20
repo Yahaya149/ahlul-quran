@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,12 +27,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Instalar dependências e ajustar Java 17 no TTS
+      - name: Instalar dependências e ajustar Java 17 nos plugins
         run: |
           npm install --legacy-peer-deps
-          sed -i 's/VERSION_21/VERSION_17/g; s/of(21)/of(17)/g' node_modules/@capacitor-community/text-to-speech/android/build.gradle
+          for f in node_modules/@capacitor-community/*/android/build.gradle; do
+            [ -f "$f" ] && sed -i 's/VERSION_21/VERSION_17/g; s/of(21)/of(17)/g' "$f"
+          done
 
-      - name: Embutir bibliotecas MQTT (Squad) e HLS (TV) dentro do APK
+      - name: Embutir bibliotecas MQTT e HLS dentro do APK
         run: |
           curl -fSL https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js -o www/mqtt.min.js || curl -fSL https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js -o www/mqtt.min.js
           curl -fSL https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js -o www/hls.min.js || curl -fSL https://unpkg.com/hls.js@1.5.15/dist/hls.min.js -o www/hls.min.js
@@ -44,7 +49,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Aplicar ícone oficial dourado e rede HTTP no Android
+      - name: Aplicar ícone oficial dourado e permissões no Android
         run: python3 scripts/make-icons.py
 
       - name: Compilar APK pronto para instalar
@@ -53,8 +58,19 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Disponibilizar APK para download
+      - name: Disponibilizar APK em Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Ahlul-Quran-Yayzy-Islam-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar link direto público do APK (sem login e sem zip)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Ahlul-Quran.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest Ahlul-Quran.apk --clobber
+          else
+            gh release create latest Ahlul-Quran.apk --title "Ahlul Qur'an Oficial" --notes "Download direto do aplicativo Ahlul Qur'an."
+          fi

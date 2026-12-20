@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06080A" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ahlul Qur'an" />
+  <title>Baixar Ahlul Qur'an — Oficial</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; background: radial-gradient(circle at top, #0d3528, #050a08 72%);
+      color: #ecfdf5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .box {
+      width: 100%; max-width: 430px; background: #0b1b17; border: 1.5px solid #f59e0b;
+      border-radius: 24px; padding: 26px 20px; text-align: center;
+      box-shadow: 0 16px 46px rgba(0,0,0,.75);
+    }
+    .logo {
+      width: 96px; height: 96px; border-radius: 22px; border: 2px solid #fcd34d;
+      object-fit: cover; background: #000; margin: 0 auto 12px; display: block;
+    }
+    .tag {
+      display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1.2px;
+      padding: 4px 11px; border-radius: 999px; background: rgba(245,158,11,.18); color: #fcd34d;
+    }
+    h1 { font-size: 26px; color: #fcd34d; margin: 8px 0 4px; }
+    .sub { font-size: 13px; color: #8fb8ac; margin-bottom: 18px; line-height: 1.45; }
+    .btn {
+      display: block; width: 100%; text-decoration: none; border: 0; cursor: pointer;
+      border-radius: 14px; padding: 14px 16px; font-size: 14.5px; font-weight: 900;
+      margin-bottom: 10px; text-align: center;
+    }
+    .btn-android { background: linear-gradient(135deg, #2FAE64, #1E8A4C); color: #031a0e; }
+    .btn-ios { background: linear-gradient(135deg, #F59E0B, #D97706); color: #160c02; }
+    .btn-pwa { background: rgba(59,130,246,.2); color: #93c5fd; border: 1.5px solid #3b82f6; display: none; }
+    .guide {
+      text-align: left; background: #071410; border: 1px solid rgba(62,209,126,.25);
+      border-radius: 14px; padding: 13px 14px; margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: #cfe8de;
+    }
+    .guide strong { color: #fcd34d; display: block; margin-bottom: 4px; }
+    .foot { margin-top: 14px; font-size: 11px; color: #6f9489; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="logo.png" class="logo" alt="Ahlul Qur'an" onerror="this.style.display='none'" />
+    <span class="tag">YAYZY ISLAM • VERSÃO OFICIAL</span>
+    <h1>Ahlul Qur'an</h1>
+    <p class="sub">Alcorão com 220+ Sheikhs, 35.000+ Hadiths em PT, Orações Offline, Haq TV, Chat em Grupo e Jogos Multiplayer.</p>
+
+    <a class="btn btn-android" href="https://github.com/Yahaya149/ahlul-quran/releases/latest/download/Ahlul-Quran.apk">
+      ⬇️ Baixar para Android (APK Direto)
+    </a>
+
+    <button id="btn-install-pwa" class="btn btn-pwa">
+      📲 Adicionar Direto na Tela Inicial
+    </button>
+
+    <a class="btn btn-ios" href="./index.html">
+      🍎 Abrir no iPhone / Adicionar à Tela
+    </a>
+
+    <div class="guide">
+      <strong>📲 Como colocar na tela inicial do iPhone (iOS):</strong>
+      1. Toque no botão dourado <b>"Abrir no iPhone"</b> acima pelo <b>Safari</b>.<br/>
+      2. Toque no ícone <b>Partilhar (↑)</b> na parte de baixo.<br/>
+      3. Escolha <b>"Adicionar ao Ecrã Principal"</b> e depois <b>"Adicionar"</b>.
+    </div>
+
+    <div class="guide">
+      <strong>🤖 Como instalar no Android:</strong>
+      1. Toque no botão verde <b>"Baixar para Android"</b>.<br/>
+      2. Abra o ficheiro <b>Ahlul-Quran.apk</b> e permita <i>Instalar apps desconhecidos</i>.
+    </div>
+
+    <div class="foot">Ahlul Qur'an • Funciona Online e Offline</div>
+  </div>
+
+  <script>
+    let deferredPrompt = null;
+    const pwaBtn = document.getElementById("btn-install-pwa");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      pwaBtn.style.display = "block";
+    });
+    pwaBtn.onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      pwaBtn.style.display = "none";
+    };
+  </script>
+</body>
+</html>
